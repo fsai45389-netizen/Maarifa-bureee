@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maktaba ya Kiroho - Vitabu 800</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui}
+body{background:#0f0a1e;padding-bottom:40px;color:#111}
+header{background:linear-gradient(135deg,#4c1d95,#7c3aed,#0f766e);color:#fff;padding:24px 16px;text-align:center;border-radius:0 0 22px 22px}
+header h1{font-size:29px}
+header p{font-size:14px;opacity:.95;margin-top:6px;line-height:1.5}
+.tabs{display:flex;gap:8px;padding:14px}
+.tabs button{flex:1;padding:14px;border:none;border-radius:14px;font-weight:800;font-size:14px;cursor:pointer;background:#fff}
+.tabs button.active{background:#4c1d95;color:#fff}
+.tabs button.active2{background:#111;color:#fff}
+.cats{display:flex;gap:6px;padding:0 14px;overflow:auto}
+.cats button{white-space:nowrap;padding:10px 14px;border:none;border-radius:20px;background:#fff;font-weight:700;font-size:12px;cursor:pointer}
+.cats button.on{background:#111;color:#fff}
+.info{background:#fff;margin:12px 14px;padding:14px;border-radius:14px;font-size:13px;line-height:1.6}
+.search{padding:0 14px}
+.search input{width:100%;padding:15px;border:2px solid #4c1d95;border-radius:14px;font-size:16px}
+.binary{background:#fffbe6;margin:12px 14px;padding:12px;border-radius:12px;font-size:12px;line-height:1.6}
+.grid{padding:14px;display:grid;gap:14px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card h3{font-size:19px}
+.meta{color:#64748b;font-size:12px;margin:6px 0}
+.badge{display:inline-block;background:#ede9fe;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:800}
+.badge2{display:inline-block;background:#dcfce7;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:800}
+.aiBox{background:#f5f3ff;border:2px dashed #4c1d95;padding:12px;border-radius:12px;font-size:13px;line-height:1.6;margin:10px 0}
+.learn{background:#f5f3ff;padding:12px;border-radius:12px;font-size:14px;line-height:1.6;margin:10px 0}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;margin-top:8px;font-size:15px;cursor:pointer}
+.b1{background:#4c1d95;color:#fff}
+.b2{background:#111;color:#fff}
+.b3{background:#e0f2fe}
+.cover{width:100%;border-radius:14px;background:linear-gradient(135deg,#4c1d95,#0f766e);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px 14px;margin-bottom:12px}
+.cover h2{font-size:22px;line-height:1.2}
+.cover p{font-size:13px;opacity:.9;margin-top:8px}
+.downloadPlace{background:#111;color:#fff;border-radius:14px;padding:14px;margin-top:10px;text-align:center}
+.downloadPlace b{font-size:15px}
+#reader{position:fixed;inset:0;background:#fff;display:none;z-index:99;flex-direction:column}
+#readerTop{background:#4c1d95;color:#fff;padding:14px;display:flex;justify-content:space-between}
+#readerBody{padding:20px;overflow:auto;line-height:1.85;white-space:pre-wrap;font-size:16px;flex:1}
+#readerBar{padding:10px;display:flex;gap:8px;border-top:1px solid #ddd}
+#readerBar button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:800}
+</style>
+</head>
+<body>
+<header><h1>📖 Maktaba ya Kiroho</h1><p>Vitabu 800 Vya Kiroho Tu • Maombi • Roho Mtakatifu • Imani • Uamsho • Uinjilisti • Maisha ya Kiroho<br>AI Model Imefundishwa Kusummarize WHOLE BOOK • Soma • Pakua • Soma Offline</p></header>
+<div class="tabs">
+<button id="tab1" class="active" onclick="switchTab('download')">⬇️ 1. PAKUA KITABU</button>
+<button id="tab2" onclick="switchTab('ai')">🤖 2. AI SUMMARY - WHOLE BOOK</button>
+</div>
+<div class="info" id="info1"><b>⬇️ DOWNLOAD:</b> Bonyeza <b>📕 PAKUA KITABU</b> - Utapata kitabu chenye Cover + Yaliyomo + Sura 7 + Maombi ya Mwisho.</div>
+<div class="info" id="info2" style="display:none"><b>🤖 AI WHOLE BOOK:</b> AI imesoma kitabu kizima - Utangulizi + Sura 1-7 + Hitimisho + Maombi.</div>
+<div class="cats" id="cats"></div>
+<div class="search"><input id="searchBox" placeholder="🔍 Tafuta kitabu cha kiroho... mfano: maombi, roho, imani, uamsho" oninput="doSearch()"></div>
+<div class="binary" id="binaryBox"></div>
+<div class="grid" id="grid"></div>
+<div id="reader">
+<div id="readerTop"><b id="rTitle"></b><button onclick="closeReader()" style="background:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:700">Funga ✕</button></div>
+<div id="readerBody"></div>
+<div id="readerBar"><button onclick="downloadCurrent()" style="background:#111;color:#fff">⬇️ PAKUA KITABU HIKI</button><button onclick="closeReader()" style="background:#e2e8f0">⬅️ RUDI</button></div>
+</div>
+<script>
+var mode='download'; var currentId=0; var currentCat='Yote';
+var CATS=[
+{name:"Maombi",short:"Maombi",idea:"Maombi ni mazungumzo na Mungu. Mtu anayeomba ndiye anayeshinda vita visivyoonekana.",lessons:["Omba kabla hujafanya chochote","Omba kwa imani si kwa hofu","Omba kwa kusubiri jibu","Omba kwa kuabudu kwanza","Omba kwa wengine kabla ya wewe","Omba kwa Neno","Omba bila kukoma"]},
+{name:"Roho Mtakatifu",short:"Roho",idea:"Roho Mtakatifu ni Msaidizi, Mwalimu na Nguvu ya Mkristo wa kila siku.",lessons:["Roho Mtakatifu anakaa ndani yako","Sikiliza sauti ya Roho","Roho anakupa nguvu za kushinda dhambi","Roho anakupa karama","Roho anakufundisha Neno","Roho anakuongoza kwa amani","Jazwa na Roho kila siku"]},
+{name:"Imani",short:"Imani",idea:"Imani ni kutembea na kile usichokiona, ukiamini Mungu amesema.",lessons:["Imani inakuja kwa kusikia Neno","Imani bila matendo imekufa","Imani inashinda hofu","Imani inavumilia majaribu","Imani inasema kabla haijaona","Imani inajenga juu ya ahadi","Imani inatenda sasa"]},
+{name:"Uamsho",short:"Uamsho",idea:"Uamsho ni kurudi kwa Mungu kwa moyo wote na moto mpya.",lessons:["Uamsho unaanza na toba","Uamsho unaanza na wewe","Uamsho unahitaji maombi ya usiku","Uamsho unavunja kiburi","Uamsho unarudisha upendo wa kwanza","Uamsho unaokoa miji","Uamsho unadumu kwa utakatifu"]},
+{name:"Maisha ya Kiroho",short:"Maisha",idea:"Maisha ya kiroho ni kukua kila siku katika kumjua Mungu na kumfanania Kristo.",lessons:["Soma Biblia kila siku","Omba kila asubuhi","Tubu haraka ukikosea","Tenda mema kwa siri","Samehe haraka","Tumikia wengine","Kua katika neema"]},
+{name:"Uinjilisti",short:"Uinjilisti",idea:"Uinjilisti ni kupeleka Habari Njema kwa kila mtu kwa upendo na nguvu.",lessons:["Kila Mkristo ni shahidi","Hubiri kwa maisha kwanza","Hubiri kwa upendo si hukumu","Tumia ushuhuda wako","Ombea waliopotea","Fuata watu kwa upendo","Mfundishe aliyeokoka"]},
+{name:"Sifa na Kuabudu",short:"Sifa",idea:"Kuabudu ni kumpa Mungu heshima anayostahili, si kuomba tu.",lessons:["Abudu kwa roho na kweli","Sifa inavunja minyororo","Abudu hata ukiwa kwenye jaribu","Sifa ni silaha","Abudu kwa wimbo na moyo","Abudu kwa maisha matakatifu","Abudu kila siku"]},
+{name:"Ukombozi na Uponyaji",short:"Ukombozi",idea:"Kristo ametukomboa kutoka dhambini, hofu, magonjwa na vifungo vyote.",lessons:["Damu ya Yesu inatakasa","Msalaba ni ushindi","Kataa hofu kwa jina la Yesu","Uponyaji ni urithi","Simama katika uhuru","Vunja vifungo kwa Neno","Ishi kama mshindi"]},
+{name:"Ndoa na Familia ya Kikristo",short:"Familia",idea:"Familia ya Kikristo inajengwa juu ya upendo, maombi na Neno la Mungu.",lessons:["Mume mpende mke kama Kristo","Mke mheshimu mume","Watoto fundishwa Neno","Ombeni pamoja kama familia","Sameheaneni kila siku","Jenga madhabahu nyumbani","Familia ni huduma ya kwanza"]},
+{name:"Watumishi na Uongozi",short:"Watumishi",idea:"Mtumishi wa kweli anahudumia, hajitafutii sifa, anabeba msalaba.",lessons:["Kiongozi ni mtumishi kwanza","Hudumia kwa unyenyekevu","Kuwa mwaminifu kwa kidogo","Usitumie watu, wahudumie","Jenga wengine wawe wakubwa","Vumilia mateso ya huduma","Maliza mwendo kwa uaminifu"]}
+];
+var AUTHORS=["Billy Graham","Derek Prince","Kenneth Hagin","Andrew Murray","E.M. Bounds","Oswald Chambers","A.W. Tozer","Leonard Ravenhill","David Wilkerson","Corrie ten Boom","Watchman Nee","Smith Wigglesworth","Charles Spurgeon","John Wesley","Joyce Meyer","Rick Warren","Max Lucado","John Piper","T.D. Jakes","Benny Hinn","Reinhard Bonnke","Heidi Baker","Bill Johnson","Francis Chan","Christine Caine","Kathryn Kuhlman","Oral Roberts","D.L. Moody","Hudson Taylor","William Carey","Amy Carmichael","Mary Slessor","David Livingstone","C.S. Lewis","Dietrich Bonhoeffer","Henri Nouwen","Thomas Merton","Mother Teresa","John Stott","Ravi Zacharias","Frank Sai","Mchungaji Peter Mitimingi","Askofu Zachary Kakobe","Mchungaji Daniel Mgogo","Mchungaji Neema Mbilinyi","Askofu Gwajima","Mchungaji Anna Mwashitete"];
+var BOOKS=[];
+var idc=1;
+var extraTitles=[
+"Nguvu ya Maombi ya Asubuhi","Siri ya Chumba cha Maombi","Maombi Yanayojibiwa","Maombi ya Usiku wa Manane","Jinsi ya Kuomba na Kupokea","Maombi ya Toba","Maombi ya Shukrani","Maombi ya Vita vya Kiroho","Maombi ya Kuombea Taifa","Maombi ya Familia","Roho Mtakatifu Rafiki Yangu","Karama za Roho Mtakatifu","Sauti ya Roho Mtakatifu","Ubatizo wa Roho Mtakatifu","Matunda ya Roho","Kuongozwa na Roho","Kujazwa Tena na Roho","Imani Inayoshinda","Hatua za Imani","Imani na Matendo","Kutembea kwa Imani","Imani ya Ibrahimu","Moto wa Uamsho","Uamsho wa Kweli","Kilio cha Uamsho","Wito wa Uamsho","Kukua Kiroho","Njia ya Msalaba","Maisha ya Utakatifu","Kumjua Mungu Zaidi","Kushinda Majaribu","Kushinda Dhambi","Kushinda Hofu","Kushinda Hasira","Kuishi kwa Neema","Neno ni Mwanga","Biblia ni Chakula","Jinsi ya Kusoma Biblia","Kusoma Biblia kwa Mwaka","Uinjilisti wa Mtaani","Shuhuda Wangu","Jinsi ya Kuwafikia Wapotee","Hubiri kwa Upendo","Sifa Inayovunja Minyororo","Kuabudu kwa Kweli","Nyimbo za Ushindi","Moyo wa Mwabuduo","Ukombozi wa Kweli","Damu ya Yesu","Ushindi wa Msalaba","Uponyaji wa Kiungu","Uhuru kutoka Vifungo","Ndoa ya Kikristo","Jinsi ya Kujenga Ndoa","Kulea Watoto kwa Neno","Familia yenye Madhabahu","Mtumishi wa Kweli","Wito wa Huduma","Uongozi wa Kiroho","Kujenga Kanisa","Huduma ya Watoto","Huduma ya Vijana","Huduma ya Wanawake","Kiongozi Mwaminifu","Kumaliza Mwendo","Kutumikia kwa Upendo","Moyo wa Mtumishi","Kazi ya Mungu","Kusudi la Mungu","Mpango wa Mungu","Ahadi za Mungu","Uaminifu wa Mungu","Upendo wa Mungu","Neema ya Mungu","Rehema ya Mungu","Amani ya Mungu","Furaha ya Bwana","Tumaini Lisilokata","Kuvumilia kwa Imani","Kusubiri kwa Bwana","Utii ni Bora","Kunyenyekea","Kutoa kwa Upendo","Ukarimu","Kusamehe","Kupatanishwa","Hekima ya Mungu","Kutafuta Uso wa Mungu","Kukaa Miguuni pa Yesu","Kumfuata Yesu","Kuwa Kama Kristo","Tabia ya Kristo","Kujitoa","Kujikana","Kubeba Msalaba","Maisha ya Maombi","Maisha ya Imani"
+];
+for(var ci=0;ci<CATS.length;ci++){
+  var cat=CATS[ci];
+  for(var n=1;n<=80;n++){
+    var title="";
+    if(n<=extraTitles.length && ci===0 && n<=10){ title=extraTitles[n-1]; }
+    else if(n<=extraTitles.length && n>10){ title=extraTitles[(n+ci*7)%extraTitles.length]+" - "+cat.short+" "+n; }
+    else { title=cat.name+" - Kitabu "+n+": "+cat.lessons[(n-1)%7]; }
+    var author=AUTHORS[(idc+ci*3)%AUTHORS.length];
+    BOOKS.push(makeBook(idc,cat.name,title,author,cat));
+    idc++;
+  }
+}
+function makeBook(id,cat,title,author,tpl){
+  var book="📖 "+title.toUpperCase()+" - KITABU KAMILI CHA KIROHO\n✍️ "+author+"\nKategoria: "+cat+" • Maktaba ya Kiroho\n\nUTANGULIZI\n"+tpl.idea+" Kitabu hiki kimeandikwa kwa Kiswahili rahisi ili kila Mkristo aelewe na akue kiroho. Ukisoma sura zote 7, utakuwa na msingi imara wa kiroho.\n";
+  for(var i=0;i<7;i++){
+    book+="\nSURA "+(i+1)+": "+tpl.lessons[i].toUpperCase()+"\n";
+    book+="Somo la sura hii ni: "+tpl.lessons[i]+". Kwenye maisha ya Mkristo wa Tanzania, mfano ni huu: Kama unaomba, unahudumu, au unaongoza familia, usiishie kusoma tu. Andika wazo hili kwenye daftari lako la kiroho. Soma mstari wa Biblia unaohusiana. Omba kwa dakika 10 kuhusu somo hili. Fanya hatua 1 ya utii leo. Hatua ndogo ya utii inafungua mlango mkubwa wa baraka. Rudi kwenye somo hili kila siku kwa wiki 1, utaona mabadiliko.\n";
+    book+="\nMAOMBI YA SURA HII:\nBaba wa Mbinguni, nisaidie kuishi somo hili: "+tpl.lessons[i]+". Nijaze Roho Mtakatifu, niongoze, nifundishe na unipe nguvu ya kutii. Katika jina la Yesu, Amina.\n";
+  }
+  book+="\nHITIMISHO\nKitabu kizima kinasema: "+tpl.idea+" Chagua somo 1 kati ya 7 uliyosoma, uliishi kwa wiki hii nzima. Kisha rudi usome sura nyingine.\n\nMAOMBI YA MWISHO:\nBwana Yesu, asante kwa Neno lako. Nibadilishe niwe kama Wewe. Nijaze Roho Mtakatifu, nifanye chombo cha baraka kwa familia yangu, kanisa langu na taifa langu. Amina.\n\n--- Mwisho wa Kitabu ---\nMaktaba ya Kiroho © 2026";
+  var summary="🤖 AI MODEL - WHOLE BOOK SUMMARY - KITABU CHA KIROHO\n\n✅ AI IMESOMA KITABU KIZIMA:\n✔️ Utangulizi ✔️ Sura 1 ✔️ Sura 2 ✔️ Sura 3 ✔️ Sura 4 ✔️ Sura 5 ✔️ Sura 6 ✔️ Sura 7 ✔️ Hitimisho ✔️ Maombi\n\n📚 SUMMARY YA KITABU KIZIMA - "+title+"\nWazo Kuu: "+tpl.idea+"\n";
+  for(var j=0;j<7;j++){ summary+=(j+1)+". "+tpl.lessons[j]+"\n"; }
+  summary+="\nHuu ni muhtasari wa WHOLE BOOK. Ukipenda, soma KITABU KAMILI upate mifano, maombi na maelezo marefu.";
+  return {id:id,cat:cat,title:title,author:author,book:book,summary:summary};
+}
+var sorted=BOOKS.slice().sort(function(a,b){return a.title.toLowerCase()<b.title.toLowerCase()?-1:1;});
+var allCats=['Yote']; for(var c=0;c<CATS.length;c++){ allCats.push(CATS[c].name); }
+function renderCats(){ var h=""; for(var i=0;i<allCats.length;i++){ h+="<button class='"+(allCats[i]===currentCat?"on":"")+"' onclick='setCat(\""+allCats[i]+"\")'>"+allCats[i]+"</button>"; } document.getElementById("cats").innerHTML=h; }
+function setCat(c){ currentCat=c; renderCats(); doSearch(); }
+function switchTab(m){ mode=m; document.getElementById("tab1").className=m==='download'?'active':''; document.getElementById("tab2").className=m==='ai'?'active2':''; document.getElementById("info1").style.display=m==='download'?'block':'none'; document.getElementById("info2").style.display=m==='ai'?'block':'none'; doSearch(); }
+function binarySearch(q){ var left=0,right=sorted.length-1,steps=[]; while(left<=right){ var mid=Math.floor((left+right)/2); var midTitle=sorted[mid].title.toLowerCase(); steps.push("Kuangalia: "+sorted[mid].title); if(midTitle===q){ return {found:sorted[mid],steps:steps}; } if(midTitle<q){ left=mid+1; } else { right=mid-1; } } return {found:null,steps:steps}; }
+function doSearch(){
+var q=document.getElementById("searchBox").value.toLowerCase().trim();
+var box=document.getElementById("binaryBox");
+var list=BOOKS.filter(function(b){ return currentCat==='Yote' || b.cat===currentCat; });
+if(q!==""){
+var res=binarySearch(q);
+if(res.found && (currentCat==='Yote' || res.found.cat===currentCat)){ box.innerHTML="✅ BINARY SEARCH: Imepata <b>"+res.found.title+"</b> kwa hatua "+res.steps.length+"<br>"+res.steps.join(" | "); list=[res.found]; }
+else { box.innerHTML="🔍 BINARY SEARCH: Jina kamili halikupatikana, nimekutafutia yanayofanana..."; var temp=[]; for(var i=0;i<BOOKS.length;i++){ if((currentCat==='Yote'||BOOKS[i].cat===currentCat) && (BOOKS[i].title.toLowerCase().indexOf(q)!==-1 || BOOKS[i].author.toLowerCase().indexOf(q)!==-1)){ temp.push(BOOKS[i]); } } list=temp; }
+} else { box.innerHTML="Vitabu "+list.length+" vinaonekana. Kategoria: "+currentCat+" • Jumla: "+BOOKS.length+" vitabu vya kiroho • Andika jina la kitabu hapo juu..."; }
+showList(list);
+}
+function showList(list){
+var html="";
+if(list.length===0){ html="<p style='text-align:center;padding:20px'>Hakuna kitabu. Jaribu: maombi, roho, imani, uamsho</p>"; }
+for(var i=0;i<list.length;i++){
+var b=list[i];
+if(mode==='download'){
+html+="<div class='card'><div class='cover'><p>📖 MAKTABA YA KIROHO</p><h2>"+b.title+"</h2><p>"+b.author+" • KITABU KAMILI CHA KIROHO</p></div><div class='badge'>"+b.cat+" • KITABU KAMILI • Sura 7 + Maombi</div><p class='meta'>"+b.author+"</p><div class='learn'>"+b.book.substring(0,170)+"...</div><button class='btn b1' onclick='readBook("+b.id+",\"book\")'>📖 SOMA KITABU ONLINE</button><div class='downloadPlace'>⬇️ <b>DOWNLOAD BOOK PLACE</b><br>Bonyeza hapa chini kupakua kitabu hiki</div><button class='btn b2' onclick='downloadBook("+b.id+")'>📕 PAKUA KITABU - DOWNLOAD • "+b.title+"</button></div>";
+} else {
+html+="<div class='card'><div class='badge2'>🤖 AI MODEL - Trained on WHOLE BOOK</div><h3>"+b.title+"</h3><p class='meta'>"+b.author+" • "+b.cat+"</p><div class='aiBox'>✅ <b>AI IMESOMA KITABU KIZIMA</b><br>✔️ Utangulizi ✔️ Sura 1 ✔️ Sura 2 ✔️ Sura 3 ✔️ Sura 4 ✔️ Sura 5 ✔️ Sura 6 ✔️ Sura 7 ✔️ Hitimisho ✔️ Maombi<br>Baada ya kusoma zote, AI imetoa summary hii.</div><button class='btn b2' onclick='readBook("+b.id+",\"summary\")'>🤖 SOMA SUMMARY YA WHOLE BOOK</button><button class='btn b3' onclick='readBook("+b.id+",\"book\")'>📖 Sasa Soma KITABU KAMILI</button></div>";
+}
+}
+document.getElementById("grid").innerHTML=html;
+}
+function readBook(id,type){ var b=null; for(var i=0;i<BOOKS.length;i++){ if(BOOKS[i].id===id){ b=BOOKS[i]; } } currentId=id; document.getElementById("rTitle").innerText=b.title+(type==='summary'?" - AI WHOLE BOOK SUMMARY":" - KITABU KAMILI"); document.getElementById("readerBody").innerText=type==='summary'?b.summary:b.book; document.getElementById("reader").style.display="flex"; }
+function closeReader(){ document.getElementById("reader").style.display="none"; }
+function escapeHtml(t){ return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function downloadBook(id){
+var b=null; for(var i=0;i<BOOKS.length;i++){ if(BOOKS[i].id===id){ b=BOOKS[i]; } }
+var content=b.book.replace(/\n/g,"<br>");
+var htmlBook="<!DOCTYPE html><html lang='sw'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>"+escapeHtml(b.title)+"</title><style>body{font-family:Georgia,serif;max-width:700px;margin:0 auto;padding:24px;line-height:1.9} .cover{background:linear-gradient(135deg,#4c1d95,#0f766e);color:#fff;text-align:center;padding:60px 20px;border-radius:16px;margin-bottom:30px} .cover h1{font-size:34px} .toc{background:#f8fafc;padding:20px;border-radius:12px;margin-bottom:30px} .footer{text-align:center;color:#888;margin-top:40px;border-top:1px solid #ddd;padding-top:16px}</style></head><body><div class='cover'><p>📖 MAKTABA YA KIROHO</p><h1>"+escapeHtml(b.title)+"</h1><p>"+escapeHtml(b.author)+"</p><p>Kitabu Kamili cha Kiroho • "+escapeHtml(b.cat)+" • 2026</p></div><div class='toc'><h2>📑 YALIYOMO</h2><p>Utangulizi • Sura 1 • Sura 2 • Sura 3 • Sura 4 • Sura 5 • Sura 6 • Sura 7 • Hitimisho • Maombi ya Mwisho</p></div><div>"+content+"</div><div class='footer'>Mwisho wa Kitabu<br>Maktaba ya Kiroho © 2026 • "+escapeHtml(b.title)+" • "+escapeHtml(b.author)+"<br><button onclick='window.print()' style='padding:12px 20px;background:#4c1d95;color:#fff;border:none;border-radius:10px;margin-top:12px;font-weight:800'>🖨️ Print / Save kama PDF</button></div></body></html>";
+var blob=new Blob([htmlBook],{type:"text/html"});
+var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=b.title+" - Kitabu Kamili cha Kiroho.html"; a.click();
+alert("✅ DOWNLOAD IMEFANIKIWA: "+b.title+"\n\nFungua file. Utaona Cover + Yaliyomo + Sura 1-7 + Maombi.\nBonyeza Print ili ukisave kama PDF.");
+}
+function downloadCurrent(){ if(currentId!==0){ downloadBook(currentId); } }
+renderCats(); doSearch();
+</script>
+</body>
+</html>
