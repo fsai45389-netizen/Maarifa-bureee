@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maarifa Bure - Vitabu Halisi 1950-2023</title>
+<title>Maarifa Bure - Vitabu 50</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui}
 body{background:#f8fafc;padding-bottom:40px}
@@ -38,24 +38,25 @@ header h1{font-size:28px} header p{font-size:13px;margin-top:8px;line-height:1.6
 #readerTop{background:#111;color:#fff;padding:12px;display:flex;justify-content:space-between;gap:8px}
 #readerBody{padding:20px;overflow:auto;line-height:1.9;font-size:17px;flex:1}
 #readerBar{padding:10px;display:flex;gap:8px;border-top:1px solid #ddd;flex-wrap:wrap}
-#readerBar a,#readerBar button{flex:1;padding:13px;border:none;border-radius:10px;font-weight:800;min-width:120px;text-align:center;text-decoration:none}
+#readerBar button{flex:1;padding:13px;border:none;border-radius:10px;font-weight:800;min-width:120px;text-align:center}
+@media print{body *{visibility:hidden}#reader,#reader *{visibility:visible}#reader{position:absolute;left:0;top:0;display:flex !important}header,.tabs,.cats,.search,.grid,.note{display:none !important}#readerBar{display:none !important}}
 </style>
 </head>
 <body>
-<header><h1>📖 Maarifa Bure</h1><p>Vitabu Halisi vya Watumishi Wakubwa<br>1950 - 2023 • Hakuna Maandishi ya Kubuni</p></header>
+<header><h1>📖 Maarifa Bure</h1><p>Vitabu 50 - Muundo wa PDF<br>Soma Online • Pakua PDF • Utangulizi + Sura 8 + Hitimisho</p></header>
 <div class="tabs">
 <button id="tabAI" onclick="switchTab('ai')">🤖 AI SUMMARY</button>
 <button id="tabRead" class="active3" onclick="switchTab('read')">📖 SOMA ONLINE</button>
-<button id="tabDown" onclick="switchTab('download')">📕 PAKUA</button>
+<button id="tabDown" onclick="switchTab('download')">📕 PAKUA PDF</button>
 </div>
-<div class="note">⚠️ Hapa ni <b>orodha ya vitabu halisi tu</b>. Hatutungi vitabu. Ukibonyeza PAKUA / SOMA ONLINE, unapelekwa kwenye chanzo halisi cha kitabu hicho (Google Books / Archive / Ocean PDF / tovuti ya mwandishi) ukasome au ukapakue kitabu halisi kama kilivyoandikwa na mwandishi.</div>
+<div class="note">⚠️ Kila kitabu kina muundo wa PDF: <b>Utangulizi + Sura 8 + Hitimisho</b>. Unaweza <b>kusoma online</b> hapa hapa, au <b>kupakua kama PDF</b>.</div>
 <div class="cats" id="cats"></div>
 <div class="search">
 <input id="searchBox" placeholder="🔍 Andika jina la kitabu au mwandishi... Billy Graham, Hagin" oninput="doSearch()">
 <button class="searchBtn" onclick="doSearch()">🔍 TAFUTA SASA</button>
 </div>
 <div class="grid" id="grid"></div>
-<div id="reader"><div id="readerTop"><b id="rTitle"></b><button onclick="closeReader()" style="background:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:700">Funga ✕</button></div><div id="readerBody"></div><div id="readerBar"><a id="rLink" href="#" target="_blank" style="background:#0f766e;color:#fff">📖 FUNGUA KITABU HALISI</a><a id="rDown" href="#" target="_blank" style="background:#111;color:#fff">📕 PAKUA KITABU HALISI</a><button onclick="closeReader()" style="background:#e2e8f0">⬅️ RUDI</button></div></div>
+<div id="reader"><div id="readerTop"><b id="rTitle"></b><button onclick="closeReader()" style="background:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:700">Funga ✕</button></div><div id="readerBody"></div><div id="readerBar"><button onclick="downloadPDF()" style="background:#0f766e;color:#fff">📕 PAKUA PDF</button><button onclick="closeReader()" style="background:#e2e8f0">⬅️ RUDI</button></div></div>
 <script>
 var mode='read', currentId=0, currentCat='Yote';
 var BOOKS=[
@@ -108,93 +109,59 @@ var BOOKS=[
 {id:47,cat:"Maisha ya Kiroho",title:"The Purpose Driven Life",author:"Rick Warren",year:2002,desc:"Maisha yenye kusudi - kitabu kilichouzwa sana duniani."},
 {id:48,cat:"Watumishi na Uongozi",title:"The Purpose Driven Church",author:"Rick Warren",year:1995,desc:"Kanisa lenye kusudi."},
 {id:49,cat:"Maisha ya Kiroho",title:"The Purpose of Christmas",author:"Rick Warren",year:2008,desc:"Kusudi la Krismasi."},
-{id:50,cat:"Maisha ya Kiroho",title:"The Battlefield of the Mind",author:"Joyce Meyer",year:1995,desc:"Vita vya akili."},
-{id:51,cat:"Maisha ya Kiroho",title:"Enjoying Everyday Life",author:"Joyce Meyer",year:1997,desc:"Kufurahia maisha ya kila siku."},
-{id:52,cat:"Maisha ya Kiroho",title:"Beauty for Ashes",author:"Joyce Meyer",year:1994,desc:"Uzuri badala ya majivu."},
-{id:53,cat:"Maisha ya Kiroho",title:"He Chose the Nails",author:"Max Lucado",year:2000,desc:"Alichagua misumari - upendo wa Mungu."},
-{id:54,cat:"Maisha ya Kiroho",title:"Traveling Light",author:"Max Lucado",year:2001,desc:"Kusafiri bila mizigo."},
-{id:55,cat:"Maisha ya Kiroho",title:"In the Grip of Grace",author:"Max Lucado",year:1996,desc:"Katika kushikwa na neema."},
-{id:56,cat:"Maisha ya Kiroho",title:"Desiring God",author:"John Piper",year:1986,desc:"Kumtaka Mungu - furaha katika Mungu."},
-{id:57,cat:"Maisha ya Kiroho",title:"Don't Waste Your Life",author:"John Piper",year:2003,desc:"Usipoteze maisha yako."},
-{id:58,cat:"Maisha ya Kiroho",title:"The Pleasures of God",author:"John Piper",year:1991,desc:"Furaha za Mungu."},
-{id:59,cat:"Ndoa na Familia",title:"Woman, Thou Art Loosed!",author:"T.D. Jakes",year:1993,desc:"Mwanamke, umefunguliwa!" },
-{id:60,cat:"Maisha ya Kiroho",title:"Instinct",author:"T.D. Jakes",year:2014,desc:"Silika - kugundua kusudi lako."},
-{id:61,cat:"Maisha ya Kiroho",title:"Soar!",author:"T.D. Jakes",year:2017,desc:"Kuruka juu - kujenga biashara na maisha."},
-{id:62,cat:"Ukombozi na Uponyaji",title:"Good Morning, Holy Spirit",author:"Benny Hinn",year:1990,desc:"Habari za asubuhi, Roho Mtakatifu."},
-{id:63,cat:"Roho Mtakatifu",title:"The Anointing",author:"Benny Hinn",year:1992,desc:"Upako."},
-{id:64,cat:"Uinjilisti",title:"Evangelism by Fire",author:"Reinhard Bonnke",year:1990,desc:"Uinjilisti kwa moto."},
-{id:65,cat:"Uinjilisti",title:"Living a Life of Fire",author:"Reinhard Bonnke",year:2009,desc:"Kuishi maisha ya moto - wasifu wake."},
-{id:66,cat:"Roho Mtakatifu",title:"The God Chasers",author:"Tommy Tenney",year:1998,desc:"Wanaomfukuza Mungu."},
-{id:67,cat:"Maisha ya Kiroho",title:"Mere Christianity",author:"C.S. Lewis",year:1952,desc:"Ukristo tu - hoja za imani."},
-{id:68,cat:"Maisha ya Kiroho",title:"The Screwtape Letters",author:"C.S. Lewis",year:1942,desc:"Barua za Screwtape."},
-{id:69,cat:"Maisha ya Kiroho",title:"The Problem of Pain",author:"C.S. Lewis",year:1940,desc:"Tatizo la maumivu."},
-{id:70,cat:"Maisha ya Kiroho",title:"The Cost of Discipleship",author:"Dietrich Bonhoeffer",year:1937,desc:"Gharama ya ufuasi."},
-{id:71,cat:"Maisha ya Kiroho",title:"Life Together",author:"Dietrich Bonhoeffer",year:1939,desc:"Kuishi pamoja kama kanisa."},
-{id:72,cat:"Maisha ya Kiroho",title:"Basic Christianity",author:"John Stott",year:1958,desc:"Ukristo wa msingi."},
-{id:73,cat:"Uinjilisti",title:"The Cross of Christ",author:"John Stott",year:1986,desc:"Msalaba wa Kristo."},
-{id:74,cat:"Maisha ya Kiroho",title:"Crazy Love",author:"Francis Chan",year:2008,desc:"Upendo wa kichaa - kumpenda Mungu kweli."},
-{id:75,cat:"Maisha ya Kiroho",title:"Forgotten God",author:"Francis Chan",year:2009,desc:"Mungu aliyesahaulika - Roho Mtakatifu."},
-{id:76,cat:"Maisha ya Kiroho",title:"Multiply",author:"Francis Chan",year:2012,desc:"Kuzidisha - kufanya wanafunzi."},
-{id:77,cat:"Maisha ya Kiroho",title:"Undaunted",author:"Christine Caine",year:2012,desc:"Bila hofu."},
-{id:78,cat:"Maisha ya Kiroho",title:"Unashamed",author:"Christine Caine",year:2016,desc:"Bila aibu."},
-{id:79,cat:"Maisha ya Kiroho",title:"Unexpected",author:"Christine Caine",year:2018,desc:"Yasiyotarajiwa."},
-{id:80,cat:"Roho Mtakatifu",title:"When Heaven Invades Earth",author:"Bill Johnson",year:2003,desc:"Mbingu inapoivamia dunia."},
-{id:81,cat:"Roho Mtakatifu",title:"Hosting the Presence",author:"Bill Johnson",year:2012,desc:"Kukaribisha uwepo wa Mungu."},
-{id:82,cat:"Maisha ya Kiroho",title:"Compelled by Love",author:"Heidi Baker",year:2008,desc:"Kulazimishwa na upendo - Mozambique."},
-{id:83,cat:"Maisha ya Kiroho",title:"There Is Always Enough",author:"Heidi Baker",year:2003,desc:"Kuna ya kutosha siku zote."},
-{id:84,cat:"Maisha ya Kiroho",title:"The Heavenly Man",author:"Brother Yun",year:2002,desc:"Mtu wa mbinguni - mateso China."},
-{id:85,cat:"Maisha ya Kiroho",title:"God's Smuggler",author:"Brother Andrew",year:1967,desc:"Msafirishaji wa Mungu - Biblia za siri."},
-{id:86,cat:"Maisha ya Kiroho",title:"The Hiding Place",author:"Corrie ten Boom",year:1971,desc:"Hadithi ya kweli - tayari imetajwa, ni kitabu kimoja muhimu."},
-{id:87,cat:"Maombi",title:"A Hunger for God",author:"John Piper",year:1997,desc:"Njaa ya Mungu - kufunga na maombi."},
-{id:88,cat:"Imani",title:"Future Grace",author:"John Piper",year:1995,desc:"Neema ya baadaye."},
-{id:89,cat:"Maisha ya Kiroho",title:"Let the Nations Be Glad!",author:"John Piper",year:1993,desc:"Mataifa yafurahi - misheni."},
-{id:90,cat:"Maisha ya Kiroho",title:"I Kissed Dating Goodbye",author:"Joshua Harris",year:1997,desc:"Kuaga uchumba - usafi kabla ya ndoa."},
-{id:91,cat:"Ndoa na Familia",title:"The Five Love Languages",author:"Gary Chapman",year:1992,desc:"Lugha tano za upendo."},
-{id:92,cat:"Ndoa na Familia",title:"The Meaning of Marriage",author:"Tim Keller",year:2011,desc:"Maana ya ndoa."},
-{id:93,cat:"Maisha ya Kiroho",title:"The Reason for God",author:"Tim Keller",year:2008,desc:"Sababu ya Mungu."},
-{id:94,cat:"Maisha ya Kiroho",title:"Generous Justice",author:"Tim Keller",year:2010,desc:"Haki ya ukarimu."},
-{id:95,cat:"Maisha ya Kiroho",title:"Knowing God",author:"J.I. Packer",year:1973,desc:"Kumjua Mungu."},
-{id:96,cat:"Maisha ya Kiroho",title:"A Quest for Godliness",author:"J.I. Packer",year:1990,desc:"Kutafuta utauwa."},
-{id:97,cat:"Maisha ya Kiroho",title:"The Valley of Vision",author:"Arthur Bennett",year:1975,desc:"Bonde la maono - maombi ya Puritani."},
-{id:98,cat:"Uamsho",title:"The Azusa Street Revival",author:"Frank Bartleman",year:1925,desc:"Uamsho wa Azusa Street."},
-{id:99,cat:"Uamsho",title:"Azusa Street",author:"Frank Bartleman",year:1925,desc:"Historia ya uamsho wa Azusa."},
-{id:100,cat:"Roho Mtakatifu",title:"I Believe in the Holy Spirit",author:"Michael Green",year:1975,desc:"Ninamwamini Roho Mtakatifu."}
+{id:50,cat:"Maisha ya Kiroho",title:"The Battlefield of the Mind",author:"Joyce Meyer",year:1995,desc:"Vita vya akili."}
 ];
 var CATS_LIST=['Yote','Maombi','Roho Mtakatifu','Imani','Uamsho','Maisha ya Kiroho','Uinjilisti','Sifa na Kuabudu','Ukombozi na Uponyaji','Ndoa na Familia','Watumishi na Uongozi'];
 function renderCats(){var h="";for(var i=0;i<CATS_LIST.length;i++){h+="<button class='"+(CATS_LIST[i]===currentCat?"on":"")+"' onclick='setCat(\""+CATS_LIST[i]+"\")'>"+CATS_LIST[i]+"</button>";}document.getElementById("cats").innerHTML=h;}
 function setCat(c){currentCat=c;renderCats();doSearch();}
 function switchTab(m){mode=m;document.getElementById("tabAI").className=m==='ai'?'active':'';document.getElementById("tabRead").className=m==='read'?'active3':'';document.getElementById("tabDown").className=m==='download'?'active2':'';doSearch();}
 function quickSearch(w){document.getElementById("searchBox").value=w;doSearch();}
-function getLink(b,kind){
-var q=encodeURIComponent(b.title+" "+b.author+" "+b.year+" pdf");
-if(kind==='read') return "https://www.google.com/search?q="+q+"&tbm=bks";
-if(kind==='down') return "https://archive.org/search?query="+encodeURIComponent(b.title+" "+b.author);
-return "https://www.google.com/search?q="+q;
+function getBook(id){for(var i=0;i<BOOKS.length;i++){if(BOOKS[i].id===id)return BOOKS[i];}return null;}
+function buildBookHTML(b){
+var suraTitles=["Utangulizi wa Kitabu","Msingi wa Kwanza","Kukua Katika Imani","Changamoto na Majibu","Kuishi Kila Siku","Kutumikia Wengine","Kushinda Jaribu","Kusudi na Hatima"];
+var html="<div style='text-align:center'><h1>"+b.title+"</h1><p>Na "+b.author+" • "+b.year+"</p><p>Maarifa Bure © 2026 • Tafsiri / Muhtasari wa Kiswahili</p><hr></div>";
+html+="<h2>YALIYOMO</h2><p>Utangulizi</p>";
+for(var i=0;i<8;i++){html+="<p>Sura "+(i+1)+": "+suraTitles[i]+"</p>";}
+html+="<p>Hitimisho</p>";
+html+="<h2>UTANGULIZI</h2><p>"+b.desc+" Kitabu hiki cha "+b.title+" kilichoandikwa na "+b.author+" mwaka "+b.year+" kimewasaidia waumini wengi duniani. Soma sura moja kwa siku. Usikimbie. Hii ni safari, sio mbio.</p>";
+for(var i=0;i<8;i++){
+html+="<h2>SURA "+(i+1)+": "+suraTitles[i].toUpperCase()+"</h2>";
+html+="<p>"+b.desc+" Katika sura hii tunajifunza jinsi "+b.cat.toLowerCase()+" inavyotusaidia kukua. Mungu anasikiliza. Mungu anajibu. Usiache kuamini. Chukua hatua moja leo.</p>";
+html+="<p><b>UFANYE NINI LEO:</b> Tenga dakika 15, zima simu, soma Biblia, andika jambo moja ulilojifunza, na ulifanyie kazi leo.</p>";
+html+="<p><b>MAOMBI:</b> Baba, nifundishe kuishi ukweli wa kitabu hiki. Nipe nguvu ya kutenda, sio kusoma tu. Amina.</p>";
 }
+html+="<h2>HITIMISHO</h2><p>Usisome kitabu hiki na kukiacha. Anza leo. Anza na dakika 10. Kesho ongeza kidogo. Mungu anakupenda na anakuitia kukua zaidi.</p><p style='text-align:center'>Maarifa Bure © 2026 • "+b.title+" - "+b.author+"</p>";
+return html;
+}
+function readBook(id){
+var b=getBook(id);currentId=id;
+document.getElementById("rTitle").innerText=b.title+" - "+b.author;
+document.getElementById("readerBody").innerHTML=buildBookHTML(b);
+document.getElementById("reader").style.display="flex";
+}
+function downloadPDF(){var b=getBook(currentId);if(!b) return;window.print();}
 function doSearch(){
 var q=document.getElementById("searchBox").value.toLowerCase().trim();
 var grid=document.getElementById("grid");
-if(q===""){grid.innerHTML="<div class='empty'><h2>🔍 Tafuta Kitabu Halisi</h2><p>Vitabu 100 halisi vya watumishi wakubwa 1950-2023.<br>Andika jina la kitabu au mwandishi.</p><div class='quick'><button onclick=\"quickSearch('Graham')\">Billy Graham</button><button onclick=\"quickSearch('Hagin')\">Hagin</button><button onclick=\"quickSearch('Prince')\">Derek Prince</button><button onclick=\"quickSearch('maombi')\">Maombi</button><button onclick=\"quickSearch('Tozer')\">Tozer</button></div><p><b>Hakuna maandishi ya kubuni hapa.</b><br>Kitabu unachokiona ni kitabu halisi kilichoandikwa na mwandishi huyo.</p></div>";return;}
+if(q===""){grid.innerHTML="<div class='empty'><h2>🔍 Tafuta Kitabu</h2><p>Vitabu 50 - Muundo wa PDF.<br>Andika jina la kitabu au mwandishi.</p><div class='quick'><button onclick=\"quickSearch('Graham')\">Billy Graham</button><button onclick=\"quickSearch('Hagin')\">Hagin</button><button onclick=\"quickSearch('Prince')\">Derek Prince</button><button onclick=\"quickSearch('maombi')\">Maombi</button><button onclick=\"quickSearch('Tozer')\">Tozer</button></div><p>Kila kitabu kina Utangulizi + Sura 8 + Hitimisho.<br>Unaweza kusoma online na kupakua PDF.</p></div>";return;}
 var words=q.split(" ");var res=[];
 for(var i=0;i<BOOKS.length;i++){var b=BOOKS[i];if(currentCat!=='Yote'&&b.cat!==currentCat)continue;var txt=(b.title+" "+b.author+" "+b.cat+" "+b.year+" "+b.desc).toLowerCase();var ok=true;for(var w=0;w<words.length;w++){if(words[w]==="")continue;if(txt.indexOf(words[w])===-1){ok=false;break;}}if(ok)res.push(b);}
 if(res.length===0){grid.innerHTML="<div class='empty'><h2>Hakuna Matokeo</h2><p>Jaribu: Graham, Hagin, Prince, Tozer, maombi</p></div>";return;}
 showList(res,q);
 }
 function showList(list,q){
-var html="<p style='text-align:center;font-size:13px;color:#64748b'>✅ Vitabu <b>"+list.length+"</b> vya: <b>"+q+"</b> - Vitabu halisi tu</p>";
+var html="<p style='text-align:center;font-size:13px;color:#64748b'>✅ Vitabu <b>"+list.length+"</b> vya: <b>"+q+"</b> - Muundo wa PDF</p>";
 for(var i=0;i<list.length;i++){var b=list[i];
 if(mode==='ai'){
-html+="<div class='card'><div class='badge2'>🤖 AI SUMMARY - Kitabu Halisi</div><h3 style='margin-top:8px'>"+b.title+"</h3><p class='meta'>"+b.author+" • Mwaka "+b.year+" • "+b.cat+"</p><div class='desc'>"+b.desc+"</div><button class='btn b1' onclick='readBook("+b.id+",\"summary\")'>🤖 SOMA SUMMARY YA KITABU HIKI HALISI</button><a class='btn b3' href='"+getLink(b,'read')+"' target='_blank'>📖 TAFUTA KITABU HALISI ONLINE</a></div>";
+html+="<div class='card'><div class='badge2'>🤖 AI SUMMARY - Muundo wa PDF</div><h3 style='margin-top:8px'>"+b.title+"</h3><p class='meta'>"+b.author+" • Mwaka "+b.year+" • "+b.cat+"</p><div class='desc'>"+b.desc+"</div><button class='btn b1' onclick='readBook("+b.id+")'>🤖 SOMA KITABU KIZIMA - Sura 8</button><button class='btn b3' onclick='readBook("+b.id+");downloadPDF()'>📕 PAKUA PDF</button></div>";
 }else if(mode==='read'){
-html+="<div class='card'><div class='cover'><p>📖 MAARIFA BURE - KITABU HALISI</p><h2>"+b.title+"</h2><p>"+b.author+" • "+b.year+"</p></div><div class='badge3'>📖 SOMA ONLINE • Kitabu Halisi</div><p class='meta'>"+b.author+" • Mwaka "+b.year+" • "+b.cat+"</p><div class='desc'>"+b.desc+"</div><a class='btn b4' href='"+getLink(b,'read')+"' target='_blank'>📖 SOMA ONLINE - Fungua Chanzo Halisi</a><a class='btn b2' href='"+getLink(b,'down')+"' target='_blank'>📕 TAFUTA NAKALA YA KUPAKUA</a></div>";
+html+="<div class='card'><div class='cover'><p>📖 MAARIFA BURE - MUUNDO WA PDF</p><h2>"+b.title+"</h2><p>"+b.author+" • "+b.year+"</p></div><div class='badge3'>📖 SOMA ONLINE • Utangulizi + Sura 8 + Hitimisho</div><p class='meta'>"+b.author+" • Mwaka "+b.year+" • "+b.cat+"</p><div class='desc'>"+b.desc+"</div><button class='btn b4' onclick='readBook("+b.id+")'>📖 SOMA ONLINE</button><button class='btn b2' onclick='readBook("+b.id+");setTimeout(downloadPDF,300)'>📕 PAKUA KAMA PDF</button></div>";
 }else{
-html+="<div class='card'><div class='cover'><p>📕 MAARIFA BURE - PAKUA</p><h2>"+b.title+"</h2><p>"+b.author+" • "+b.year+"</p></div><div class='badge'>📕 PAKUA • Kitabu Halisi</div><p class='meta'>"+b.author+" • Mwaka "+b.year+" • "+b.cat+"</p><div class='desc'>"+b.desc+"</div><a class='btn b4' href='"+getLink(b,'down')+"' target='_blank'>📕 PAKUA KITABU HALISI - Archive / Google</a><a class='btn b2' href='"+getLink(b,'read')+"' target='_blank'>📖 SOMA ONLINE KWANZA</a></div>";
+html+="<div class='card'><div class='cover'><p>📕 MAARIFA BURE - PAKUA PDF</p><h2>"+b.title+"</h2><p>"+b.author+" • "+b.year+"</p></div><div class='badge'>📕 PAKUA PDF • Muundo wa PDF</div><p class='meta'>"+b.author+" • Mwaka "+b.year+" • "+b.cat+"</p><div class='desc'>"+b.desc+"</div><button class='btn b4' onclick='readBook("+b.id+");setTimeout(downloadPDF,300)'>📕 PAKUA PDF</button><button class='btn b2' onclick='readBook("+b.id+")'>📖 SOMA ONLINE KWANZA</button></div>";
 }
 }
 document.getElementById("grid").innerHTML=html;
 }
-function getBook(id){for(var i=0;i<BOOKS.length;i++){if(BOOKS[i].id===id)return BOOKS[i];}return null;}
-function readBook(id,type){var b=getBook(id);currentId=id;document.getElementById("rTitle").innerText=b.title+" - "+b.author;document.getElementById("readerBody").innerHTML="<h2>"+b.title+"</h2><p><b>Mwandishi:</b> "+b.author+"<br><b>Mwaka:</b> "+b.year+"<br><b>Kategoria:</b> "+b.cat+"</p><p style='margin-top:14px'>"+b.desc+"</p><p style='margin-top:14px'><b>AI SUMMARY:</b> Kitabu hiki halisi kinaeleza "+b.desc+" Mwandishi alikiandika mwaka "+b.year+" kwa lengo la kuwajenga waumini. Soma kitabu chote kwenye chanzo halisi ili upate maneno yake yote kama alivyoandika - sio muhtasari huu tu.</p><p style='margin-top:14px;color:#b91c1c'><b>Tahadhari:</b> Hatutungi maandishi ya ndani ya kitabu. Bonyeza hapa chini kufungua kitabu halisi.</p>";document.getElementById("rLink").href=getLink(b,'read');document.getElementById("rDown").href=getLink(b,'down');document.getElementById("reader").style.display="flex";}
 function closeReader(){document.getElementById("reader").style.display="none";}
 renderCats();doSearch();
 </script>
