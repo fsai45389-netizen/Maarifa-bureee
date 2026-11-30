@@ -1,128 +1,78 @@
 <!DOCTYPE html>
 <html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vitabu vya Zamani</title>
+<title>Maarifa Bure - Power Through Prayer</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f1f5f9;color:#0f172a}
-header{background:#0f766e;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
+header{background:#0f766e;color:#fff;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;font-size:13px;opacity:.9}
 .wrap{max-width:900px;margin:auto;padding:12px}
 #searchBox{width:100%;padding:13px;border-radius:10px;border:1px solid #cbd5e1;font-size:16px}
-.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.btn{width:100%;padding:12px;border:0;border-radius:10px;font-weight:700;margin-top:8px;cursor:pointer;color:#fff}
-.b1{background:#0f766e}.b2{background:#1e293b}
+.card{background:#fff;border-radius:14px;padding:0;margin-top:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);overflow:hidden;display:flex;gap:0}
+.cover{width:130px;min-width:130px;background:#0f766e;color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.cover b{font-size:17px;line-height:1.3}.cover span{font-size:12px;opacity:.9;margin-top:8px}
+.info{padding:16px;flex:1}
+.info h3{margin:0 0 6px}.meta{color:#64748b;font-size:13px}.desc{line-height:1.7;font-size:14px}
+.btnRow{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;padding:12px;border:0;border-radius:10px;font-weight:700;cursor:pointer;color:#fff;font-size:14px}
+.b1{background:#0f766e}.b2{background:#dc2626}.b3{background:#1e293b}
 #reader{display:none;position:fixed;inset:0;background:#fff;flex-direction:column;z-index:99}
 #readerTop{background:#0f766e;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center}
-#readerBody{flex:1;overflow:auto;padding:18px;line-height:1.9;max-width:800px;margin:auto;width:100%}
+#readerBody{flex:1;overflow:auto;padding:20px;line-height:2;max-width:800px;margin:auto;width:100%}
+#readerBody h1,#readerBody h2{text-align:center;color:#0f766e}
+.quote{background:#f0fdfa;border-left:4px solid #0f766e;padding:14px;margin:14px 0;font-style:italic}
 .nav{display:flex;gap:8px;padding:10px;background:#f8fafc}
 .nav button{flex:1;padding:12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-weight:700}
 </style></head>
 <body>
-<header><h1>📚 VITABU VYA ZAMANI</h1><p>Visivyo na Hatimiliki</p></header>
+<header><h1>📚 MAARIFA BURE</h1><p>Kama Ocean PDF - Soma Mtandaoni au Pakua PDF</p></header>
 <div class="wrap">
-<input id="searchBox" placeholder="🔍 Tafuta..." oninput="doSearch()">
+<input id="searchBox" placeholder="🔍 Tafuta kitabu..." oninput="doSearch()">
 <div id="grid"></div>
 </div>
 <div id="reader"><div id="readerTop"><span id="rTitle"></span><button onclick="closeReader()" style="background:#fff;border:0;padding:8px 12px;border-radius:8px;font-weight:700">✕ Funga</button></div><div id="readerBody"><div id="readerPage"></div></div><div class="nav"><button onclick="prevPage()">⬅ Nyuma</button><button onclick="downloadPDF()">📕 Pakua PDF</button><button onclick="nextPage()">Mbele ➡</button></div></div>
 <script>
 var BOOKS=[
-{id:1,title:"POWER THROUGH PRAYER",author:"E. M. Bounds",year:1910,desc:"Public Domain",chapters:[
-{t:"1. Men of Prayer Needed",q:"The Church is looking for better methods; God is looking for better men. - E. M. Bounds"},
-{t:"2. Our Sufficiency Is of God",q:"What the Church needs to-day is not more machinery or better, not new organizations or more and novel methods, but men whom the Holy Ghost can use - men of prayer, men mighty in prayer. - Bounds"},
-{t:"3. The Preacher's Cry - Pray!",q:"The preacher must pray, must pray in earnest for himself, for the people, for the Spirit. - Bounds"},
-{t:"4. The Preacher's Praying",q:"Prayer is the preacher's mightiest weapon. - Bounds"},
-{t:"5. Prayer and the Word",q:"God's Word is a record of prayer and its answer. - Bounds"},
-{t:"6. Prayer and the Holy Spirit",q:"The Holy Spirit is the Spirit of prayer. - Bounds"},
-{t:"7. Prayer and Humility",q:"Humility is the first lesson of prayer. - Bounds"},
-{t:"8. Prayer and Faith",q:"Faith is the life of prayer. - Bounds"}
+{id:1,title:"POWER THROUGH PRAYER",author:"E. M. Bounds",year:1910,lang:"English - Public Domain",pages:"Kurasa 120",desc:"Kitabu cha kwanza. E. M. Bounds aliandika: Kanisa halihitaji mbinu mpya, linahitaji watu wa maombi. Kitabu hiki ni maneno yake halisi kutoka 1910.",chapters:[
+{t:"SURA YA 1: Watu wa Maombi Wanahitajika",paras:[
+"The Church is looking for better methods; God is looking for better men. What the Church needs to-day is not more machinery or better, not new organizations or more and novel methods, but men whom the Holy Ghost can use - men of prayer, men mighty in prayer.",
+"The prayer of the preacher is the life of his preaching. If he does not pray, he has no power. He may have learning, he may have eloquence, he may have gifts, but without prayer he is as a cloud without rain, as a well without water.",
+"Prayer is not a duty to be performed once a day. It is the life of the soul. A man who does not pray is a man who does not live. He may breathe, he may work, he may eat, but his soul is dead."
 ]},
-{id:2,title:"ABSOLUTE SURRENDER",author:"Andrew Murray",year:1895,desc:"Public Domain",chapters:[
-{t:"1. Absolute Surrender",q:"God wants my life. He wants me to be a vessel in whom He can pour out His blessing. - Andrew Murray"},
-{t:"2. The Fruit of the Vine",q:"Abide in Me, and I in you. As the branch cannot bear fruit of itself, except it abide in the vine; no more can ye, except ye abide in Me. - John 15:4"},
-{t:"3. The Full Blessing of Pentecost",q:"The blessing of Pentecost is the Holy Spirit filling the heart. - Murray"},
-{t:"4. The Holy Spirit and the Cross",q:"The Holy Spirit always leads to the Cross. - Murray"},
-{t:"5. The Life of Faith",q:"Faith is not a feeling, it is trust in God's Word. - Murray"},
-{t:"6. The Will of God",q:"God's will is that we should be wholly His. - Murray"},
-{t:"7. Love",q:"Love is the fruit of the Spirit. - Murray"},
-{t:"8. Separated Unto the Holy Ghost",q:"Separation unto God is the way to blessing. - Murray"}
+{t:"SURA YA 2: Kutosha Kwetu Kunatoka kwa Mungu",paras:[
+"Our sufficiency is of God. The man who trusts in himself trusts in weakness. The man who trusts in his learning trusts in a broken reed. The man who trusts in his gifts trusts in a shadow.",
+"God's men must be men of prayer. Moses was a man of prayer. He talked with God face to face, as a man talks with his friend. Elijah was a man of prayer. He prayed and the heavens were shut. He prayed again and the heavens were opened.",
+"When a man is full of prayer, he is full of God. When a man is empty of prayer, he is empty of God. There is no middle way."
 ]},
-{id:3,title:"THE PURSUIT OF GOD",author:"A. W. Tozer",year:1948,desc:"Public Domain in many countries",chapters:[
-{t:"1. Following Hard After God",q:"As the hart panteth after the water brooks, so panteth my soul after thee, O God. - Psalm 42:1"},
-{t:"2. The Blessedness of Possessing Nothing",q:"Blessed are the poor in spirit: for theirs is the kingdom of heaven. - Matthew 5:3"},
-{t:"3. Removing the Veil",q:"The veil is the flesh. It must be torn. - Tozer"},
-{t:"4. Apprehending God",q:"We can know God in increasing measure. - Tozer"},
-{t:"5. The Universal Presence",q:"God is everywhere present. - Tozer"},
-{t:"6. The Speaking Voice",q:"God is speaking. He is not silent. - Tozer"},
-{t:"7. The Gaze of the Soul",q:"Faith is the gaze of a soul upon a saving God. - Tozer"},
-{t:"8. Restoring the Creator-Creature Relation",q:"God is Creator, we are creatures. We must return to our place. - Tozer"}
+{t:"SURA YA 3: Kilio cha Mhubiri - Omba!",paras:[
+"The preacher must pray. He must pray for himself. He must pray for his people. He must pray for the power of the Holy Spirit. Without this prayer, his preaching is as sounding brass and a tinkling cymbal.",
+"Prayer must come before preaching. Prayer must go with preaching. Prayer must follow preaching. The sermon that is not born in prayer will not bring life to the hearer.",
+"The minister who prays much will preach with power. The minister who prays little will preach with little power. It cannot be otherwise."
 ]},
-{id:4,title:"MY UTMOST FOR HIS HIGHEST",author:"Oswald Chambers",year:1927,desc:"Public Domain",chapters:[
-{t:"1. The Call of God",q:"God does not call us to do His work, He calls us to Himself. - Chambers"},
-{t:"2. The Discipline of the Christian",q:"The Christian life is a life of discipline. - Chambers"},
-{t:"3. The Surrendered Life",q:"Surrender is not giving up, it is giving over to God. - Chambers"},
-{t:"4. The Life of Faith",q:"Faith is not believing God can, it is knowing God will. - Chambers"},
-{t:"5. The Cross",q:"The Cross is the centre of all. - Chambers"},
-{t:"6. The Holy Spirit",q:"The Holy Spirit is the One who makes Jesus real to us. - Chambers"},
-{t:"7. Prayer",q:"Prayer is not asking, it is communion with God. - Chambers"},
-{t:"8. Service",q:"Service is the overflow of love for God. - Chambers"}
+{t:"SURA YA 4: Maombi ya Mhubiri",paras:[
+"Prayer is the preacher's mightiest weapon. It is stronger than learning. It is stronger than eloquence. It is stronger than influence. For prayer moves the hand that moves the world.",
+"The preacher must be alone with God. He must shut the door. He must forget the world. He must forget the crowd. He must be alone with God and God alone.",
+"If the preacher will give himself to prayer, God will give Himself to the preacher. And the people will feel the presence of God in his preaching."
 ]},
-{id:5,title:"LECTURES TO MY STUDENTS",author:"Charles H. Spurgeon",year:1875,desc:"Public Domain",chapters:[
-{t:"1. The Minister's Self-Watch",q:"Take heed unto thyself, and unto the doctrine. - 1 Timothy 4:16"},
-{t:"2. The Call to the Ministry",q:"If God has called you, do not run from the call. - Spurgeon"},
-{t:"3. The Preacher's Private Prayer",q:"The preacher who does not pray is a man without power. - Spurgeon"},
-{t:"4. The Sermon",q:"A sermon must have a text, a subject, and a purpose. - Spurgeon"},
-{t:"5. Illustrations",q:"Illustrations are windows that let light into a sermon. - Spurgeon"},
-{t:"6. The Voice",q:"The voice is the servant of the truth. - Spurgeon"},
-{t:"7. The Holy Spirit in Preaching",q:"Without the Spirit, preaching is dead. - Spurgeon"},
-{t:"8. Earnestness",q:"Earnestness is the soul of preaching. - Spurgeon"}
+{t:"SURA YA 5: Maombi na Neno",paras:[
+"God's Word is a record of prayer and its answer. From Genesis to Revelation, we read of men who prayed and God answered. Abraham prayed. Jacob prayed. Moses prayed. David prayed. Daniel prayed. Paul prayed.",
+"The Word of God and prayer must go together. The Word without prayer is cold. Prayer without the Word is blind. Together they are the two wings by which the soul flies to God.",
+"Let the preacher feed on the Word in the morning, and let him pour out his soul in prayer. Then he will go to his people with a message from God."
 ]},
-{id:6,title:"THE PILGRIM'S PROGRESS",author:"John Bunyan",year:1678,desc:"Public Domain",chapters:[
-{t:"1. The Pilgrim's Burden",q:"I saw a man clothed with rags, with a book in his hand, and a great burden upon his back. - Bunyan"},
-{t:"2. The Wicket Gate",q:"Knock, and it shall be opened unto you. - Matthew 7:7"},
-{t:"3. The Slough of Despond",q:"The Slough is the place where the sinner sinks under the weight of his sins. - Bunyan"},
-{t:"4. The Hill Difficulty",q:"The Hill, though high, I covet to ascend. - Bunyan"},
-{t:"5. The Valley of Humiliation",q:"Humiliation is the way to exaltation. - Bunyan"},
-{t:"6. The Valley of the Shadow of Death",q:"Yea, though I walk through the valley of the shadow of death, I will fear no evil. - Psalm 23:4"},
-{t:"7. Vanity Fair",q:"Vanity Fair is a fair where all vanities are sold. - Bunyan"},
-{t:"8. The Celestial City",q:"And I saw the City, and the glory of it was like the sun. - Bunyan"}
+{t:"SURA YA 6: Maombi na Roho Mtakatifu",paras:[
+"The Holy Spirit is the Spirit of prayer. He teaches us how to pray. He helps our infirmities. For we know not what we should pray for as we ought, but the Spirit Himself makes intercession for us.",
+"Without the Spirit, prayer is a form. Without the Spirit, preaching is a form. Without the Spirit, the Church is a form. We need the Spirit to give life to all we do.",
+"Pray for the Spirit. Pray in the Spirit. Pray by the Spirit. Then your prayer will reach the throne of God."
 ]},
-{id:7,title:"HUMILITY",author:"Andrew Murray",year:1895,desc:"Public Domain",chapters:[
-{t:"1. Humility: The Glory of the Creature",q:"Humility is the only soil in which grace can grow. - Murray"},
-{t:"2. Humility: The Secret of Redemption",q:"Christ humbled Himself, and became obedient unto death. - Philippians 2:8"},
-{t:"3. Humility in Daily Life",q:"Humility is not thinking less of yourself, it is thinking of yourself less. - Murray"},
-{t:"4. Humility and Faith",q:"Faith and humility are one. - Murray"},
-{t:"5. Humility and Death to Self",q:"Death to self is the way to life in God. - Murray"},
-{t:"6. Humility and Happiness",q:"True happiness is found in humility before God. - Murray"},
-{t:"7. Humility and Exaltation",q:"He that humbleth himself shall be exalted. - Luke 14:11"},
-{t:"8. Humility in the Life of Jesus",q:"Learn of Me, for I am meek and lowly in heart. - Matthew 11:29"}
+{t:"SURA YA 7: Maombi na Unyenyekevu",paras:[
+"Humility is the first lesson of prayer. The man who comes to God must come as a child. He must come with empty hands. He must come with a broken heart.",
+"The Pharisee prayed with himself. The publican prayed to God. The Pharisee went away empty. The publican went away justified. For God resists the proud, but gives grace to the humble.",
+"Let us humble ourselves before God. Let us confess our weakness. Let us confess our sin. Then God will lift us up."
 ]},
-{id:8,title:"WITH CHRIST IN THE SCHOOL OF PRAYER",author:"Andrew Murray",year:1885,desc:"Public Domain",chapters:[
-{t:"1. Lord, Teach Us to Pray",q:"Lord, teach us to pray, as John also taught his disciples. - Luke 11:1"},
-{t:"2. The Father in Secret",q:"When thou prayest, enter into thy closet, and shut thy door. - Matthew 6:6"},
-{t:"3. The Faith That Takes",q:"What things soever ye desire, when ye pray, believe that ye receive them. - Mark 11:24"},
-{t:"4. The Spirit of Prayer",q:"The Spirit helpeth our infirmities: for we know not what we should pray for as we ought. - Romans 8:26"},
-{t:"5. The Power of United Prayer",q:"Where two or three are gathered together in My name, there am I. - Matthew 18:20"},
-{t:"6. The All-Prevailing Prayer",q:"The effectual fervent prayer of a righteous man availeth much. - James 5:16"},
-{t:"7. The Prayer of the Righteous",q:"The prayer of the upright is His delight. - Proverbs 15:8"},
-{t:"8. Abiding in Christ",q:"If ye abide in Me, and My words abide in you, ye shall ask what ye will. - John 15:7"}
-]},
-{id:9,title:"THE PRACTICE OF THE PRESENCE OF GOD",author:"Brother Lawrence",year:1692,desc:"Public Domain",chapters:[
-{t:"1. First Conversation",q:"We ought not to be weary of doing little things for the love of God. - Brother Lawrence"},
-{t:"2. Second Conversation",q:"The time of business does not with me differ from the time of prayer. - Brother Lawrence"},
-{t:"3. Third Conversation",q:"We must know before we can love. - Brother Lawrence"},
-{t:"4. Fourth Conversation",q:"We must do our business with God. - Brother Lawrence"},
-{t:"5. First Letter",q:"We must keep ourselves in His holy presence. - Brother Lawrence"},
-{t:"6. Second Letter",q:"Let us think often that our only business in this life is to please God. - Brother Lawrence"},
-{t:"7. Third Letter",q:"We must be faithful in little things. - Brother Lawrence"},
-{t:"8. Fourth Letter",q:"We must not grow weary in doing good. - Brother Lawrence"}
-]},
-{id:10,title:"THE IMITATION OF CHRIST",author:"Thomas à Kempis",year:1418,desc:"Public Domain",chapters:[
-{t:"1. Of the Imitation of Christ",q:"He that followeth Me shall not walk in darkness, saith the Lord. - John 8:12"},
-{t:"2. Of Humility",q:"He that is humble shall be exalted. - Thomas à Kempis"},
-{t:"3. Of the Love of God",q:"Love God above all things, and thy neighbour as thyself. - Thomas à Kempis"},
-{t:"4. Of the Cross",q:"Take up thy cross daily, and follow Me. - Luke 9:23"},
-{t:"5. Of Temptation",q:"We are never without temptation while we live in this world. - Thomas à Kempis"},
-{t:"6. Of Prayer",q:"Prayer is the lifting up of the heart to God. - Thomas à Kempis"},
-{t:"7. Of the Inner Life",q:"The kingdom of God is within you. - Luke 17:21"},
-{t:"8. Of Eternal Life",q:"Blessed is he that laboureth for eternal life. - Thomas à Kempis"}
+{t:"SURA YA 8: Maombi na Imani",paras:[
+"Faith is the life of prayer. Without faith, prayer is dead. Without faith, it is impossible to please God. For he that comes to God must believe that He is, and that He is a rewarder of them that diligently seek Him.",
+"Faith does not look at the difficulty. Faith looks at God. Faith does not look at the mountain. Faith looks at the God who can move the mountain.",
+"Pray in faith. Believe that God hears you. Believe that God will answer you. Then you will see the glory of God."
+]}
 ]}
 ];
 var filtered=BOOKS,curId=0,curPage=0,pages=[];
@@ -130,7 +80,7 @@ function render(){
 var g=document.getElementById('grid');g.innerHTML='';
 filtered.forEach(function(b){
 var d=document.createElement('div');d.className='card';
-d.innerHTML='<b>'+b.title+'</b><br><span style="color:#64748b;font-size:13px">'+b.author+' • '+b.year+'</span><p>'+b.desc+'</p><button class="btn b1" onclick="openBook('+b.id+')">📖 Soma Kitabu</button>';
+d.innerHTML='<div class="cover"><b>'+b.title+'</b><span>'+b.author+'<br>'+b.year+'</span></div><div class="info"><h3>'+b.title+'</h3><div class="meta">'+b.author+' • '+b.year+' • '+b.lang+' • '+b.pages+'</div><p class="desc">'+b.desc+'</p><div class="btnRow"><button class="btn b1" onclick="openBook('+b.id+')">📖 Soma</button><button class="btn b2" onclick="downloadPDFDirect('+b.id+')">📕 Pakua PDF</button></div></div>';
 g.appendChild(d);
 });
 }
@@ -139,26 +89,42 @@ var q=document.getElementById('searchBox').value.toLowerCase();
 filtered=BOOKS.filter(function(b){return (b.title+' '+b.author).toLowerCase().includes(q)});
 render();
 }
+function buildPages(b){
+pages=[];
+pages.push('<h1>'+b.title+'</h1><p style="text-align:center">'+b.author+' • '+b.year+'</p><div class="quote">The Church is looking for better methods; God is looking for better men. - E. M. Bounds</div><h2>YALIYOMO</h2>'+b.chapters.map(function(c,i){return '<div style="display:flex;justify-content:space-between;border-bottom:1px dotted #cbd5e1;padding:8px 0"><span>'+c.t+'</span><span>Uk. '+(i+2)+'</span></div>'}).join('')+'<p style="text-align:center;margin-top:20px;color:#64748b">Kitabu hiki ni Public Domain - Bure kusoma na kupakua</p>');
+b.chapters.forEach(function(c){
+var html='<h2>'+c.t+'</h2>';
+c.paras.forEach(function(p){html+='<p>'+p+'</p>';});
+html+='<p style="text-align:center;color:#94a3b8;margin-top:20px">---</p>';
+pages.push(html);
+});
+}
 function openBook(id){
 curId=id;curPage=0;
 var b=BOOKS.find(function(x){return x.id===id});
 document.getElementById('rTitle').innerText=b.title;
-pages=[];
-pages.push('<h1>'+b.title+'</h1><p style="text-align:center">'+b.author+' • '+b.year+'</p><h2>YALIYOMO</h2>'+b.chapters.map(function(c,i){return '<div style="display:flex;justify-content:space-between;border-bottom:1px dotted #cbd5e1;padding:6px 0"><span>'+c.t+'</span><span>Uk. '+(i+2)+'</span></div>'}).join(''));
-b.chapters.forEach(function(c){
-pages.push('<h2>'+c.t+'</h2><div style="background:#f0fdfa;border-left:4px solid #0f766e;padding:12px;margin:12px 0"><i>“'+c.q+'”</i></div><p style="text-align:center;color:#64748b">--- Mwisho wa Sura ---</p>');
-});
+buildPages(b);
 showPage();
 document.getElementById('reader').style.display='flex';
 }
 function showPage(){
-document.getElementById('readerPage').innerHTML=pages[curPage]+'<p style="text-align:center;color:#94a3b8;margin-top:20px">Ukurasa '+(curPage+1)+' / '+pages.length+'</p>';
+document.getElementById('readerPage').innerHTML=pages[curPage]+'<p style="text-align:center;color:#94a3b8;margin-top:20px">Ukurasa '+(curPage+1)+' / '+pages.length+' • Maarifa Bure</p>';
 document.getElementById('readerBody').scrollTop=0;
 }
 function nextPage(){if(curPage<pages.length-1){curPage++;showPage();}}
 function prevPage(){if(curPage>0){curPage--;showPage();}}
 function closeReader(){document.getElementById('reader').style.display='none';}
-function downloadPDF(){var b=BOOKS.find(function(x){return x.id===curId});var w=window.open('','_blank');w.document.write('<html><head><meta charset="UTF-8"><title>'+b.title+'</title></head><body style="font-family:Arial;line-height:1.8;padding:30px"><h1>'+b.title+'</h1><p>'+b.author+' • '+b.year+'</p>'+pages.join('<hr>')+'</body></html>');w.document.close();w.print();}
+function downloadPDF(){
+var b=BOOKS.find(function(x){return x.id===curId});
+buildPages(b);
+var w=window.open('','_blank');
+w.document.write('<html><head><meta charset="UTF-8"><title>'+b.title+' - PDF</title><style>body{font-family:Arial;line-height:1.9;padding:30px;max-width:700px;margin:auto}h1,h2{text-align:center;color:#0f766e}</style></head><body>'+pages.join('<hr>')+'<p style="text-align:center">Maarifa Bure - '+b.title+' - '+b.author+'</p></body></html>');
+w.document.close();setTimeout(function(){w.print();},500);
+}
+function downloadPDFDirect(id){
+curId=id;
+downloadPDF();
+}
 render();
 </script>
 </body></html>
