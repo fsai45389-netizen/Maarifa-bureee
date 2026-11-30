@@ -1,6 +1,18 @@
-<div style="text-align:center; padding:20px;">
-  <img src="cover1.jpg" style="width:250px; border-radius:15px;">
-  <h2>NGUVU YA MAOMBI</h2>
-  <p>Jinsi Maombi Yanavyobadilisha Maisha Yako</p>
-  <a href="nguvu-ya-maombi.pdf" style="background:#1a73e8; color:white; padding:12px 20px; border-radius:10px; text-decoration:none;">Soma Kitabu Bure</a>
-</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:15px; padding:20px;" id="vitabu"></div>
+
+<script>
+let vitabu = [];
+for(let i=2; i<=120; i++){
+  vitabu.push({jina:"Kitabu "+i, maelezo:"Maarifa Bure - Soma Bure"});
+}
+let box = document.getElementById("vitabu");
+vitabu.forEach(b=>{
+  box.innerHTML += `
+  <div style="text-align:center; border:1px solid #ddd; border-radius:15px; padding:15px;">
+    <div style="width:100%; height:180px; background:#e8f0fe; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:40px;">📖</div>
+    <h3>${b.jina}</h3>
+    <p>${b.maelezo}</p>
+    <a href="#" style="background:#1a73e8; color:white; padding:10px 15px; border-radius:10px; text-decoration:none; display:inline-block;">Soma Kitabu Bure</a>
+  </div>`;
+});
+</script>
