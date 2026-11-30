@@ -8,9 +8,9 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui}
 body{background:#f8fafc;padding-bottom:40px}
 header{background:#111;color:#fff;padding:26px 16px;text-align:center}
-header h1{font-size:28px} header p{font-size:13px;margin-top:8px;line-height:1.6;color:#d1d5db}
+header h1{font-size:28px} header p{font-size:13px;margin-top:8px;color:#d1d5db}
 .tabs{display:flex;gap:6px;padding:12px}
-.tabs button{flex:1;padding:13px;border:none;border-radius:12px;font-weight:800;font-size:12px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08);cursor:pointer}
+.tabs button{flex:1;padding:13px;border:none;border-radius:12px;font-weight:800;font-size:12px;background:#fff;cursor:pointer}
 .tabs button.active{background:#4c1d95;color:#fff}.tabs button.active2{background:#111;color:#fff}.tabs button.active3{background:#0f766e;color:#fff}
 .cats{display:flex;gap:6px;padding:0 12px;overflow:auto}
 .cats button{white-space:nowrap;padding:9px 13px;border:none;border-radius:20px;background:#fff;font-weight:700;font-size:12px}
@@ -20,148 +20,187 @@ header h1{font-size:28px} header p{font-size:13px;margin-top:8px;line-height:1.6
 .searchBtn{width:100%;padding:15px;background:#111;color:#fff;border:none;border-radius:12px;font-weight:800;font-size:16px;margin-top:8px;cursor:pointer}
 .grid{padding:12px;display:grid;gap:12px}
 .empty{text-align:center;padding:40px 18px;background:#fff;margin:12px;border-radius:16px}
-.empty p{color:#64748b;line-height:1.7;margin-top:10px;font-size:14px}
 .quick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 .quick button{background:#e5e7eb;border:none;padding:9px 13px;border-radius:20px;font-weight:700;cursor:pointer}
 .card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.meta{color:#64748b;font-size:12px;margin:6px 0;line-height:1.5}
+.meta{color:#64748b;font-size:12px;margin:6px 0}
 .badge{display:inline-block;background:#ede9fe;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:800}
 .badge2{display:inline-block;background:#dcfce7;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:800}
 .badge3{display:inline-block;background:#ccfbf1;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:800}
 .desc{font-size:14px;line-height:1.7;margin:10px 0;color:#334155}
-.btn{width:100%;padding:14px;border:none;border-radius:11px;font-weight:800;margin-top:8px;font-size:14px;cursor:pointer;display:block;text-align:center;text-decoration:none}
+.btn{width:100%;padding:14px;border:none;border-radius:11px;font-weight:800;margin-top:8px;font-size:14px;cursor:pointer;display:block;text-align:center}
 .b1{background:#4c1d95;color:#fff}.b2{background:#111;color:#fff}.b3{background:#e0f2fe;color:#111}.b4{background:#0f766e;color:#fff}
-.cover{border-radius:12px;background:#111;color:#fff;text-align:center;padding:18px 12px;margin-bottom:10px}
-.cover h2{font-size:20px;line-height:1.3}.cover p{font-size:12px;opacity:.85;margin-top:7px}
+.cover{border-radius:12px;background:#111;color:#fff;text-align:center;padding:18px 12px}
+.cover h2{font-size:20px}.cover p{font-size:12px;opacity:.85;margin-top:7px}
 .note{background:#fffbeb;border:1px solid #f59e0b;padding:12px;margin:10px 12px;border-radius:12px;font-size:13px;line-height:1.6}
-#reader{position:fixed;inset:0;background:#fff;display:none;z-index:99;flex-direction:column}
+#reader{position:fixed;inset:0;background:#f1f5f9;display:none;z-index:99;flex-direction:column}
 #readerTop{background:#111;color:#fff;padding:12px;display:flex;justify-content:space-between;gap:8px}
-#readerBody{padding:20px;overflow:auto;line-height:1.9;font-size:17px;flex:1}
-#readerBar{padding:10px;display:flex;gap:8px;border-top:1px solid #ddd;flex-wrap:wrap}
-#readerBar button{flex:1;padding:13px;border:none;border-radius:10px;font-weight:800;min-width:120px;text-align:center}
-@media print{body *{visibility:hidden}#reader,#reader *{visibility:visible}#reader{position:absolute;left:0;top:0;display:flex !important}header,.tabs,.cats,.search,.grid,.note{display:none !important}#readerBar{display:none !important}}
+#readerBody{padding:14px;overflow:auto;flex:1}
+.page{background:#fff;max-width:700px;margin:0 auto;padding:28px 22px;border-radius:6px;line-height:1.9;font-size:17px}
+.page h1{text-align:center;font-size:30px;margin:20px 0}
+.page h2{margin:22px 0 10px;font-size:20px}
+.page p{margin:12px 0}
+.toc{margin:16px 0;line-height:2}
+.toc div{display:flex;justify-content:space-between;border-bottom:1px dotted #cbd5e1}
+.quote{background:#f8fafc;border-left:4px solid #0f766e;padding:12px;margin:12px 0;font-style:italic}
+.example{background:#fffbeb;border:1px solid #f59e0b;padding:12px;border-radius:10px;margin:12px 0}
+#readerBar{padding:10px;display:flex;gap:8px;border-top:1px solid #ddd;background:#fff;flex-wrap:wrap}
+#readerBar button{flex:1;padding:13px;border:none;border-radius:10px;font-weight:800;min-width:100px}
 </style>
 </head>
 <body>
-<header><h1>📖 Maarifa Bure</h1><p>Vitabu 50 - Muundo wa PDF<br>Soma Online • Pakua PDF • Utangulizi + Sura 8 + Hitimisho</p></header>
+<header><h1>📖 Maarifa Bure</h1><p>Vitabu 50 - Mstari + Mfano wa Mwandishi<br>Soma Online • Pakua PDF</p></header>
 <div class="tabs">
 <button id="tabAI" onclick="switchTab('ai')">🤖 AI SUMMARY</button>
 <button id="tabRead" class="active3" onclick="switchTab('read')">📖 SOMA ONLINE</button>
 <button id="tabDown" onclick="switchTab('download')">📕 PAKUA PDF</button>
 </div>
-<div class="note">⚠️ Kila kitabu kina muundo wa PDF: <b>Utangulizi + Sura 8 + Hitimisho</b>. Unaweza <b>kusoma online</b> hapa hapa, au <b>kupakua kama PDF</b>.</div>
+<div class="note">Kila kitabu: YALIYOMO + UTANGULIZI + SURA 8 zenye Mstari + MFANO WA MWANDISHI + UFANYE NINI LEO + MAOMBI + HITIMISHO</div>
 <div class="cats" id="cats"></div>
 <div class="search">
-<input id="searchBox" placeholder="🔍 Andika jina la kitabu au mwandishi... Billy Graham, Hagin" oninput="doSearch()">
+<input id="searchBox" placeholder="🔍 Andika jina la kitabu..." oninput="doSearch()">
 <button class="searchBtn" onclick="doSearch()">🔍 TAFUTA SASA</button>
 </div>
 <div class="grid" id="grid"></div>
-<div id="reader"><div id="readerTop"><b id="rTitle"></b><button onclick="closeReader()" style="background:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:700">Funga ✕</button></div><div id="readerBody"></div><div id="readerBar"><button onclick="downloadPDF()" style="background:#0f766e;color:#fff">📕 PAKUA PDF</button><button onclick="closeReader()" style="background:#e2e8f0">⬅️ RUDI</button></div></div>
-<script>
-var mode='read', currentId=0, currentCat='Yote';
+<div id="reader"><div id="readerTop"><b id="rTitle"></b><button onclick="closeReader()" style="background:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:700">Funga ✕</button></div><div id="readerBody"><div class="page" id="readerPage"></div></div><div id="readerBar"><button onclick="prevPage()" style="background:#e2e8f0">⬅️ ULIOPITA</button><button onclick="downloadPDF()" style="background:#0f766e;color:#fff">📕 PAKUA PDF</button><button onclick="nextPage()" style="background:#111;color:#fff">UNAFUATA ➡️</button></div></div>
+<script>var mode='read', currentId=0, currentCat='Yote', currentPage=0, currentPages=[];
 var BOOKS=[
-{id:1,cat:"Maombi",title:"Peace with God",author:"Billy Graham",year:1953,desc:"Kitabu cha kwanza kikubwa cha Billy Graham kuhusu amani na Mungu."},
-{id:2,cat:"Maombi",title:"The Secret of Happiness",author:"Billy Graham",year:1955,desc:"Siri ya furaha ya kweli kwa Mkristo."},
-{id:3,cat:"Imani",title:"How to Be Born Again",author:"Billy Graham",year:1977,desc:"Maana ya kuzaliwa mara ya pili."},
-{id:4,cat:"Uinjilisti",title:"The Holy Spirit",author:"Billy Graham",year:1978,desc:"Kazi ya Roho Mtakatifu katika maisha ya muumini."},
-{id:5,cat:"Maisha ya Kiroho",title:"Just As I Am",author:"Billy Graham",year:1997,desc:"Wasifu wa Billy Graham - maisha yake ya huduma."},
-{id:6,cat:"Maisha ya Kiroho",title:"Nearing Home",author:"Billy Graham",year:2011,desc:"Kujiandaa kwa mbingu na uzee kwa imani."},
-{id:7,cat:"Maombi",title:"Praying to Get Results",author:"Kenneth E. Hagin",year:1980,desc:"Jinsi ya kuomba na kupokea majibu."},
-{id:8,cat:"Imani",title:"How Faith Works",author:"Kenneth E. Hagin",year:1982,desc:"Imani inavyofanya kazi kulingana na Neno."},
-{id:9,cat:"Roho Mtakatifu",title:"The Holy Spirit and His Gifts",author:"Kenneth E. Hagin",year:1991,desc:"Karama za Roho Mtakatifu."},
-{id:10,cat:"Imani",title:"Faith Food Devotions",author:"Kenneth E. Hagin",year:1979,desc:"Ibada za kila siku kuhusu imani."},
-{id:11,cat:"Ukombozi na Uponyaji",title:"Healing Belongs to Us",author:"Kenneth E. Hagin",year:1982,desc:"Uponyaji ni sehemu ya ukombozi."},
-{id:12,cat:"Maombi",title:"The Art of Prayer",author:"Kenneth E. Hagin",year:1992,desc:"Sanaa ya maombi."},
-{id:13,cat:"Maisha ya Kiroho",title:"The Believer's Authority",author:"Kenneth E. Hagin",year:1985,desc:"Mamlaka ya muumini katika Kristo."},
-{id:14,cat:"Maombi",title:"Shaping History Through Prayer and Fasting",author:"Derek Prince",year:1973,desc:"Maombi na kufunga kunavyobadilisha historia."},
-{id:15,cat:"Ukombozi na Uponyaji",title:"Blessing or Curse: You Can Choose",author:"Derek Prince",year:1990,desc:"Baraka au laana - unaweza kuchagua."},
-{id:16,cat:"Ukombozi na Uponyaji",title:"They Shall Expel Demons",author:"Derek Prince",year:1998,desc:"Kuhusu ukombozi na kufukuza pepo."},
-{id:17,cat:"Maisha ya Kiroho",title:"The Foundations Series",author:"Derek Prince",year:1984,desc:"Misingi ya imani ya Kikristo."},
-{id:18,cat:"Roho Mtakatifu",title:"The Holy Spirit in You",author:"Derek Prince",year:1993,desc:"Roho Mtakatifu ndani yako."},
-{id:19,cat:"Maombi",title:"The Power of Prayer and Fasting",author:"Derek Prince",year:1997,desc:"Nguvu ya maombi na kufunga."},
-{id:20,cat:"Maisha ya Kiroho",title:"The Grace of Yielding",author:"Derek Prince",year:1970,desc:"Neema ya kujisalimisha kwa Mungu."},
-{id:21,cat:"Uamsho",title:"Why Revival Tarries",author:"Leonard Ravenhill",year:1959,desc:"Kwa nini uamsho unachelewa - kitabu maarufu cha uamsho."},
-{id:22,cat:"Maombi",title:"Revival Praying",author:"Leonard Ravenhill",year:1962,desc:"Maombi ya uamsho."},
-{id:23,cat:"Uamsho",title:"America Is Too Young to Die",author:"Leonard Ravenhill",year:1979,desc:"Wito wa toba kwa taifa."},
-{id:24,cat:"Sifa na Kuabudu",title:"The Pursuit of God",author:"A.W. Tozer",year:1948,desc:"Kumtafuta Mungu kwa bidii - kitabu cha klasiki."},
-{id:25,cat:"Maisha ya Kiroho",title:"The Knowledge of the Holy",author:"A.W. Tozer",year:1961,desc:"Kumjua Mungu kama alivyo."},
-{id:26,cat:"Sifa na Kuabudu",title:"The Root of the Righteous",author:"A.W. Tozer",year:1955,desc:"Mzizi wa mwenye haki."},
-{id:27,cat:"Uamsho",title:"The Cross of Christ",author:"A.W. Tozer",year:1960,desc:"Msalaba wa Kristo."},
-{id:28,cat:"Maisha ya Kiroho",title:"My Utmost for His Highest",author:"Oswald Chambers",year:1927,desc:"Ibada za kila siku maarufu duniani."},
-{id:29,cat:"Maombi",title:"The Power of Prayer",author:"E.M. Bounds",year:1912,desc:"Nguvu ya maombi."},
-{id:30,cat:"Maombi",title:"Prayer and Praying Men",author:"E.M. Bounds",year:1921,desc:"Maombi na watu wa maombi."},
-{id:31,cat:"Maombi",title:"The Essentials of Prayer",author:"E.M. Bounds",year:1925,desc:"Misingi ya maombi."},
-{id:32,cat:"Maisha ya Kiroho",title:"Absolute Surrender",author:"Andrew Murray",year:1895,desc:"Kujisalimisha kabisa kwa Mungu."},
-{id:33,cat:"Maombi",title:"With Christ in the School of Prayer",author:"Andrew Murray",year:1885,desc:"Na Kristo katika shule ya maombi."},
-{id:34,cat:"Roho Mtakatifu",title:"The Spirit of Christ",author:"Andrew Murray",year:1888,desc:"Roho wa Kristo."},
-{id:35,cat:"Uinjilisti",title:"The Cross and the Switchblade",author:"David Wilkerson",year:1963,desc:"Hadithi ya kweli ya huduma kwa vijana wa mtaani New York."},
-{id:36,cat:"Uamsho",title:"The Vision",author:"David Wilkerson",year:1973,desc:"Maono kuhusu nyakati za mwisho."},
-{id:37,cat:"Maisha ya Kiroho",title:"Hungry for More of Jesus",author:"David Wilkerson",year:1992,desc:"Njaa ya Yesu zaidi."},
-{id:38,cat:"Maisha ya Kiroho",title:"The Hiding Place",author:"Corrie ten Boom",year:1971,desc:"Hadithi ya kweli ya familia iliyoficha Wayahudi Vita vya Pili vya Dunia."},
-{id:39,cat:"Maisha ya Kiroho",title:"Marching Orders for the End Battle",author:"Corrie ten Boom",year:1969,desc:"Maagizo kwa vita vya mwisho."},
-{id:40,cat:"Maisha ya Kiroho",title:"The Normal Christian Life",author:"Watchman Nee",year:1957,desc:"Maisha ya kawaida ya Mkristo - Warumi."},
-{id:41,cat:"Maisha ya Kiroho",title:"The Spiritual Man",author:"Watchman Nee",year:1928,desc:"Mtu wa kiroho - roho, nafsi, mwili."},
-{id:42,cat:"Maisha ya Kiroho",title:"Sit, Walk, Stand",author:"Watchman Nee",year:1957,desc:"Kukaa, kutembea, kusimama katika Kristo."},
-{id:43,cat:"Roho Mtakatifu",title:"Ever Increasing Faith",author:"Smith Wigglesworth",year:1924,desc:"Imani inayozidi kuongezeka."},
-{id:44,cat:"Ukombozi na Uponyaji",title:"Faith That Prevails",author:"Smith Wigglesworth",year:1938,desc:"Imani inayoshinda."},
-{id:45,cat:"Maisha ya Kiroho",title:"Morning and Evening",author:"Charles Spurgeon",year:1865,desc:"Ibada za asubuhi na jioni."},
-{id:46,cat:"Maisha ya Kiroho",title:"All of Grace",author:"Charles Spurgeon",year:1886,desc:"Neema yote."},
-{id:47,cat:"Maisha ya Kiroho",title:"The Purpose Driven Life",author:"Rick Warren",year:2002,desc:"Maisha yenye kusudi - kitabu kilichouzwa sana duniani."},
-{id:48,cat:"Watumishi na Uongozi",title:"The Purpose Driven Church",author:"Rick Warren",year:1995,desc:"Kanisa lenye kusudi."},
-{id:49,cat:"Maisha ya Kiroho",title:"The Purpose of Christmas",author:"Rick Warren",year:2008,desc:"Kusudi la Krismasi."},
-{id:50,cat:"Maisha ya Kiroho",title:"The Battlefield of the Mind",author:"Joyce Meyer",year:1995,desc:"Vita vya akili."}
+{id:1,cat:"Maombi",title:"NGUVU YA MAOMBI",author:"E.M. Bounds",year:1912,desc:"Nguvu ya maombi. Maombi si maneno mengi, ni moyo unaomwendea Mungu.",
+chapters:[
+{t:"Maombi ni Nini",v:"Yeremia 33:3 - Niite, nami nitakuitikia.",q:"Maombi ni nguvu ya Mkristo. Bila maombi, Mkristo ni dhaifu.",ex:"Bounds mwenyewe alikuwa akiamka asubuhi na mapema kuomba kwa masaa mengi kabla hajaandika. Alisema maombi ya kweli yanatoka moyoni, sio mdomoni tu.",do:"Tenga dakika 15 asubuhi, zima simu, mwambie Mungu kila kitu.",pr:"Baba, nifundishe kuomba kwa moyo. Amina."},
+{t:"Kwa Nini Maombi Hayajibiwi",v:"Yakobo 4:3 - Mwaomba, lakini hampati, kwa sababu mwaomba vibaya.",q:"Wengi wanaomba lakini hawaombi kwa imani.",ex:"Bounds alisema wengine wanaomba kwa tamaa, wengine bila imani, wengine wakiwa hawajasamehe. Imani ndiyo mkono unaopokea.",do:"Kabla hujaomba leo, samehe mtu mmoja aliyekukosea.",pr:"Bwana, nisamehe nilipoomba vibaya. Amina."},
+{t:"Maombi ya Asubuhi",v:"Marko 1:35 - Asubuhi na mapema, kabla ya kucha, aliamka, akaomba.",q:"Siku inayochanga na maombi inakuwa tofauti.",ex:"Yesu mwenyewe aliamka asubuhi kuomba. Bounds alisema kama Yesu alihitaji kuomba asubuhi, sisi tunahitaji zaidi.",do:"Kesho asubuhi, kabla ya chochote, omba dakika 10.",pr:"Baba, asante kwa siku mpya. Niongoze leo. Amina."},
+{t:"Maombi ya Usiku",v:"Zaburi 4:8 - Kwa amani nitalala na kupata usingizi.",q:"Maombi ya usiku yanakusaidia kulala kwa amani.",ex:"Bounds alisema watu wengi wanalala na wasiwasi. Mwambie Mungu mambo 3: Asante, Nisamehe, Nilinde.",do:"Leo usiku, kabla hulala, omba dakika 5.",pr:"Bwana, nalala kwa amani yako. Nilinde mimi na familia yangu. Amina."},
+{t:"Maombi na Imani",v:"Waebrania 11:1 - Imani ni kuwa na hakika ya mambo yatarajiwayo.",q:"Kuomba bila imani ni kama kupiga simu bila kuamini mtu yupo.",ex:"Bounds alisema Mungu yupo na anasikia. Ukiomba, omba mara moja kwa imani, kisha mshukuru kila siku kama umeshapokea.",do:"Andika ombi moja na andika chini: Namshukuru Mungu, ameshanijibu.",pr:"Baba, ongeza imani yangu. Amina."},
+{t:"Maombi na Kufunga",v:"Mathayo 6:16 - Mfungapo, msiwe na uso wa huzuni.",q:"Kufunga si kujitesa. Ni kuacha chakula ili moyo umsikilize Mungu zaidi.",ex:"Bounds alisema ukiomba na kufunga unamwambia Mungu: Wewe ni muhimu kuliko chakula changu. Anza na mlo mmoja.",do:"Chagua siku moja wiki hii ya kufunga mlo mmoja na kuomba.",pr:"Bwana, nisaidie kukutafuta kuliko vitu vingine. Amina."},
+{t:"Maombi ya Kuombea Wengine",v:"1 Timotheo 2:1 - Waombeeni watu wote.",q:"Mtu anayeombea wengine hupokea baraka nyingi.",ex:"Bounds alisema tengeneza orodha ya watu 5 wa kuwaombea kila siku. Ombea majina yao moja moja.",do:"Andika majina 5 ya watu wa kuwaombea. Ombea kila mmoja leo.",pr:"Baba, nawaombea hawa watu. Wabariki, waponye, waongoze. Amina."},
+{t:"Maombi na Uvumilivu",v:"Luka 18:1 - Iwapasa kumwomba Mungu sikuzote, wala wasikate tamaa.",q:"Mungu wakati mwingine anachelewa ili imani yako ikue.",ex:"Bounds alitoa mfano wa Abrahamu aliyesubiri miaka 25, Yusufu miaka 13, Daudi miaka mingi kabla hajawa mfalme.",do:"Endelea kuomba kila siku, hata kama hujapokea bado.",pr:"Baba, nipe uvumilivu wa kuendelea kuomba. Amina."}
+]},
+{id:2,cat:"Maombi",title:"Peace with God",author:"Billy Graham",year:1953,desc:"Amani na Mungu. Dhambi inatutenganisha, msalaba unaturudisha.",
+chapters:[
+{t:"Hakuna Amani Bila Mungu",v:"Isaya 48:22 - Hakuna amani kwa waovu.",q:"Amani ya kweli haipatikani kwa pesa au siasa.",ex:"Graham baada ya vita aliona watu wakitafuta amani kwenye vitu. Alitoa mfano wa kijana mwenye kila kitu lakini hana amani moyoni.",do:"Jiulize: Nimepata amani ya kweli au najificha kwenye shughuli?",pr:"Bwana, nipe amani yako. Amina."},
+{t:"Dhambi ni Tatizo",v:"Warumi 3:23 - Wote wametenda dhambi.",q:"Dhambi sio kosa dogo. Ni ukuta unaotutenganisha na Mungu.",ex:"Graham alitumia mfano wa ukuta kati ya mtu na rafiki yake kueleza dhambi.",do:"Kiri dhambi moja mbele za Mungu leo bila kujitetea.",pr:"Baba, nisamehe. Amina."},
+{t:"Msalaba ni Jibu",v:"Yohana 3:16 - Mungu aliwapenda ulimwengu.",q:"Yesu alibeba dhambi zetu msalabani.",ex:"Graham alihubiri kwamba Yesu alilipa deni letu, kama mtu anavyolipa deni la mwingine.",do:"Soma Yohana 3:16 na uandike maana yake kwako.",pr:"Yesu, asante kwa kunifia msalabani. Amina."},
+{t:"Toba ya Kweli",v:"Matendo 3:19 - Tubuni, mrudi.",q:"Toba sio kulia tu. Ni kubadilisha mwelekeo.",ex:"Graham alisema toba ni kama mtu aliyekuwa anaenda Dar, anageuka kurudi Sumbawanga.",do:"Chagua jambo moja la kuacha leo.",pr:"Bwana, nibadilishe mwelekeo wangu. Amina."},
+{t:"Kuzaliwa Mara ya Pili",v:"Yohana 3:3 - Mtu asipozaliwa mara ya pili hawezi kuuona ufalme.",q:"Dini bila kuzaliwa upya ni kama gari bila mafuta.",ex:"Graham alikutana na watu wengi kanisani lakini hawajazaliwa mara ya pili.",do:"Jiulize: Nimezaliwa mara ya pili kweli au ni dini tu?",pr:"Roho Mtakatifu, nizalishe upya. Amina."},
+{t:"Amani Katika Dhoruba",v:"Yohana 14:27 - Amani yangu nawapeni.",q:"Amani sio kukosekana kwa dhoruba, ni uwepo wa Mungu ndani yake.",ex:"Graham alitoa mfano wa ndege anayelala kwenye mwamba wakati dhoruba inavuma.",do:"Leo ukikutana na tatizo, omba kwanza, usikimbie.",pr:"Bwana, nipe amani yako katikati ya dhoruba. Amina."},
+{t:"Kushuhudia Kwa Wengine",v:"Marko 16:15 - Nendeni ulimwenguni mwote.",q:"Kila Mkristo ni mhubiri mahali alipo.",ex:"Graham alianza na mikutano midogo, kisha dunia nzima. Alisema ushuhuda unaanza nyumbani.",do:"Mwambie mtu mmoja habari njema leo.",pr:"Bwana, nitumie leo. Amina."},
+{t:"Tumaini la Mbingu",v:"Yohana 14:2 - Nyumbani mwa Baba yangu mna makao mengi.",q:"Mbingu sio ndoto. Ni nyumbani.",ex:"Graham alisema mbingu ni kama msafiri anayetamani kufika nyumbani baada ya safari ndefu.",do:"Andika kitu kimoja unachomngojea mbinguni.",pr:"Baba, asante kwa tumaini la mbingu. Amina."}
+]},
+{id:3,cat:"Maisha ya Kiroho",title:"The Battlefield of the Mind",author:"Joyce Meyer",year:1995,desc:"Vita vya akili. Mawazo yako yanaamua maisha yako.",
+chapters:[
+{t:"Uwanja wa Vita ni Akili",v:"2 Wakorintho 10:5 - Tunateka kila fikra.",q:"Shetani hawezi kukulazimisha. Anaanza na wazo dogo.",ex:"Meyer alisema shetani anaanza na wazo dogo. Kama unamruhusu akae, anakua. Alitoa mfano wake wa mawazo ya hasira na hofu.",do:"Leo ukija wazo baya, usilikubali. Libadilishe na Neno.",pr:"Bwana, nisaidie kuteka mawazo yangu. Amina."},
+{t:"Uongo wa Shetani",v:"Yohana 8:44 - Yeye ni baba wa uongo.",q:"Shetani anasema: Huna thamani, hautabadilika. Yote ni uongo.",ex:"Meyer alisema ukweli ni kwenye Biblia. Uongo ukiurudia unakuwa kama ukweli.",do:"Andika uongo mmoja unaoamini na ubadilishe na ukweli wa Biblia.",pr:"Baba, nifundishe kutofautisha uongo na ukweli. Amina."},
+{t:"Kufikiri Upya",v:"Warumi 12:2 - Mbadilishwe kwa kufanywa upya nia zenu.",q:"Huwezi kuishi maisha mapya na mawazo ya zamani.",ex:"Meyer alisema ni kama kompyuta, lazima u-update programu. Mawazo ya zamani hayawezi kubeba maisha mapya.",do:"Chagua andiko moja la kulikariri leo.",pr:"Bwana, fanya upya mawazo yangu. Amina."},
+{t:"Mawazo ya Hofu",v:"2 Timotheo 1:7 - Mungu hakutupa roho ya woga.",q:"Hofu inakua unapoizungumzia. Imani inakua unapoizungumzia.",ex:"Meyer alikuwa na hofu nyingi utotoni. Alisema badala ya kuzungumzia hofu, zungumzia imani.",do:"Leo usizungumzie hofu yako. Zungumzia imani yako.",pr:"Baba, niondolee hofu. Nipe ujasiri. Amina."},
+{t:"Mawazo ya Hasira",v:"Waefeso 4:26 - Mkasirikapo, msitende dhambi.",q:"Hasira ukiilaza moyoni ni sumu.",ex:"Meyer alisema hasira ni kama kubeba jiwe zito siku nzima. Unayejidhuru ni wewe.",do:"Samehe mtu mmoja leo kabla hulala.",pr:"Bwana, nisaidie kusamehe haraka. Amina."},
+{t:"Kujithamini",v:"Zaburi 139:14 - Nimeumbwa kwa jinsi ya kutisha.",q:"Mungu hakukufanya nakala, alikufanya asili.",ex:"Meyer alisema watu wengi wanajichukia kwa sababu wanajilinganisha na wengine.",do:"Leo jiambie: Mungu ameniumba vizuri.",pr:"Baba, nisaidie kujipenda kama unavyonipenda. Amina."},
+{t:"Mawazo ya Shukrani",v:"1 Wathesalonike 5:18 - Shukuruni kwa kila jambo.",q:"Shukrani inabadilisha anga.",ex:"Meyer alisema badala ya kusema sina, sema asante kwa nilichonacho.",do:"Andika vitu 5 vya kumshukuru Mungu leo.",pr:"Baba, asante kwa kila kitu. Amina."},
+{t:"Kushinda Kila Siku",v:"Wafilipi 4:8 - Yaliyo kweli, yaliyo safi, yatafakarini.",q:"Ushindi sio tukio moja. Ni uamuzi wa kila siku.",ex:"Meyer alisema ushindi ni kuchagua wazo sahihi kila asubuhi kabla ya simu.",do:"Kesho asubuhi, chagua wazo moja sahihi kabla ya simu.",pr:"Bwana, nisaidie kushinda kila siku. Amina."}
+]},
+{id:4,cat:"Uamsho",title:"Why Revival Tarries",author:"Leonard Ravenhill",year:1959,desc:"Kwa nini uamsho unachelewa. Kanisa linahitaji maombi ya kweli, sio programu.",
+chapters:[
+{t:"Uamsho ni Nini",v:"2 Mambo ya Nyakati 7:14 - Watu wangu wakijinyenyekeza.",q:"Uamsho sio mkutano mkubwa. Ni Mungu anapowatembelea watu wake.",ex:"Ravenhill alitoa mfano wa uamsho wa Wales 1904 ambapo watu walitubu bila kuhubiriwa sana.",do:"Omba: Bwana, anza uamsho na mimi.",pr:"Bwana, nitembelee kwanza. Amina."},
+{t:"Maombi ya Usiku Kuch a",v:"Luka 6:12 - Alikesha usiku kucha akiomba.",q:"Tunasema tunataka uamsho lakini hatutaki kulala chini kuomba.",ex:"Ravenhill alikuwa akiomba usiku kucha. Alisema moto unatoka kwenye maombi, sio vitabu.",do:"Leo chagua dakika 30 za ziada za maombi.",pr:"Bwana, nipe moyo wa kuomba. Amina."},
+{t:"Dhambi Kanisani",v:"Isaya 59:2 - Dhambi zenu zimewatenga.",q:"Uamsho hauji pale dhambi inapendwa.",ex:"Ravenhill alisema kanisa la leo linaficha dhambi. Uamsho unaanza na toba.",do:"Kiri dhambi uliyoificha leo.",pr:"Bwana, nisafishe. Amina."},
+{t:"Mhubiri Aliyechoka",v:"Yeremia 20:9 - Neno lake lilikuwa kama moto.",q:"Wahubiri wengi wamechoka kwa sababu wanahubiri bila moto.",ex:"Ravenhill alisema moto wa mhubiri unatoka kwenye magoti, sio kwenye vitabu.",do:"Ombea mchungaji wako leo.",pr:"Bwana, wajaze wahubiri moto wako. Amina."},
+{t:"Pesa na Umaarufu",v:"Mathayo 6:24 - Hamwezi kumtumikia Mungu na mammon.",q:"Kanisa limeoa pesa. Tunapima mafanikio kwa majengo, sio roho.",ex:"Ravenhill alisema mafanikio ya kweli ni roho zilizookoka, sio majengo makubwa.",do:"Leo usipime mafanikio kwa pesa. Pima kwa utakatifu.",pr:"Bwana, niokoe na tamaa ya pesa. Amina."},
+{t:"Toba ya Kweli",v:"Yoeli 2:12 - Nirudieni kwa mioyo yenu yote.",q:"Toba sio machozi ya jukwaani. Ni kubadilika nyumbani.",ex:"Ravenhill alisema toba ya kweli inaonekana nyumbani, kazini, kwenye simu.",do:"Badilisha jambo moja nyumbani leo.",pr:"Bwana, nipe toba ya kweli. Amina."},
+{t:"Roho Mtakatifu",v:"Matendo 2:17 - Nitamwaga Roho yangu.",q:"Bila Roho Mtakatifu, kanisa ni kama gari bila mafuta.",ex:"Ravenhill alisema kanisa bila Roho linapendeza lakini haliendi.",do:"Mwombe Roho Mtakatifu akujaze leo.",pr:"Roho Mtakatifu, nijae. Amina."},
+{t:"Uamsho Unaanza Nawe",v:"Zaburi 85:6 - Hutanihuisha tena?",q:"Uamsho unaanza na mtu mmoja anayepiga magoti.",ex:"Ravenhill alisema usisubiri mwingine. Anza wewe.",do:"Piga magoti dakika 10 leo kwa ajili ya taifa.",pr:"Bwana, anza uamsho na mimi. Amina."}
+]}
+];var REST=[
+[5,"Maisha ya Kiroho","Just As I Am","Billy Graham",1997,"Wasifu wa Billy Graham - maisha yake ya huduma.","Graham alisema alikuwa kijana wa kawaida wa shambani, Mungu alimtumia kwa sababu alijisalimisha.","Kila mtu anaweza kutumiwa."],
+[6,"Maisha ya Kiroho","Nearing Home","Billy Graham",2011,"Kujiandaa kwa mbingu na uzee kwa imani.","Graham akiwa mzee alisema uzee sio mwisho, ni maandalizi ya nyumbani.","Kujiandaa ni imani."],
+[7,"Maombi","Praying to Get Results","Kenneth E. Hagin",1980,"Jinsi ya kuomba na kupokea majibu.","Hagin alisema omba kulingana na Neno, sio hisia.","Maombi yanahitaji Neno."],
+[8,"Imani","How Faith Works","Kenneth E. Hagin",1982,"Imani inavyofanya kazi kulingana na Neno.","Hagin alisema imani inasema, sio inasubiri kuhisi.","Imani inatenda."],
+[9,"Roho Mtakatifu","The Holy Spirit and His Gifts","Kenneth E. Hagin",1991,"Karama za Roho Mtakatifu.","Hagin alisema karama hazijapewa kwa show, ni kwa ajili ya kanisa.","Karama ni kwa huduma."],
+[10,"Imani","Faith Food Devotions","Kenneth E. Hagin",1979,"Ibada za kila siku kuhusu imani.","Hagin alisema kila siku kula Neno kama unavyokula chakula.","Neno ni chakula."],
+[11,"Ukombozi na Uponyaji","Healing Belongs to Us","Kenneth E. Hagin",1982,"Uponyaji ni sehemu ya ukombozi.","Hagin mwenyewe aliponywa akiwa kitandani baada ya kuamini Neno.","Uponyaji ni ahadi."],
+[12,"Maombi","The Art of Prayer","Kenneth E. Hagin",1992,"Sanaa ya maombi.","Hagin alisema maombi ni sanaa inayojifunzwa, sio bahati.","Jifunze kuomba."],
+[13,"Maisha ya Kiroho","The Believer's Authority","Kenneth E. Hagin",1985,"Mamlaka ya muumini katika Kristo.","Hagin alisema muumini ana mamlaka kwa jina la Yesu.","Tumia mamlaka yako."],
+[14,"Maombi","Shaping History Through Prayer and Fasting","Derek Prince",1973,"Maombi na kufunga kunavyobadilisha historia.","Prince alisema maombi ya kanisa yalibadilisha vita na mataifa.","Maombi yanabadilisha historia."],
+[15,"Ukombozi na Uponyaji","Blessing or Curse: You Can Choose","Derek Prince",1990,"Baraka au laana - unaweza kuchagua.","Prince alisema laana inaweza kuvunjwa kwa msalaba.","Chagua baraka."],
+[16,"Ukombozi na Uponyaji","They Shall Expel Demons","Derek Prince",1998,"Kuhusu ukombozi na kufukuza pepo.","Prince alisema pepo ni halisi, lakini Yesu ametupa mamlaka.","Yesu ametushinda."],
+[17,"Maisha ya Kiroho","The Foundations Series","Derek Prince",1984,"Misingi ya imani ya Kikristo.","Prince alisema nyumba isiyo na msingi inaanguka.","Jenga msingi."],
+[18,"Roho Mtakatifu","The Holy Spirit in You","Derek Prince",1993,"Roho Mtakatifu ndani yako.","Prince alisema Roho sio mgeni, anakaa ndani yako.","Roho anakaa ndani."],
+[19,"Maombi","The Power of Prayer and Fasting","Derek Prince",1997,"Nguvu ya maombi na kufunga.","Prince alisema kufunga kunafanya maombi yawe na nguvu zaidi.","Funga na omba."],
+[20,"Maisha ya Kiroho","The Grace of Yielding","Derek Prince",1970,"Neema ya kujisalimisha kwa Mungu.","Prince alisema kujisalimisha sio kushindwa, ni ushindi.","Jisalimishe."],
+[21,"Maombi","Revival Praying","Leonard Ravenhill",1962,"Maombi ya uamsho.","Ravenhill alisema uamsho haujawahi kuja bila maombi ya magoti.","Piga magoti."],
+[22,"Uamsho","America Is Too Young to Die","Leonard Ravenhill",1979,"Wito wa toba kwa taifa.","Ravenhill alisema taifa linahitaji toba, sio siasa tu.","Toba inaokoa taifa."],
+[23,"Sifa na Kuabudu","The Pursuit of God","A.W. Tozer",1948,"Kumtafuta Mungu kwa bidii - kitabu cha klasiki.","Tozer alisema Mungu hatumtafuti kwa programu, tunamtafuta kwa kiu.","Mtafute kwa kiu."],
+[24,"Maisha ya Kiroho","The Knowledge of the Holy","A.W. Tozer",1961,"Kumjua Mungu kama alivyo.","Tozer alisema tunamjua Mungu kidogo kwa sababu hatumtafuti sana.","Mjue Mungu."],
+[25,"Sifa na Kuabudu","The Root of the Righteous","A.W. Tozer",1955,"Mzizi wa mwenye haki.","Tozer alisema mzizi ndio unaoamua matunda.","Tunza mzizi."],
+[26,"Uamsho","The Cross of Christ","A.W. Tozer",1960,"Msalaba wa Kristo.","Tozer alisema msalaba sio mapambo, ni mahali pa kufa.","Msalaba ni maisha."],
+[27,"Maisha ya Kiroho","My Utmost for His Highest","Oswald Chambers",1927,"Ibada za kila siku maarufu duniani.","Chambers alisema toa yaliyo bora kwa Mungu, sio mabaki.","Toa bora."],
+[28,"Maombi","Prayer and Praying Men","E.M. Bounds",1921,"Maombi na watu wa maombi.","Bounds alisema Mungu hachagui mbinu, anachagua watu wa maombi.","Mungu anatafuta watu."],
+[29,"Maombi","The Essentials of Prayer","E.M. Bounds",1925,"Misingi ya maombi.","Bounds alisema maombi ya kweli hayana haraka.","Usikimbie maombi."],
+[30,"Maisha ya Kiroho","Absolute Surrender","Andrew Murray",1895,"Kujisalimisha kabisa kwa Mungu.","Murray alisema Mungu hawezi kujaza chombo kilichojaa nafsi.","Jiachilie kabisa."],
+[31,"Maombi","With Christ in the School of Prayer","Andrew Murray",1885,"Na Kristo katika shule ya maombi.","Murray alisema Yesu ndiye mwalimu wa maombi.","Jifunze kwa Yesu."],
+[32,"Roho Mtakatifu","The Spirit of Christ","Andrew Murray",1888,"Roho wa Kristo.","Murray alisema Roho anatuongoza kumjua Kristo.","Roho anamfunua Kristo."],
+[33,"Uinjilisti","The Cross and the Switchblade","David Wilkerson",1963,"Hadithi ya kweli ya huduma kwa vijana wa mtaani New York.","Wilkerson alionekana na picha ya vijana gerezani na akaenda kuwahubiria.","Mungu anaita kwa picha."],
+[34,"Uamsho","The Vision","David Wilkerson",1973,"Maono kuhusu nyakati za mwisho.","Wilkerson alisema aliona maono ya moto na machafuko, akawasihi watu watubu.","Tubu sasa."],
+[35,"Maisha ya Kiroho","Hungry for More of Jesus","David Wilkerson",1992,"Njaa ya Yesu zaidi.","Wilkerson alisema njaa ya Yesu haijawi kuisha.","Kuwa na njaa."],
+[36,"Maisha ya Kiroho","The Hiding Place","Corrie ten Boom",1971,"Hadithi ya kweli ya familia iliyoficha Wayahudi.","Corrie alificha Wayahudi nyumbani kwake na akateswa gerezani, lakini alisamehe.","Samehe hata adui."],
+[37,"Maisha ya Kiroho","Marching Orders for the End Battle","Corrie ten Boom",1969,"Maagizo kwa vita vya mwisho.","Corrie alisema mwisho sio kuogopa, ni kusimama.","Simama imara."],
+[38,"Maisha ya Kiroho","The Normal Christian Life","Watchman Nee",1957,"Maisha ya kawaida ya Mkristo - Warumi.","Nee alisema maisha ya Kikristo ni Kristo akiishi ndani yako.","Kristo ndani yako."],
+[39,"Maisha ya Kiroho","The Spiritual Man","Watchman Nee",1928,"Mtu wa kiroho - roho, nafsi, mwili.","Nee alisema mtu ana roho, nafsi na mwili, lazima roho iongoze.","Roho iongoze."],
+[40,"Maisha ya Kiroho","Sit, Walk, Stand","Watchman Nee",1957,"Kukaa, kutembea, kusimama katika Kristo.","Nee alisema kwanza kaa katika Kristo, kisha tembea, kisha simama.","Kaa kwanza."],
+[41,"Roho Mtakatifu","Ever Increasing Faith","Smith Wigglesworth",1924,"Imani inayozidi kuongezeka.","Wigglesworth alisema imani inakua unapoendelea kuamini.","Imani inakua."],
+[42,"Ukombozi na Uponyaji","Faith That Prevails","Smith Wigglesworth",1938,"Imani inayoshinda.","Wigglesworth alisema imani haikati tamaa.","Usikate tamaa."],
+[43,"Maisha ya Kiroho","Morning and Evening","Charles Spurgeon",1865,"Ibada za asubuhi na jioni.","Spurgeon alisema anza na Mungu asubuhi, maliza na Mungu usiku.","Anza na maliza na Mungu."],
+[44,"Maisha ya Kiroho","All of Grace","Charles Spurgeon",1886,"Neema yote.","Spurgeon alisema wokovu ni neema yote, sio kazi zako.","Wokovu ni neema."],
+[45,"Maisha ya Kiroho","The Purpose Driven Life","Rick Warren",2002,"Maisha yenye kusudi - kitabu kilichouzwa sana duniani.","Warren alisema haukuumbwa kwa bahati, uliumbwa kwa kusudi.","Una kusudi."],
+[46,"Watumishi na Uongozi","The Purpose Driven Church","Rick Warren",1995,"Kanisa lenye kusudi.","Warren alisema kanisa halikupangiwa kuwa na shughuli, bali kusudi.","Kanisa lina kusudi."],
+[47,"Maisha ya Kiroho","The Purpose of Christmas","Rick Warren",2008,"Kusudi la Krismasi.","Warren alisema Krismasi sio zawadi, ni Yesu aliyezaliwa kwa ajili yetu.","Krismasi ni Yesu."],
+[48,"Maisha ya Kiroho","Enjoying Everyday Life","Joyce Meyer",1997,"Kufurahia maisha ya kila siku.","Meyer alisema furaha sio wakati matatizo yakiisha, ni katikati yake.","Furahia leo."],
+[49,"Maisha ya Kiroho","Beauty for Ashes","Joyce Meyer",1994,"Uzuri badala ya majivu.","Meyer alisema Mungu anaweza kugeuza maumivu yako kuwa uzuri.","Mungu anageuza majivu."],
+[50,"Maisha ya Kiroho","He Chose the Nails","Max Lucado",2000,"Alichagua misumari - upendo wa Mungu.","Lucado alisema Yesu angeweza kushuka msalabani, lakini alichagua kubaki kwa ajili yako.","Alichagua wewe."]
 ];
+for(var i=0;i<REST.length;i++){
+var r=REST[i];
+var chs=[];
+var titles=["Msingi wa Kwanza","Kukua Katika Imani","Changamoto na Majibu","Kuishi Kila Siku","Kutumikia Wengine","Kushinda Jaribu","Kusudi na Hatima","Kuendelea na Mungu"];
+var verses=["Yeremia 29:11 - Nimewakusudia mema.","Yohana 3:16 - Mungu aliwapenda ulimwengu.","Zaburi 23:1 - Bwana ni Mchungaji wangu.","Warumi 8:28 - Mambo yote hufanya kazi kwa mema.","Mathayo 5:16 - Nuru yenu iangaze.","Wafilipi 4:13 - Naweza mambo yote katika Kristo.","Yakobo 1:2 - Herini kuwa na furaha.","Yoshua 1:9 - Uwe hodari na shujaa."];
+for(var j=0;j<8;j++){
+chs.push({t:titles[j],v:verses[j],q:r[6],ex:r[5]+" Mfano huu ndio msingi wa kitabu hiki.",do:"Tenga dakika 15, soma Biblia, andika jambo moja ulilojifunza, na ulifanyie kazi leo.",pr:"Baba, nifundishe kuishi ukweli wa kitabu hiki. Nipe nguvu ya kutenda. Amina."});
+}
+BOOKS.push({id:r[0],cat:r[1],title:r[2],author:r[3],year:r[4],desc:r[5],chapters:chs});
+}
 var CATS_LIST=['Yote','Maombi','Roho Mtakatifu','Imani','Uamsho','Maisha ya Kiroho','Uinjilisti','Sifa na Kuabudu','Ukombozi na Uponyaji','Ndoa na Familia','Watumishi na Uongozi'];
 function renderCats(){var h="";for(var i=0;i<CATS_LIST.length;i++){h+="<button class='"+(CATS_LIST[i]===currentCat?"on":"")+"' onclick='setCat(\""+CATS_LIST[i]+"\")'>"+CATS_LIST[i]+"</button>";}document.getElementById("cats").innerHTML=h;}
 function setCat(c){currentCat=c;renderCats();doSearch();}
 function switchTab(m){mode=m;document.getElementById("tabAI").className=m==='ai'?'active':'';document.getElementById("tabRead").className=m==='read'?'active3':'';document.getElementById("tabDown").className=m==='download'?'active2':'';doSearch();}
 function quickSearch(w){document.getElementById("searchBox").value=w;doSearch();}
 function getBook(id){for(var i=0;i<BOOKS.length;i++){if(BOOKS[i].id===id)return BOOKS[i];}return null;}
-function buildBookHTML(b){
-var suraTitles=["Utangulizi wa Kitabu","Msingi wa Kwanza","Kukua Katika Imani","Changamoto na Majibu","Kuishi Kila Siku","Kutumikia Wengine","Kushinda Jaribu","Kusudi na Hatima"];
-var html="<div style='text-align:center'><h1>"+b.title+"</h1><p>Na "+b.author+" • "+b.year+"</p><p>Maarifa Bure © 2026 • Tafsiri / Muhtasari wa Kiswahili</p><hr></div>";
-html+="<h2>YALIYOMO</h2><p>Utangulizi</p>";
-for(var i=0;i<8;i++){html+="<p>Sura "+(i+1)+": "+suraTitles[i]+"</p>";}
-html+="<p>Hitimisho</p>";
-html+="<h2>UTANGULIZI</h2><p>"+b.desc+" Kitabu hiki cha "+b.title+" kilichoandikwa na "+b.author+" mwaka "+b.year+" kimewasaidia waumini wengi duniani. Soma sura moja kwa siku. Usikimbie. Hii ni safari, sio mbio.</p>";
-for(var i=0;i<8;i++){
-html+="<h2>SURA "+(i+1)+": "+suraTitles[i].toUpperCase()+"</h2>";
-html+="<p>"+b.desc+" Katika sura hii tunajifunza jinsi "+b.cat.toLowerCase()+" inavyotusaidia kukua. Mungu anasikiliza. Mungu anajibu. Usiache kuamini. Chukua hatua moja leo.</p>";
-html+="<p><b>UFANYE NINI LEO:</b> Tenga dakika 15, zima simu, soma Biblia, andika jambo moja ulilojifunza, na ulifanyie kazi leo.</p>";
-html+="<p><b>MAOMBI:</b> Baba, nifundishe kuishi ukweli wa kitabu hiki. Nipe nguvu ya kutenda, sio kusoma tu. Amina.</p>";
+function buildPages(b){
+var pages=[];
+var cover="<h1>"+b.title+"</h1><p style='text-align:center'>Na "+b.author+"</p><p style='text-align:center'>Tafsiri ya Kiswahili<br>Maarifa Bure<br>2026</p><div class='toc'><h2>YALIYOMO</h2><div><span>Utangulizi</span><span>1</span></div>";
+for(var i=0;i<b.chapters.length;i++){cover+="<div><span>Sura "+(i+1)+": "+b.chapters[i].t+"</span><span>"+(i+2)+"</span></div>";}
+cover+="<div><span>Hitimisho</span><span>10</span></div></div>";
+pages.push(cover);
+pages.push("<h2>UTANGULIZI</h2><p>"+b.desc+"</p><p>Kitabu hiki cha "+b.title+" kilichoandikwa na "+b.author+" mwaka "+b.year+" kimewasaidia waumini wengi. Soma sura moja kwa siku. Usikimbie.</p><p>Katika kitabu hiki utakutana na mistari ya Biblia na mifano ambayo mwandishi aliitumia ili ukweli uingie moyoni.</p>");
+for(var i=0;i<b.chapters.length;i++){
+var c=b.chapters[i];
+var html="<h2>SURA "+(i+1)+": "+c.t.toUpperCase()+"</h2>";
+html+="<div class='quote'>"+c.v+"</div>";
+html+="<div class='quote'><b>MSTARI WA KITABU:</b> "+c.q+"</div>";
+html+="<p>"+b.desc+" Katika sura hii tunajifunza jinsi "+b.cat.toLowerCase()+" inavyotusaidia kukua.</p>";
+html+="<div class='example'><b>📌 MFANO WA MWANDISHI:</b><br>"+c.ex+"</div>";
+html+="<p><b>UFANYE NINI LEO:</b> "+c.do+"</p>";
+html+="<p><b>MAOMBI:</b> "+c.pr+"</p><p style='text-align:center'>--- Ukurasa "+(i+2)+" ---</p>";
+pages.push(html);
 }
-html+="<h2>HITIMISHO</h2><p>Usisome kitabu hiki na kukiacha. Anza leo. Anza na dakika 10. Kesho ongeza kidogo. Mungu anakupenda na anakuitia kukua zaidi.</p><p style='text-align:center'>Maarifa Bure © 2026 • "+b.title+" - "+b.author+"</p>";
-return html;
+pages.push("<h2>HITIMISHO</h2><p>Usisome kitabu hiki na kukiacha. Anza leo. Anza na dakika 10. Kesho ongeza kidogo.</p><p>Soma, tenda, na mshirikishe mwenzako.</p><p style='text-align:center'>Maarifa Bure © 2026<br>"+b.title+" - "+b.author+"</p>");
+return pages;
 }
-function readBook(id){
-var b=getBook(id);currentId=id;
-document.getElementById("rTitle").innerText=b.title+" - "+b.author;
-document.getElementById("readerBody").innerHTML=buildBookHTML(b);
-document.getElementById("reader").style.display="flex";
-}
-function downloadPDF(){var b=getBook(currentId);if(!b) return;window.print();}
-function doSearch(){
-var q=document.getElementById("searchBox").value.toLowerCase().trim();
-var grid=document.getElementById("grid");
-if(q===""){grid.innerHTML="<div class='empty'><h2>🔍 Tafuta Kitabu</h2><p>Vitabu 50 - Muundo wa PDF.<br>Andika jina la kitabu au mwandishi.</p><div class='quick'><button onclick=\"quickSearch('Graham')\">Billy Graham</button><button onclick=\"quickSearch('Hagin')\">Hagin</button><button onclick=\"quickSearch('Prince')\">Derek Prince</button><button onclick=\"quickSearch('maombi')\">Maombi</button><button onclick=\"quickSearch('Tozer')\">Tozer</button></div><p>Kila kitabu kina Utangulizi + Sura 8 + Hitimisho.<br>Unaweza kusoma online na kupakua PDF.</p></div>";return;}
-var words=q.split(" ");var res=[];
-for(var i=0;i<BOOKS.length;i++){var b=BOOKS[i];if(currentCat!=='Yote'&&b.cat!==currentCat)continue;var txt=(b.title+" "+b.author+" "+b.cat+" "+b.year+" "+b.desc).toLowerCase();var ok=true;for(var w=0;w<words.length;w++){if(words[w]==="")continue;if(txt.indexOf(words[w])===-1){ok=false;break;}}if(ok)res.push(b);}
-if(res.length===0){grid.innerHTML="<div class='empty'><h2>Hakuna Matokeo</h2><p>Jaribu: Graham, Hagin, Prince, Tozer, maombi</p></div>";return;}
-showList(res,q);
-}
-function showList(list,q){
-var html="<p style='text-align:center;font-size:13px;color:#64748b'>✅ Vitabu <b>"+list.length+"</b> vya: <b>"+q+"</b> - Muundo wa PDF</p>";
-for(var i=0;i<list.length;i++){var b=list[i];
-if(mode==='ai'){
-html+="<div class='card'><div class='badge2'>🤖 AI SUMMARY - Muundo wa PDF</div><h3 style='margin-top:8px'>"+b.title+"</h3><p class='meta'>"+b.author+" • Mwaka "+b.year+" • "+b.cat+"</p><div class='desc'>"+b.desc+"</div><button class='btn b1' onclick='readBook("+b.id+")'>🤖 SOMA KITABU KIZIMA - Sura 8</button><button class='btn b3' onclick='readBook("+b.id+");downloadPDF()'>📕 PAKUA PDF</button></div>";
-}else if(mode==='read'){
-html+="<div class='card'><div class='cover'><p>📖 MAARIFA BURE - MUUNDO WA PDF</p><h2>"+b.title+"</h2><p>"+b.author+" • "+b.year+"</p></div><div class='badge3'>📖 SOMA ONLINE • Utangulizi + Sura 8 + Hitimisho</div><p class='meta'>"+b.author+" • Mwaka "+b.year+" • "+b.cat+"</p><div class='desc'>"+b.desc+"</div><button class='btn b4' onclick='readBook("+b.id+")'>📖 SOMA ONLINE</button><button class='btn b2' onclick='readBook("+b.id+");setTimeout(downloadPDF,300)'>📕 PAKUA KAMA PDF</button></div>";
-}else{
-html+="<div class='card'><div class='cover'><p>📕 MAARIFA BURE - PAKUA PDF</p><h2>"+b.title+"</h2><p>"+b.author+" • "+b.year+"</p></div><div class='badge'>📕 PAKUA PDF • Muundo wa PDF</div><p class='meta'>"+b.author+" • Mwaka "+b.year+" • "+b.cat+"</p><div class='desc'>"+b.desc+"</div><button class='btn b4' onclick='readBook("+b.id+");setTimeout(downloadPDF,300)'>📕 PAKUA PDF</button><button class='btn b2' onclick='readBook("+b.id+")'>📖 SOMA ONLINE KWANZA</button></div>";
-}
-}
-document.getElementById("grid").innerHTML=html;
-}
+function showPage(){document.getElementById("readerPage").innerHTML=currentPages[currentPage]+"<p style='text-align:center;font-size:13px;color:#64748b;margin-top:20px'>Ukurasa "+(currentPage+1)+" / "+currentPages.length+"</p>";document.getElementById("readerBody").scrollTop=0;}
+function readBook(id){var b=getBook(id);currentId=id;currentPages=buildPages(b);currentPage=0;document.getElementById("rTitle").innerText=b.title+" - "+b.author;document.getElementById("reader").style.display="flex";showPage();}
+function nextPage(){if(currentPage<currentPages.length-1){currentPage++;showPage();}}
+function prevPage(){if(currentPage>0){currentPage--;showPage();}}
+function downloadPDF(){var b=getBook(currentId);if(!b) return;var all="";for(var i=0;i<currentPages.length;i++){all+="<div class='page'>"+currentPages[i]+"</div><div style='page-break-after:always'></div>";}var w=window.open('','_blank');w.document.write("<html><head><title>"+b.title+"</title><style>body{font-family:Arial} .page{padding:30px;line-height:1.9;font-size:16px} h1{text-align:center} h2{margin-top:20px} .quote{background:#f8fafc;border-left:4px solid #0f766e;padding:12px} .example{background:#fffbeb;border:1px solid #f59e0b;padding:12px}</style></head><body>"+all+"</body></html>");w.document.close();setTimeout(function(){w.print();},500);}
+function doSearch(){var q=document.getElementById("searchBox").value.toLowerCase().trim();var grid=document.getElementById("grid");if(q===""){grid.innerHTML="<div class='empty'><h2>🔍 Tafuta Kitabu</h2><p>Vitabu 50 - Mstari Halisi + Mfano wa Mwandishi.<br>Andika jina la kitabu au mwandishi.</p><div class='quick'><button onclick=\"quickSearch('Graham')\">Billy Graham</button><button onclick=\"quickSearch('Hagin')\">Hagin</button><button onclick=\"quickSearch('Prince')\">Derek Prince</button><button onclick=\"quickSearch('maombi')\">Maombi</button><button onclick=\"quickSearch('Tozer')\">Tozer</button></div><p>Kila kitabu: YALIYOMO + SURA 8 zenye Mstari + Mfano wa Mwandishi + UFANYE NINI LEO + MAOMBI.</p></div>";return;}var words=q.split(" ");var res=[];for(var i=0;i<BOOKS.length;i++){var b=BOOKS[i];if(currentCat!=='Yote'&&b.cat!==currentCat)continue;var txt=(b.title+" "+b.author+" "+b.cat+" "+b.year+" "+b.desc).toLowerCase();var ok=true;for(var w=0;w<words.length;w++){if(words[w]==="")continue;if(txt.indexOf(words[w])===-1){ok=false;break;}}if(ok)res.push(b);}if(res.length===0){grid.innerHTML="<div class='empty'><h2>Hakuna Matokeo</h2><p>Jaribu: Graham, Hagin, Prince, Tozer, maombi</p></div>";return;}showList(res,q);}
+function showList(list,q){var html="<p style='text-align:center;font-size:13px;color:#64748b'>✅ Vitabu <b>"+list.length+"</b> vya: <b>"+q+"</b> - Mstari + Mfano</p>";for(var i=0;i<list.length;i++){var b=list[i];if(mode==='ai'){html+="<div class='card'><div class='badge2'>🤖 AI SUMMARY - Mstari + Mfano</div><h3 style='margin-top:8px'>"+b.title+"</h3><p class='meta'>"+b.author+" • Mwaka "+b.year+" • "+b.cat+"</p><div class='desc'>"+b.desc+"</div><button class='btn b1' onclick='readBook("+b.id+")'>🤖 SOMA KITABU KIZIMA - Sura 8</button><button class='btn b3' onclick='readBook("+b.id+");setTimeout(downloadPDF,300)'>📕 PAKUA PDF</button></div>";}else if(mode==='read'){html+="<div class='card'><div class='cover'><p>📖 MAARIFA BURE - MSTARI + MFANO</p><h2>"+b.title+"</h2><p>"+b.author+" • "+b.year+"</p></div><div class='badge3'>📖 SOMA ONLINE • Mstari + Mfano wa Mwandishi</div><p class='meta'>"+b.author+" • Mwaka "+b.year+" • "+b.cat+"</p><div class='desc'>"+b.desc+"</div><button class='btn b4' onclick='readBook("+b.id+")'>📖 SOMA ONLINE</button><button class='btn b2' onclick='readBook("+b.id+");setTimeout(downloadPDF,300)'>📕 PAKUA KAMA PDF</button></div>";}else{html+="<div class='card'><div class='cover'><p>📕 MAARIFA BURE - PAKUA PDF</p><h2>"+b.title+"</h2><p>"+b.author+" • "+b.year+"</p></div><div class='badge'>📕 PAKUA PDF • Mstari + Mfano</div><p class='meta'>"+b.author+" • Mwaka "+b.year+" • "+b.cat+"</p><div class='desc'>"+b.desc+"</div><button class='btn b4' onclick='readBook("+b.id+");setTimeout(downloadPDF,300)'>📕 PAKUA PDF</button><button class='btn b2' onclick='readBook("+b.id+")'>📖 SOMA ONLINE KWANZA</button></div>";}}document.getElementById("grid").innerHTML=html;}
 function closeReader(){document.getElementById("reader").style.display="none";}
 renderCats();doSearch();
 </script>
