@@ -6,7 +6,7 @@
 header{background:#0f766e;color:#fff;padding:14px;text-align:center;position:sticky;top:0}
 .wrap{max-width:800px;margin:auto;padding:12px}
 input{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc}
-.cats{display:flex;gap:6px;margin:12px 0}.cats button{flex:1;padding:10px;border-radius:20px;border:1px solid #ccc;background:#fff;cursor:pointer}
+.cats{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}.cats button{flex:1;padding:10px;border-radius:20px;border:1px solid #ccc;background:#fff;cursor:pointer;min-width:100px}
 .cats button.on{background:#0f766e;color:#fff}
 .card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px}
 .btn{width:100%;padding:11px;border:0;border-radius:10px;font-weight:700;color:#fff;cursor:pointer;margin-top:6px}
@@ -22,72 +22,29 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc}
 <div class="wrap">
 <input id="search" placeholder="🔍 Tafuta kitabu..." oninput="onyesha()">
 <div class="cats">
-<button class="on" onclick="chagua('Yote',this)">📚 Vyote</button>
+<button class="on" onclick="chagua('Yote',this)">📚 Vyote (5)</button>
 <button onclick="chagua('Maombi',this)">🙏 Maombi</button>
 <button onclick="chagua('Kujitoa',this)">❤️ Kujitoa</button>
 <button onclick="chagua('Mungu',this)">✨ Mungu</button>
 </div>
+<p id="hesabu" style="text-align:center;font-weight:700;color:#0f766e"></p>
 <div id="grid"></div>
 </div>
 <div id="reader"><div id="rTop"><span id="rTitle"></span><button onclick="funga()" style="background:#fff;border:0;padding:6px 10px;border-radius:8px">✕</button></div><div id="rBody"><div id="rPage"></div></div><div class="nav"><button onclick="nyuma()">⬅ Nyuma</button><button onclick="pakua()">📕 Pakua</button><button onclick="mbele()">Mbele ➡</button></div></div>
 <script>
-// MUUNDO: kitabu kimoja = [jina, mwandishi, aina, maelezo, [sura...] ]
-// Sura moja = "KICHWA | MSTARI | MAANDISHI"
 var VITABU=[
-[1,"NGUVU YA MAOMBI","E.M. Bounds","Maombi","Maombi si maneno mengi. Maombi ni moyo unaomwendea Mungu.",[
-"UTANGULIZI |  | Maombi si maneno mengi. Maombi ni moyo unaomwendea Mungu. Watu wengi wanaomba, lakini wachache wanaomba kwa nguvu. Tofauti ni hii: Mtu mmoja anaomba kwa mazoea, mwingine anaomba kwa moyo. Soma sura moja kwa siku. Maombi ni safari, sio mbio.",
-"SURA 1: MAOMBI NI NINI | Yeremia 33:3 - Niite, nami nitakuitikia. | Maombi ni kuzungumza na Mungu kama rafiki. Sio lazima utumie maneno magumu. Mungu anasikiliza Kiswahili chako. Maombi ya kweli yanatoka moyoni, sio mdomoni tu. Kuomba ni kukaa na Mungu kama mtoto anakaa na baba yake.",
-"SURA 2: KWA NINI HAYAJIBIWI | Yakobo 4:3 - Mwaomba vibaya. | Wengine wanaomba kwa tamaa. Wengine bila imani. Wengine wanaomba na bado wanaishi dhambini. Mungu anajibu maombi yanayokubaliana na mapenzi yake. Anza na: Bwana, mapenzi yako yatimie.",
-"SURA 3: MAOMBI YA ASUBUHI | Marko 1:35 - Aliamka asubuhi kuomba. | Yesu mwenyewe aliamka asubuhi kuomba. Siku inayochanga na maombi inakuwa tofauti. Anza na dakika 10. Weka simu mbali, weka Biblia karibu.",
-"SURA 4: MAOMBI YA USIKU | Zaburi 4:8 - Kwa amani nitalala. | Kabla hulala: 1. Asante kwa leo 2. Nisamehe 3. Nilinde. Usilale na hasira. Samehe kabla hulala.",
-"SURA 5: MAOMBI NA IMANI | Waebrania 11:1 - Imani ni hakika. | Omba mara moja kwa imani, kisha mshukuru kila siku kama umeshapokea. Imani inamaanisha unamwamini Mungu hata kama hujapokea bado.",
-"SURA 6: MAOMBI NA KUFUNGA | Mathayo 6:16 - Mfungapo, msiwe na uso wa huzuni. | Kufunga si kujitesa. Ni kuacha chakula kwa muda ili moyo umsikilize Mungu zaidi. Anza na mlo mmoja. Wagonjwa na wajawazito wasifunge bila daktari.",
-"SURA 7: KUOMBEA WENGINE | 1 Timotheo 2:1 - Waombeeni watu wote. | Ombea mama, baba, watoto, jirani, na hata adui. Tengeneza orodha ya watu 5 wa kuwaombea kila siku.",
-"SURA 8: UVUMILIVU | Luka 18:1 - Wasikate tamaa. | Abrahamu alisubiri miaka 25. Yusufu miaka 13. Daudi miaka mingi. Endelea kuomba, kushukuru, kuamini. Kuchelewa sio kukataliwa."
-]],
-[2,"KUJITOA KABISA","Andrew Murray","Kujitoa","Mungu hawezi kujaza chombo ambacho bado kimejaa sisi wenyewe.",[
-"UTANGULIZI |  | Kujitoa kabisa kunamaanisha kumwambia Mungu: Mimi ni wako kabisa. Sio nusu, sio sehemu, ni wote. Watu wengi wanataka baraka za Mungu lakini hawataki kumtoa Mungu wao wote.",
-"SURA 1: KUJITOA NI NINI | Warumi 12:1 - Jitoeni nafsi zenu. | Kujitoa ni kuweka maisha yako yote madhabahuni. Kazi yako, pesa yako, ndoto zako, familia yako. Kama bado unashikilia kitu, bado hujajitoa.",
-"SURA 2: KWA NINI TUNASHINDWA | Mathayo 16:24 - Ajikane mwenyewe. | Tunashindwa kwa sababu tunataka kumfuata Yesu huku tukijibeba sisi wenyewe. Hatuwezi kubeba msalaba na kubeba ubinafsi kwa wakati mmoja.",
-"SURA 3: ROHO MTAKATIFU | Matendo 1:8 - Mtapokea nguvu. | Hatuwezi kujitoa kwa nguvu zetu. Roho Mtakatifu ndiye anayetusaidia. Ukiomba kujitoa, omba kwanza Roho ajaze moyo wako.",
-"SURA 4: MAISHA YA KILA SIKU | 1 Wakorintho 10:31 - Fanyeni yote kwa utukufu wa Mungu. | Kujitoa hakuonekana kanisani tu. Kunaonekana nyumbani, kazini, kwenye pesa, kwenye maneno yako. Kila kitu kifanyike kwa ajili ya Mungu.",
-"SURA 5: AMANI YA KUJITOA | Yohana 14:27 - Amani yangu nawapa. | Mtu aliyejitoa hana wasiwasi. Anasema: Bwana, nifanyie unavyotaka. Amani inakuja baada ya kujitoa, sio kabla.",
-"SURA 6: ANZA LEO | Zaburi 37:5 - Mkabidhi Bwana njia yako. | Usisubiri hisia. Anza leo kwa maombi mafupi: Bwana, mimi ni wako. Nifanye unavyotaka."
-]],
-[3,"KUMTAFUTA MUNGU","A.W. Tozer","Mungu","Moyo ulio na kiu ya Mungu hauwezi kuridhishwa na vitu.",[
-"UTANGULIZI |  | Watu wengi wanamjua Mungu kwa kusikia, wachache wanamjua kwa kumtafuta. Kitabu hiki ni kwa wale wenye kiu. Kiu ya kumjua Mungu zaidi ya baraka zake.",
-"SURA 1: KIU YA MUNGU | Zaburi 42:1 - Kama ayala aioneavyo maji. | Kama kulungu anavyotamani maji, ndivyo roho yako inavyomtamani Mungu. Kiu hii haiwezi kuzimwa na pesa, kazi, au watu.",
-"SURA 2: KUMTAFUTA KWA MOYO WOTE | Yeremia 29:13 - Mtanitafuta, mtaniona. | Mungu hapatikani kwa mazoea. Hapatikani kwa haraka. Anapatikana na wale wanaomtafuta kwa moyo wote.",
-"SURA 3: KUACHA VIZUIZI | Waebrania 12:1 - Tuweke kando kila mzigo. | Vitu vingi vinatuzuia kumtafuta Mungu: simu, kelele, tamaa, hofu. Ukitaka kumjua Mungu, lazima uache kitu kinachokuzuia.",
-"SURA 4: KUKAA KIMYA | Zaburi 46:10 - Tulieni, mkajue kuwa mimi ni Mungu. | Mungu anasema na wale wanaotulia. Tenga dakika 10 za kimya kila siku. Zima kelele, msubiri Mungu.",
-"SURA 5: KUMJUA, SIO KUMJUA HABARI ZAKE | Yohana 17:3 - Uzima wa milele ni kukujua wewe. | Kuna tofauti kati ya kumjua Mungu na kujua habari za Mungu. Habari zinajazwa kichwani, kumjua kunajaza moyoni.",
-"SURA 6: SAFARI INAENDELEA | Wafilipi 3:10 - Nimjue yeye. | Kumtafuta Mungu sio siku moja. Ni safari ya maisha. Kila siku unamjua kidogo zaidi."
-]],
-[4,"YANGU YALIYO BORA KWAKE","Oswald Chambers","Kujitoa","Mungu hatuulizi kama tunaweza, anatuuliza kama tunampenda.",[
-"UTANGULIZI |  | Kitabu hiki ni mafundisho ya kila siku. Sio kusoma haraka. Soma kidogo, fikiri sana, tenda leo.",
-"SURA 1: KUMPA MUNGU YALIYO BORA | Malaki 1:8 - Mtoleeni Mungu yaliyo bora. | Watu wengi wanampa Mungu mabaki: mabaki ya muda, mabaki ya pesa, mabaki ya nguvu. Mungu anastahili yaliyo bora, sio mabaki.",
-"SURA 2: KUTII BILA KUULIZA | 1 Samweli 15:22 - Kuti ni bora kuliko sadaka. | Mungu hapendezwi na sadaka yako kama huti. Tii kwanza, utaelewa baadaye. Kuti ni ibada kubwa kuliko maneno.",
-"SURA 3: MAISHA YA KAWAIDA | Kolosai 3:23 - Fanyeni kwa moyo. | Utakatifu hauko kanisani tu. Uko jikoni, ofisini, shambani. Fanya kazi yako ya kawaida kama unamfanyia Mungu.",
-"SURA 4: KUTESEKA NA KUKUA | Yakobo 1:2 - Hesabuni kuwa furaha. | Mateso sio ishara Mungu amekuacha. Ni shule ya Mungu. Kila jaribu linakufanya ukue kama hutakimbia.",
-"SURA 5: MAOMBI YA KIMYA | Mathayo 6:6 - Ingia chumbani mwako. | Maombi makubwa hayahitaji kelele. Ingia chumbani, funga mlango, mwambie Mungu kwa kimya. Yeye anayesikia kwa siri atakujibu.",
-"SURA 6: ANZA TENA LEO | Maombolezo 3:23 - Rehema zake ni mpya kila asubuhi. | Kama jana ulianguka, leo ni siku mpya. Rehema za Mungu ni mpya kila asubuhi. Anza tena leo."
-]],
-[5,"UNYENYEKEVU","Andrew Murray","Kujitoa","Unyenyekevu ni uzuri wa Yesu. Ukimkosa huu, umemkosa Yesu.",[
-"UTANGULIZI |  | Unyenyekevu sio kujidharau. Unyenyekevu ni kumweka Mungu kwanza na sisi mwisho. Yesu alikuwa mnyenyekevu, na sisi tunapaswa kuwa kama Yeye.",
-"SURA 1: UNYENYEKEVU NI NINI | Wafilipi 2:5 - Iweni na nia ile ile aliyokuwa nayo Kristo. | Unyenyekevu ni nia ya Kristo. Yeye alikuwa Mungu, lakini alijishusha akawa mtumishi. Unyenyekevu ni kuacha kutaka kuwa mkubwa.",
-"SURA 2: KIBURI NI ADUI | Mithali 16:18 - Kiburi hutangulia anguko. | Kiburi hakikuja kwa kelele. Kinakuja kwa kimya: nataka nionekane, nataka nisifiwe, nataka niwe bora kuliko wengine. Kiburi ndicho kilimwangusha Shetani.",
-"SURA 3: YESU MFANO WETU | Mathayo 11:29 - Mimi ni mpole na mnyenyekevu wa moyo. | Yesu hakusema: Jifunzeni miujiza yangu. Alisema: Jifunzeni unyenyekevu wangu. Kama unataka kuwa kama Yesu, anza na unyenyekevu.",
-"SURA 4: KATIKA NYUMBA | Waefeso 5:21 - Nyenyekeeni ninyi kwa ninyi. | Unyenyekevu wa kweli unaonekana nyumbani. Kama wewe ni mnyenyekevu kanisani lakini mkali nyumbani, bado hujajifunza.",
-"SURA 5: KATIKA KAZI NA KANISA | 1 Petro 5:5 - Jivikeni unyenyekevu. | Usitafute cheo. Usitafute sifa. Fanya kazi yako kwa kimya. Mungu huwainua wanyenyekevu kwa wakati wake.",
-"SURA 6: NJIA YA KUJIFUNZA | 1 Petro 5:6 - Nyenyekeeni chini ya mkono wa Mungu. | Unyenyekevu unajifunza kwa kuomba kila siku: Bwana, niondoe mimi, ukae wewe. Anza leo kwa kumwomba mtu msamaha."
-]]
+{id:1,jina:"NGUVU YA MAOMBI",mwandishi:"E.M. Bounds",aina:"Maombi",maelezo:"Maombi si maneno mengi. Maombi ni moyo unaomwendea Mungu.",sura:["UTANGULIZI |  | Maombi si maneno mengi. Maombi ni moyo unaomwendea Mungu. Watu wengi wanaomba, lakini wachache wanaomba kwa nguvu. Soma sura moja kwa siku. Maombi ni safari, sio mbio.","SURA 1: MAOMBI NI NINI | Yeremia 33:3 - Niite, nami nitakuitikia. | Maombi ni kuzungumza na Mungu kama rafiki. Sio lazima utumie maneno magumu. Maombi ya kweli yanatoka moyoni, sio mdomoni tu.","SURA 2: KWA NINI HAYAJIBIWI | Yakobo 4:3 - Mwaomba vibaya. | Wengine wanaomba kwa tamaa. Wengine bila imani. Wengine wanaomba na bado wanaishi dhambini. Anza na: Bwana, mapenzi yako yatimie.","SURA 3: MAOMBI YA ASUBUHI | Marko 1:35 - Aliamka asubuhi kuomba. | Yesu mwenyewe aliamka asubuhi kuomba. Siku inayochanga na maombi inakuwa tofauti. Anza na dakika 10.","SURA 4: MAOMBI YA USIKU | Zaburi 4:8 - Kwa amani nitalala. | Kabla hulala: 1. Asante kwa leo 2. Nisamehe 3. Nilinde. Usilale na hasira.","SURA 5: MAOMBI NA IMANI | Waebrania 11:1 - Imani ni hakika. | Omba mara moja kwa imani, kisha mshukuru kila siku kama umeshapokea.","SURA 6: MAOMBI NA KUFUNGA | Mathayo 6:16 - Mfungapo, msiwe na uso wa huzuni. | Kufunga si kujitesa. Ni kuacha chakula kwa muda ili moyo umsikilize Mungu zaidi. Anza na mlo mmoja.","SURA 7: KUOMBEA WENGINE | 1 Timotheo 2:1 - Waombeeni watu wote. | Ombea mama, baba, watoto, jirani, na hata adui. Tengeneza orodha ya watu 5.","SURA 8: UVUMILIVU | Luka 18:1 - Wasikate tamaa. | Abrahamu alisubiri miaka 25. Yusufu miaka 13. Endelea kuomba, kushukuru, kuamini."]},
+{id:2,jina:"KUJITOA KABISA",mwandishi:"Andrew Murray",aina:"Kujitoa",maelezo:"Mungu hawezi kujaza chombo ambacho bado kimejaa sisi wenyewe.",sura:["UTANGULIZI |  | Kujitoa kabisa ni kumwambia Mungu: Mimi ni wako kabisa. Sio nusu, ni wote. Watu wengi wanataka baraka lakini hawataki kumtoa Mungu wao wote.","SURA 1: KUJITOA NI NINI | Warumi 12:1 - Jitoeni nafsi zenu. | Kujitoa ni kuweka maisha yako yote madhabahuni. Kazi, pesa, ndoto, familia. Kama bado unashikilia kitu, bado hujajitoa.","SURA 2: KWA NINI TUNASHINDWA | Mathayo 16:24 - Ajikane mwenyewe. | Tunashindwa kwa sababu tunataka kumfuata Yesu huku tukijibeba sisi. Hatuwezi kubeba msalaba na ubinafsi pamoja.","SURA 3: ROHO MTAKATIFU | Matendo 1:8 - Mtapokea nguvu. | Hatuwezi kujitoa kwa nguvu zetu. Roho Mtakatifu ndiye anayetusaidia. Omba Roho ajaze moyo wako.","SURA 4: MAISHA YA KILA SIKU | 1 Wakorintho 10:31 - Fanyeni yote kwa utukufu wa Mungu. | Kujitoa kunaonekana nyumbani, kazini, kwenye pesa, kwenye maneno. Kila kitu kwa ajili ya Mungu.","SURA 5: AMANI YA KUJITOA | Yohana 14:27 - Amani yangu nawapa. | Mtu aliyejitoa hana wasiwasi. Anasema: Bwana, nifanyie unavyotaka. Amani inakuja baada ya kujitoa.","SURA 6: ANZA LEO | Zaburi 37:5 - Mkabidhi Bwana njia yako. | Usisubiri hisia. Anza leo: Bwana, mimi ni wako. Nifanye unavyotaka."]},
+{id:3,jina:"KUMTAFUTA MUNGU",mwandishi:"A.W. Tozer",aina:"Mungu",maelezo:"Moyo ulio na kiu ya Mungu hauwezi kuridhishwa na vitu.",sura:["UTANGULIZI |  | Watu wengi wanamjua Mungu kwa kusikia, wachache wanamjua kwa kumtafuta. Kitabu hiki ni kwa wale wenye kiu.","SURA 1: KIU YA MUNGU | Zaburi 42:1 - Kama ayala aioneavyo maji. | Kama kulungu anavyotamani maji, ndivyo roho yako inavyomtamani Mungu. Kiu hii haiwezi kuzimwa na pesa au watu.","SURA 2: KUMTAFUTA KWA MOYO WOTE | Yeremia 29:13 - Mtanitafuta, mtaniona. | Mungu hapatikani kwa mazoea. Hapatikani kwa haraka. Anapatikana na wale wanaomtafuta kwa moyo wote.","SURA 3: KUACHA VIZUIZI | Waebrania 12:1 - Tuweke kando kila mzigo. | Simu, kelele, tamaa, hofu vinatuzuia. Ukitaka kumjua Mungu, lazima uache kinachokuzuia.","SURA 4: KUKAA KIMYA | Zaburi 46:10 - Tulieni, mkajue kuwa mimi ni Mungu. | Mungu anasema na wale wanaotulia. Tenga dakika 10 za kimya kila siku.","SURA 5: KUMJUA, SIO HABARI ZAKE | Yohana 17:3 - Uzima wa milele ni kukujua wewe. | Kuna tofauti kati ya kumjua Mungu na kujua habari za Mungu. Habari zinajaza kichwa, kumjua kunajaza moyo.","SURA 6: SAFARI INAENDELEA | Wafilipi 3:10 - Nimjue yeye. | Kumtafuta Mungu sio siku moja. Ni safari ya maisha. Kila siku unamjua kidogo zaidi."]},
+{id:4,jina:"YANGU YALIYO BORA KWAKE",mwandishi:"Oswald Chambers",aina:"Kujitoa",maelezo:"Mungu hatuulizi kama tunaweza, anatuuliza kama tunampenda.",sura:["UTANGULIZI |  | Kitabu hiki ni mafundisho ya kila siku. Sio kusoma haraka. Soma kidogo, fikiri sana, tenda leo.","SURA 1: KUMPA MUNGU YALIYO BORA | Malaki 1:8 - Mtoleeni Mungu yaliyo bora. | Watu wengi wanampa Mungu mabaki: mabaki ya muda, pesa, nguvu. Mungu anastahili yaliyo bora, sio mabaki.","SURA 2: KUTII BILA KUULIZA | 1 Samweli 15:22 - Kuti ni bora kuliko sadaka. | Mungu hapendezwi na sadaka kama huti. Tii kwanza, utaelewa baadaye.","SURA 3: MAISHA YA KAWAIDA | Kolosai 3:23 - Fanyeni kwa moyo. | Utakatifu hauko kanisani tu. Uko jikoni, ofisini, shambani. Fanya kazi yako kama unamfanyia Mungu.","SURA 4: KUTESEKA NA KUKUA | Yakobo 1:2 - Hesabuni kuwa furaha. | Mateso sio ishara Mungu amekuacha. Ni shule ya Mungu. Kila jaribu linakufanya ukue.","SURA 5: MAOMBI YA KIMYA | Mathayo 6:6 - Ingia chumbani mwako. | Maombi makubwa hayahitaji kelele. Ingia chumbani, funga mlango, mwambie Mungu kwa kimya.","SURA 6: ANZA TENA LEO | Maombolezo 3:23 - Rehema zake ni mpya kila asubuhi. | Kama jana ulianguka, leo ni siku mpya. Rehema za Mungu ni mpya kila asubuhi."]},
+{id:5,jina:"UNYENYEKEVU",mwandishi:"Andrew Murray",aina:"Kujitoa",maelezo:"Unyenyekevu ni uzuri wa Yesu. Ukimkosa huu, umemkosa Yesu.",sura:["UTANGULIZI |  | Unyenyekevu sio kujidharau. Unyenyekevu ni kumweka Mungu kwanza na sisi mwisho. Yesu alikuwa mnyenyekevu.","SURA 1: UNYENYEKEVU NI NINI | Wafilipi 2:5 - Iweni na nia ile ile aliyokuwa nayo Kristo. | Unyenyekevu ni nia ya Kristo. Yeye alikuwa Mungu, lakini alijishusha akawa mtumishi.","SURA 2: KIBURI NI ADUI | Mithali 16:18 - Kiburi hutangulia anguko. | Kiburi kinakuja kwa kimya: nataka nionekane, nataka nisifiwe. Kiburi ndicho kilimwangusha Shetani.","SURA 3: YESU MFANO WETU | Mathayo 11:29 - Mimi ni mpole na mnyenyekevu wa moyo. | Yesu hakusema: Jifunzeni miujiza yangu. Alisema: Jifunzeni unyenyekevu wangu.","SURA 4: KATIKA NYUMBA | Waefeso 5:21 - Nyenyekeeni ninyi kwa ninyi. | Unyenyekevu wa kweli unaonekana nyumbani. Kama ni mnyenyekevu kanisani lakini mkali nyumbani, bado hujajifunza.","SURA 5: KATIKA KAZI NA KANISA | 1 Petro 5:5 - Jivikeni unyenyekevu. | Usitafute cheo. Usitafute sifa. Fanya kazi kwa kimya. Mungu huwainua wanyenyekevu.","SURA 6: NJIA YA KUJIFUNZA | 1 Petro 5:6 - Nyenyekeeni chini ya mkono wa Mungu. | Anza leo kwa kuomba: Bwana, niondoe mimi, ukae wewe. Anza kwa kumwomba mtu msamaha."]}
 ];
-function badilisha(b){return {id:b[0],jina:b[1],mwandishi:b[2],aina:b[3],maelezo:b[4],sura:b[5]}}
 var aina='Yote', sasa=null, ukurasa=0, kurasa=[];
 function chagua(a,el){aina=a;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('on'));el.classList.add('on');onyesha();}
 function onyesha(){
 var q=document.getElementById('search').value.toLowerCase();
-var list=VITABU.map(badilisha).filter(b=>(aina==='Yote'||b.aina===aina)&&(b.jina+b.mwandishi).toLowerCase().includes(q));
+var list=VITABU.filter(b=>(aina==='Yote'||b.aina===aina)&&(b.jina+b.mwandishi).toLowerCase().includes(q));
+document.getElementById('hesabu').innerText='Vitabu vilivyopatikana: '+list.length+' / 5';
 document.getElementById('grid').innerHTML=list.map(b=>`
 <div class="card"><b>${b.jina}</b><br><span style="color:#64748b;font-size:13px">${b.mwandishi} • ${b.aina}</span><p>${b.maelezo}</p>
 <button class="btn b1" onclick="fungua(${b.id},'kitabu')">📖 1. SOMA MTANDAONI - KITABU CHOTE</button>
@@ -96,18 +53,17 @@ document.getElementById('grid').innerHTML=list.map(b=>`
 </div>`).join('');
 }
 function tengeneza(b,namna){
-kurasa=[];var arr=b.sura;
-if(namna==='muhtasari'){arr=arr.slice(0,7);}
+kurasa=[];var arr=b.sura;if(namna==='muhtasari'){arr=arr.slice(0,7);}
 kurasa.push(`<h1 style="text-align:center;color:#0f766e">${b.jina}</h1><p style="text-align:center">${b.mwandishi} • ${namna==='kitabu'?'Kitabu Chote':'Muhtasari - Sura 7'}</p><h3>YALIYOMO</h3>`+arr.map(x=>{var p=x.split(' | ');return `<div style="border-bottom:1px dotted #ccc;padding:6px 0">${p[0]}</div>`}).join(''));
 arr.forEach(x=>{var p=x.split(' | ');kurasa.push(`<h2 style="color:#0f766e">${p[0]}</h2>${p[1]?`<div class="mstari">${p[1]}</div>`:''}<p>${p[2]||''}</p>`);});
 }
-function fungua(id,namna){sasa=badilisha(VITABU.find(b=>b[0]===id));ukurasa=0;tengeneza(sasa,namna);document.getElementById('rTitle').innerText=sasa.jina+' - '+(namna==='kitabu'?'Kitabu Chote':'Muhtasari');onyeshaUkurasa();document.getElementById('reader').style.display='flex';}
+function fungua(id,namna){sasa=VITABU.find(b=>b.id===id);ukurasa=0;tengeneza(sasa,namna);document.getElementById('rTitle').innerText=sasa.jina+' - '+(namna==='kitabu'?'Kitabu Chote':'Muhtasari');onyeshaUkurasa();document.getElementById('reader').style.display='flex';}
 function onyeshaUkurasa(){document.getElementById('rPage').innerHTML=kurasa[ukurasa]+`<p style="text-align:center;color:#94a3b8">Ukurasa ${ukurasa+1} / ${kurasa.length}</p>`;document.getElementById('rBody').scrollTop=0;}
 function mbele(){if(ukurasa<kurasa.length-1){ukurasa++;onyeshaUkurasa();}}
 function nyuma(){if(ukurasa>0){ukurasa--;onyeshaUkurasa();}}
 function funga(){document.getElementById('reader').style.display='none';}
 function pakua(){if(!sasa)return;var w=window.open('','_blank');w.document.write(`<html><head><meta charset="UTF-8"><title>${sasa.jina}</title></head><body style="font-family:Arial;line-height:1.9;padding:30px;max-width:700px;margin:auto">${kurasa.join('<hr>')}<p style="text-align:center">Maarifa Bure © 2026</p></body></html>`);w.document.close();setTimeout(()=>w.print(),500);}
-function pakuaMoja(id){sasa=badilisha(VITABU.find(b=>b[0]===id));tengeneza(sasa,'kitabu');pakua();}
+function pakuaMoja(id){sasa=VITABU.find(b=>b.id===id);tengeneza(sasa,'kitabu');pakua();}
 onyesha();
 </script>
 </body></html>
