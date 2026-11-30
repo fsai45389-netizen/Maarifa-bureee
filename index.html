@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maarifa Bure - Ocean PDF</title>
+<title>Maarifa Bure</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f1f5f9}
 header{background:#0f766e;color:#fff;padding:14px;text-align:center;position:sticky;top:0}
@@ -11,80 +11,77 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc}
 .card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px}
 .btn{width:100%;padding:11px;border:0;border-radius:10px;font-weight:700;color:#fff;cursor:pointer;margin-top:6px}
 .b1{background:#0f766e}.b2{background:#7c3aed}.b3{background:#dc2626}
+.mstari{background:#f0fdfa;border-left:4px solid #0f766e;padding:10px;margin:10px 0;font-weight:700}
 #reader{display:none;position:fixed;inset:0;background:#fff;flex-direction:column;z-index:99}
 #rTop{background:#0f766e;color:#fff;padding:12px;display:flex;justify-content:space-between}
 #rBody{flex:1;overflow:auto;padding:18px;line-height:1.9;max-width:700px;margin:auto;width:100%}
 .nav{display:flex;gap:6px;padding:10px;background:#eee}.nav button{flex:1;padding:11px;border-radius:10px;border:1px solid #ccc;background:#fff}
 </style></head>
 <body>
-<header><h1 style="margin:0">📚 MAARIFA BURE</h1><p style="margin:4px 0 0;font-size:13px">Kama Ocean PDF - Vitabu Visivyo na Hatimiliki</p></header>
+<header><h1 style="margin:0">📚 MAARIFA BURE</h1><p style="margin:4px 0 0;font-size:13px">Vitabu vya Kiroho Visivyo na Hatimiliki</p></header>
 <div class="wrap">
-<input id="search" placeholder="🔍 Tafuta kitabu..." oninput="render()">
-<!-- CATEGORIES TATU -->
+<input id="search" placeholder="🔍 Tafuta kitabu..." oninput="onyesha()">
 <div class="cats">
-<button id="cAll" class="on" onclick="setCat('Yote')">📚 Vyote</button>
-<button id="cMaombi" onclick="setCat('Maombi')">🙏 Maombi</button>
-<button id="cAI" onclick="setCat('AI')">🤖 Muhtasari wa AI</button>
+<button id="cYote" class="on" onclick="chagua('Yote',this)">📚 Vyote</button>
+<button onclick="chagua('Maombi',this)">🙏 Maombi</button>
+<button onclick="chagua('Muhtasari',this)">🤖 Muhtasari</button>
 </div>
 <div id="grid"></div>
-<p style="text-align:center;color:#64748b;font-size:12px">Kuongeza kitabu: nakili block moja kwenye BOOKS hapa chini</p>
+<p style="text-align:center;color:#64748b;font-size:12px">Kuongeza kitabu: nakili sehemu moja ya VITABU hapa chini</p>
 </div>
-<div id="reader"><div id="rTop"><span id="rTitle"></span><button onclick="closeR()" style="background:#fff;border:0;padding:6px 10px;border-radius:8px">✕</button></div><div id="rBody"><div id="rPage"></div></div><div class="nav"><button onclick="prev()">⬅ Nyuma</button><button onclick="dl()">📕 Pakua PDF</button><button onclick="next()">Mbele ➡</button></div></div>
+<div id="reader"><div id="rTop"><span id="rTitle"></span><button onclick="funga()" style="background:#fff;border:0;padding:6px 10px;border-radius:8px">✕</button></div><div id="rBody"><div id="rPage"></div></div><div class="nav"><button onclick="nyuma()">⬅ Nyuma</button><button onclick="pakua()">📕 Pakua</button><button onclick="mbele()">Mbele ➡</button></div></div>
 <script>
-// ===== ONGEZA KITABU HAPA - NAKILI HII BLOCK =====
-var BOOKS=[
+var VITABU=[
 {
-id:1, cat:"Maombi", title:"NGUVU YA MAOMBI", author:"E.M. Bounds", year:"2026",
-desc:"Maombi si maneno mengi. Maombi ni moyo unaomwendea Mungu.",
-full:[
-"UTANGULIZI | Maombi si maneno mengi. Maombi ni moyo unaomwendea Mungu. Watu wengi wanaomba, lakini wachache wanaomba kwa nguvu. Tofauti ni hii: Mtu mmoja anaomba kwa mazoea, mwingine anaomba kwa moyo.",
-"SURA 1: MAOMBI NI NINI | Yeremia 33:3 - Niite, nami nitakuitikia. Maombi ni kuzungumza na Mungu kama rafiki. Sio lazima utumie maneno magumu. Mungu anasikiliza Kiswahili chako. Maombi ya kweli yanatoka moyoni, sio mdomoni tu.",
-"SURA 2: KWA NINI HAYAJIBIWI | Yakobo 4:3 - Mwaomba vibaya. Wengine wanaomba kwa tamaa. Wengine bila imani. Wengine wanaomba na bado wanaishi dhambini. Mungu anajibu maombi yanayokubaliana na mapenzi yake.",
-"SURA 3: MAOMBI YA ASUBUHI | Marko 1:35 - Yesu aliamka asubuhi kuomba. Siku inayochanga na maombi inakuwa tofauti. Anza na dakika 10. Weka simu mbali, weka Biblia karibu.",
-"SURA 4: MAOMBI YA USIKU | Zaburi 4:8 - Kwa amani nitalala. Kabla hulala: 1. Asante kwa leo 2. Nisamehe 3. Nilinde. Usilale na hasira.",
-"SURA 5: MAOMBI NA IMANI | Waebrania 11:1 - Imani ni hakika. Omba mara moja kwa imani, kisha mshukuru kila siku kama umeshapokea.",
-"SURA 6: MAOMBI NA KUFUNGA | Mathayo 6:16 - Kufunga si kujitesa. Ni kuacha chakula kwa muda ili moyo umsikilize Mungu zaidi. Anza na mlo mmoja.",
-"SURA 7: KUOMBEA WENGINE | 1 Timotheo 2:1 - Waombeeni watu wote. Tengeneza orodha ya watu 5 wa kuwaombea kila siku.",
-"SURA 8: UVUMILIVU | Luka 18:1 - Usikate tamaa. Abrahamu alisubiri miaka 25. Yusufu miaka 13. Endelea kuomba, kuamini, kushukuru.",
-"HITIMISHO | Maombi ni nguvu ya Mkristo. Anza leo na dakika 10. Kesho ongeza kidogo. Soma, tenda, mshirikishe mwenzako."
+id:1, aina:"Maombi", jina:"NGUVU YA MAOMBI", mwandishi:"E.M. Bounds", mwaka:"2026",
+maelezo:"Maombi si maneno mengi. Maombi ni moyo unaomwendea Mungu.",
+kitabu:[
+{t:"UTANGULIZI", mstari:"", mwili:"Maombi si maneno mengi. Maombi ni moyo unaomwendea Mungu. Watu wengi wanaomba, lakini wachache wanaomba kwa nguvu. Tofauti ni hii: Mtu mmoja anaomba kwa mazoea, mwingine anaomba kwa moyo. E.M. Bounds alikuwa mtu wa maombi. Alikuwa akiamka asubuhi na mapema kuomba kwa masaa mengi. Kitabu hiki kimeandikwa kwa Kiswahili rahisi ili kila mtu aelewe. Soma sura moja kwa siku. Usikimbie. Maombi ni safari, sio mbio."},
+{t:"SURA 1: MAOMBI NI NINI", mstari:"Yeremia 33:3 - Niite, nami nitakuitikia.", mwili:"Maombi ni kuzungumza na Mungu kama rafiki. Sio lazima utumie maneno magumu. Mungu anasikiliza Kiswahili chako kama anavyosikiliza Kiingereza au Kiebrania. Mtu anayeomba hakati tamaa. Anamwambia Mungu shida yake, furaha yake, na haja yake. Maombi ya kweli yanatoka moyoni, sio mdomoni tu. Watu wengi wanafikiri kuomba ni kuomba vitu tu. Hapana. Kuomba ni kukaa na Mungu. Ni kama mtoto anakaa na baba yake. Hata kama hamwombi kitu, kukaa naye kunatosha."},
+{t:"SURA 2: KWA NINI MAOMBI HAYAJIBIWI", mstari:"Yakobo 4:3 - Mwaomba, lakini hampati, kwa sababu mwaomba vibaya.", mwili:"Wengine wanaomba kwa tamaa. Wanaomba ili waonekane wamefanikiwa mbele ya watu. Mungu hajibu maombi kama hayo. Wengine wanaomba bila imani. Wanaomba lakini moyoni wanasema, haiwezekani. Imani ndiyo mkono unaopokea kutoka kwa Mungu. Wengine wanaomba na bado wanaishi dhambini. Hawawezi kumwambia Mungu wamsamehe wakati hawajasamehe wenzao. Maombi na maisha lazima viende pamoja. Mungu anajibu maombi yanayokubaliana na mapenzi yake. Kabla hujaomba haja yako, omba kwanza: Bwana, mapenzi yako yatimie."},
+{t:"SURA 3: MAOMBI YA ASUBUHI", mstari:"Marko 1:35 - Asubuhi na mapema, kabla ya kucha, aliamka, akaomba.", mwili:"Yesu mwenyewe aliamka asubuhi kuomba. Kama Yesu alihitaji kuomba asubuhi, sisi tunahitaji zaidi. Siku inayochanga na maombi inakuwa tofauti. Siku inayochanga na simu inakuwa na kelele nyingi. Chagua kuanza na Mungu. Huhitaji saa 2. Anza na dakika 10. Baada ya wiki moja, utaona unataka zaidi. Weka simu mbali. Weka Biblia karibu. Kaa sehemu tulivu. Mwambie Mungu: Asante kwa siku hii mpya."},
+{t:"SURA 4: MAOMBI YA USIKU", mstari:"Zaburi 4:8 - Kwa amani nitalala na kupata usingizi.", mwili:"Watu wengi wanalala na wasiwasi. Wanalala na simu. Wanalala na hasira. Maombi ya usiku yanakusaidia kulala kwa amani. Kabla hulala, mwambie Mungu mambo matatu: 1. Asante kwa leo 2. Nisamehe nilipokosea leo 3. Nilinde usiku huu. Usilale na hasira. Kama umegombana na mtu, samehe kabla hulala."},
+{t:"SURA 5: MAOMBI NA IMANI", mstari:"Waebrania 11:1 - Imani ni kuwa na hakika ya mambo yatarajiwayo.", mwili:"Kuomba bila imani ni kama kupiga simu bila kuamini mtu yuko upande wa pili. Mungu yupo. Anasikia. Imani haimaanishi kila kitu kitatokea kesho. Imani inamaanisha unamwamini Mungu hata kama hujapokea bado. Ukiomba, usiombe mara 100 kwa hofu. Omba mara moja kwa imani, kisha mshukuru kila siku kama umeshapokea."},
+{t:"SURA 6: MAOMBI NA KUFUNGA", mstari:"Mathayo 6:16 - Mfungapo, msiwe na uso wa huzuni.", mwili:"Kufunga si kujitesa. Kufunga ni kuacha chakula kwa muda ili moyo wako umsikilize Mungu zaidi. Ukiomba na kufunga, unamwambia Mungu: Wewe ni muhimu kuliko chakula changu. Huhitaji kufunga siku 40. Anza na mlo mmoja. Asubuhi usile, tumia muda huo kuomba. Kisha ule mchana. Wagonjwa, wajawazito na watoto wasifunge bila kushauriana na daktari."},
+{t:"SURA 7: MAOMBI YA KUOMBEA WENGINE", mstari:"1 Timotheo 2:1 - Waombeeni watu wote.", mwili:"Maombi si kwa ajili yako tu. Ombea mama yako, baba yako, watoto wako, jirani yako, na hata adui yako. Mtu anayeombea wengine hupokea baraka nyingi. Mungu anawabariki wale wanaowabariki wengine kwa maombi. Tengeneza orodha ya watu 5 wa kuwaombea kila siku. Ombea majina yao moja moja."},
+{t:"SURA 8: MAOMBI NA UVUMILIVU", mstari:"Luka 18:1 - Iwapasa kumwomba Mungu sikuzote, wala wasikate tamaa.", mwili:"Mungu wakati mwingine anachelewa ili imani yako ikue. Usikate tamaa kwa sababu hujapokea leo. Abrahamu alisubiri miaka 25. Yusufu alisubiri miaka 13. Daudi alisubiri miaka mingi kabla hajawa mfalme. Wewe pia unaweza kusubiri. Endelea kuomba. Endelea kumshukuru. Endelea kuamini."},
+{t:"HITIMISHO", mstari:"", mwili:"Maombi ni nguvu ya Mkristo. Bila maombi, Mkristo ni dhaifu. Na maombi, Mkristo anaweza kushinda kila kitu. Usisome kitabu hiki na kukiacha. Anza kuomba leo. Anza na dakika 10. Kesho ongeza kidogo. Kitabu hiki ni cha zamani, hatimiliki yake imeisha. Soma, tenda, na mshirikishe mwenzako."}
 ],
-ai:[
-"SURA 1: Urafiki, Sio Kazi | Maombi ni kukaa na Mungu kama rafiki. Mtu wa mazoea anaangalia saa, mtu wa moyo anaangalia Mungu.",
-"SURA 2: Kwa Nini Hayajibiwi | Sababu 3: Tamaa, kutokuamini, dhambi isiyotubika. Anza na: Bwana, mapenzi yako yatimie.",
-"SURA 3: Asubuhi Ndiyo Vita | Ukiamka na simu, siku ina kelele. Ukiamka na Mungu, siku ina amani. Anza dakika 10.",
-"SURA 4: Usiku - Maliza na Mungu | Shukuru, omba msamaha, omba ulinzi. Usilale na hasira.",
-"SURA 5: Imani Ndiyo Mkono | Omba mara 1 kwa imani, kisha shukuru siku 7 kama umeshapokea.",
-"SURA 6: Kufunga | Unamwambia Mungu: Wewe ni muhimu kuliko chakula. Anza mlo 1.",
-"SURA 7: Wengine + Uvumilivu | Ombea watu 5 kila siku. Usikate tamaa. Kuchelewa sio kukataliwa."
+muhtasari:[
+{t:"SURA 1: URAFIKI, SIO KAZI", mstari:"Yeremia 33:3 - Niite, nami nitakuitikia.", mwili:"Maombi ni kukaa na Mungu kama rafiki. Mtu wa mazoea anaangalia saa, mtu wa moyo anaangalia Mungu."},
+{t:"SURA 2: KWA NINI HAYAJIBIWI", mstari:"Yakobo 4:3 - Mwaomba vibaya.", mwili:"Sababu 3: Tamaa, kutokuamini, dhambi isiyotubika. Anza na: Bwana, mapenzi yako yatimie."},
+{t:"SURA 3: ASUBUHI NDIYO VITA", mstari:"Marko 1:35 - Aliamka asubuhi kuomba.", mwili:"Ukiamka na simu, siku ina kelele. Ukiamka na Mungu, siku ina amani. Anza dakika 10."},
+{t:"SURA 4: USIKU - MALIZA NA MUNGU", mstari:"Zaburi 4:8 - Kwa amani nitalala.", mwili:"Shukuru, omba msamaha, omba ulinzi. Usilale na hasira."},
+{t:"SURA 5: IMANI NDIYO MKONO", mstari:"Waebrania 11:1 - Imani ni hakika.", mwili:"Omba mara 1 kwa imani, kisha shukuru siku 7 kama umeshapokea."},
+{t:"SURA 6: KUFUNGA", mstari:"Mathayo 6:16 - Mfungapo, msiwe na uso wa huzuni.", mwili:"Unamwambia Mungu: Wewe ni muhimu kuliko chakula. Anza mlo 1."},
+{t:"SURA 7: WENGINE NA UVUMILIVU", mstari:"Luka 18:1 - Wasikate tamaa.", mwili:"Ombea watu 5 kila siku. Usikate tamaa. Kuchelewa sio kukataliwa. Abrahamu miaka 25, Yusufu miaka 13."}
 ]
 }
-// KITABU CHA 2 - NAKILI BLOCK YA JUU HAPA
 ];
-// ===== MWISHO WA KUONGEZA =====
-var cat='Yote', cur=null, mode='full', page=0, pages=[];
-function setCat(c){cat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('on'));event.target.classList.add('on');render();}
-function render(){
+var aina='Yote', sasa=null, ukurasa=0, kurasa=[];
+function chagua(a,el){aina=a;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('on'));el.classList.add('on');onyesha();}
+function onyesha(){
 var q=document.getElementById('search').value.toLowerCase();
-var list=BOOKS.filter(b=>(cat==='Yote'||b.cat===cat||(cat==='AI'))&&(b.title+b.author).toLowerCase().includes(q));
-document.getElementById('grid').innerHTML=list.map(b=>`
-<div class="card"><b>${b.title}</b><br><span style="color:#64748b;font-size:13px">${b.author} • ${b.year} • ${b.cat}</span><p>${b.desc}</p>
-<button class="btn b1" onclick="openB(${b.id},'full')">📖 1. SOMA ONLINE - KITABU CHOTE</button>
-<button class="btn b2" onclick="openB(${b.id},'ai')">🤖 2. MUHTASARI WA AI - SURA 7</button>
-<button class="btn b3" onclick="dlDirect(${b.id},'full')">📕 3. PAKUA PDF KAMA OCEAN PDF</button>
+var orodha=VITABU.filter(b=>(aina==='Yote'||b.aina===aina||aina==='Muhtasari')&&(b.jina+b.mwandishi).toLowerCase().includes(q));
+document.getElementById('grid').innerHTML=orodha.map(b=>`
+<div class="card"><b>${b.jina}</b><br><span style="color:#64748b;font-size:13px">${b.mwandishi} • ${b.mwaka} • ${b.aina}</span><p>${b.maelezo}</p>
+<button class="btn b1" onclick="fungua(${b.id},'kitabu')">📖 1. SOMA MTANDAONI - KITABU CHOTE</button>
+<button class="btn b2" onclick="fungua(${b.id},'muhtasari')">🤖 2. SOMA MUHTASARI - SURA 7</button>
+<button class="btn b3" onclick="pakuaMoja(${b.id},'kitabu')">📕 3. PAKUA - KITABU CHOTE</button>
 </div>`).join('');
 }
-function build(b,m){
-pages=[];var arr=m==='full'?b.full:b.ai;
-pages.push(`<h1 style="text-align:center;color:#0f766e">${b.title}</h1><p style="text-align:center">${b.author} • ${m==='full'?'Kitabu Chote':'Muhtasari wa AI - Sura 7'}</p><h3>YALIYOMO</h3>`+arr.map(x=>`<div style="border-bottom:1px dotted #ccc;padding:6px 0">${x.split('|')[0]}</div>`).join(''));
-arr.forEach(x=>{var p=x.split('|');pages.push(`<h2 style="color:#0f766e">${p[0]}</h2><p>${p[1]||''}</p>`);});
+function tengeneza(b,namna){
+kurasa=[];var arr=namna==='kitabu'?b.kitabu:b.muhtasari;
+kurasa.push(`<h1 style="text-align:center;color:#0f766e">${b.jina}</h1><p style="text-align:center">${b.mwandishi} • ${namna==='kitabu'?'Kitabu Chote':'Muhtasari - Sura 7'}</p><h3>YALIYOMO</h3>`+arr.map(x=>`<div style="border-bottom:1px dotted #ccc;padding:6px 0">${x.t}</div>`).join(''));
+arr.forEach(x=>{kurasa.push(`<h2 style="color:#0f766e">${x.t}</h2>${x.mstari?`<div class="mstari">${x.mstari}</div>`:''}<p>${x.mwili}</p>`);});
 }
-function openB(id,m){cur=BOOKS.find(b=>b.id===id);mode=m;page=0;build(cur,m);document.getElementById('rTitle').innerText=cur.title+' - '+(m==='full'?'Kitabu Chote':'Muhtasari AI');show();document.getElementById('reader').style.display='flex';}
-function show(){document.getElementById('rPage').innerHTML=pages[page]+`<p style="text-align:center;color:#94a3b8">Ukurasa ${page+1} / ${pages.length}</p>`;document.getElementById('rBody').scrollTop=0;}
-function next(){if(page<pages.length-1){page++;show();}}
-function prev(){if(page>0){page--;show();}}
-function closeR(){document.getElementById('reader').style.display='none';}
-function dl(){if(!cur)return;var w=window.open('','_blank');w.document.write(`<html><head><meta charset="UTF-8"><title>${cur.title}</title></head><body style="font-family:Arial;line-height:1.9;padding:30px;max-width:700px;margin:auto">${pages.join('<hr>')}<p style="text-align:center">Maarifa Bure © 2026</p></body></html>`);w.document.close();setTimeout(()=>w.print(),500);}
-function dlDirect(id,m){cur=BOOKS.find(b=>b.id===id);mode=m;build(cur,m);dl();}
-render();
+function fungua(id,namna){sasa=VITABU.find(b=>b.id===id);ukurasa=0;tengeneza(sasa,namna);document.getElementById('rTitle').innerText=sasa.jina+' - '+(namna==='kitabu'?'Kitabu Chote':'Muhtasari');onyeshaUkurasa();document.getElementById('reader').style.display='flex';}
+function onyeshaUkurasa(){document.getElementById('rPage').innerHTML=kurasa[ukurasa]+`<p style="text-align:center;color:#94a3b8">Ukurasa ${ukurasa+1} / ${kurasa.length}</p>`;document.getElementById('rBody').scrollTop=0;}
+function mbele(){if(ukurasa<kurasa.length-1){ukurasa++;onyeshaUkurasa();}}
+function nyuma(){if(ukurasa>0){ukurasa--;onyeshaUkurasa();}}
+function funga(){document.getElementById('reader').style.display='none';}
+function pakua(){if(!sasa)return;var w=window.open('','_blank');w.document.write(`<html><head><meta charset="UTF-8"><title>${sasa.jina}</title></head><body style="font-family:Arial;line-height:1.9;padding:30px;max-width:700px;margin:auto">${kurasa.join('<hr>')}<p style="text-align:center">Maarifa Bure © 2026</p></body></html>`);w.document.close();setTimeout(()=>w.print(),500);}
+function pakuaMoja(id,namna){sasa=VITABU.find(b=>b.id===id);tengeneza(sasa,namna);pakua();}
+onyesha();
 </script>
 </body></html>
