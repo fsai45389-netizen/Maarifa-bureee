@@ -1,130 +1,90 @@
 <!DOCTYPE html>
 <html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maarifa Bure - Power Through Prayer</title>
+<title>Maarifa Bure - Ocean PDF</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f1f5f9;color:#0f172a}
-header{background:#0f766e;color:#fff;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:22px}header p{margin:4px 0 0;font-size:13px;opacity:.9}
-.wrap{max-width:900px;margin:auto;padding:12px}
-#searchBox{width:100%;padding:13px;border-radius:10px;border:1px solid #cbd5e1;font-size:16px}
-.card{background:#fff;border-radius:14px;padding:0;margin-top:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);overflow:hidden;display:flex;gap:0}
-.cover{width:130px;min-width:130px;background:#0f766e;color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:center;text-align:center}
-.cover b{font-size:17px;line-height:1.3}.cover span{font-size:12px;opacity:.9;margin-top:8px}
-.info{padding:16px;flex:1}
-.info h3{margin:0 0 6px}.meta{color:#64748b;font-size:13px}.desc{line-height:1.7;font-size:14px}
-.btnRow{display:flex;gap:8px;margin-top:12px}
-.btn{flex:1;padding:12px;border:0;border-radius:10px;font-weight:700;cursor:pointer;color:#fff;font-size:14px}
-.b1{background:#0f766e}.b2{background:#dc2626}.b3{background:#1e293b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f1f5f9}
+header{background:#0f766e;color:#fff;padding:14px;text-align:center;position:sticky;top:0}
+.wrap{max-width:800px;margin:auto;padding:12px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc}
+.cats{display:flex;gap:6px;margin:12px 0}.cats button{flex:1;padding:10px;border-radius:20px;border:1px solid #ccc;background:#fff;cursor:pointer}
+.cats button.on{background:#0f766e;color:#fff}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px}
+.btn{width:100%;padding:11px;border:0;border-radius:10px;font-weight:700;color:#fff;cursor:pointer;margin-top:6px}
+.b1{background:#0f766e}.b2{background:#7c3aed}.b3{background:#dc2626}
 #reader{display:none;position:fixed;inset:0;background:#fff;flex-direction:column;z-index:99}
-#readerTop{background:#0f766e;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center}
-#readerBody{flex:1;overflow:auto;padding:20px;line-height:2;max-width:800px;margin:auto;width:100%}
-#readerBody h1,#readerBody h2{text-align:center;color:#0f766e}
-.quote{background:#f0fdfa;border-left:4px solid #0f766e;padding:14px;margin:14px 0;font-style:italic}
-.nav{display:flex;gap:8px;padding:10px;background:#f8fafc}
-.nav button{flex:1;padding:12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-weight:700}
+#rTop{background:#0f766e;color:#fff;padding:12px;display:flex;justify-content:space-between}
+#rBody{flex:1;overflow:auto;padding:18px;line-height:1.9;max-width:700px;margin:auto;width:100%}
+.nav{display:flex;gap:6px;padding:10px;background:#eee}.nav button{flex:1;padding:11px;border-radius:10px;border:1px solid #ccc;background:#fff}
 </style></head>
 <body>
-<header><h1>📚 MAARIFA BURE</h1><p>Kama Ocean PDF - Soma Mtandaoni au Pakua PDF</p></header>
+<header><h1 style="margin:0">📚 MAARIFA BURE</h1><p style="margin:4px 0 0;font-size:13px">Kama Ocean PDF - Vitabu Visivyo na Hatimiliki</p></header>
 <div class="wrap">
-<input id="searchBox" placeholder="🔍 Tafuta kitabu..." oninput="doSearch()">
-<div id="grid"></div>
+<input id="search" placeholder="🔍 Tafuta kitabu..." oninput="render()">
+<!-- CATEGORIES TATU -->
+<div class="cats">
+<button id="cAll" class="on" onclick="setCat('Yote')">📚 Vyote</button>
+<button id="cMaombi" onclick="setCat('Maombi')">🙏 Maombi</button>
+<button id="cAI" onclick="setCat('AI')">🤖 Muhtasari wa AI</button>
 </div>
-<div id="reader"><div id="readerTop"><span id="rTitle"></span><button onclick="closeReader()" style="background:#fff;border:0;padding:8px 12px;border-radius:8px;font-weight:700">✕ Funga</button></div><div id="readerBody"><div id="readerPage"></div></div><div class="nav"><button onclick="prevPage()">⬅ Nyuma</button><button onclick="downloadPDF()">📕 Pakua PDF</button><button onclick="nextPage()">Mbele ➡</button></div></div>
+<div id="grid"></div>
+<p style="text-align:center;color:#64748b;font-size:12px">Kuongeza kitabu: nakili block moja kwenye BOOKS hapa chini</p>
+</div>
+<div id="reader"><div id="rTop"><span id="rTitle"></span><button onclick="closeR()" style="background:#fff;border:0;padding:6px 10px;border-radius:8px">✕</button></div><div id="rBody"><div id="rPage"></div></div><div class="nav"><button onclick="prev()">⬅ Nyuma</button><button onclick="dl()">📕 Pakua PDF</button><button onclick="next()">Mbele ➡</button></div></div>
 <script>
+// ===== ONGEZA KITABU HAPA - NAKILI HII BLOCK =====
 var BOOKS=[
-{id:1,title:"POWER THROUGH PRAYER",author:"E. M. Bounds",year:1910,lang:"English - Public Domain",pages:"Kurasa 120",desc:"Kitabu cha kwanza. E. M. Bounds aliandika: Kanisa halihitaji mbinu mpya, linahitaji watu wa maombi. Kitabu hiki ni maneno yake halisi kutoka 1910.",chapters:[
-{t:"SURA YA 1: Watu wa Maombi Wanahitajika",paras:[
-"The Church is looking for better methods; God is looking for better men. What the Church needs to-day is not more machinery or better, not new organizations or more and novel methods, but men whom the Holy Ghost can use - men of prayer, men mighty in prayer.",
-"The prayer of the preacher is the life of his preaching. If he does not pray, he has no power. He may have learning, he may have eloquence, he may have gifts, but without prayer he is as a cloud without rain, as a well without water.",
-"Prayer is not a duty to be performed once a day. It is the life of the soul. A man who does not pray is a man who does not live. He may breathe, he may work, he may eat, but his soul is dead."
-]},
-{t:"SURA YA 2: Kutosha Kwetu Kunatoka kwa Mungu",paras:[
-"Our sufficiency is of God. The man who trusts in himself trusts in weakness. The man who trusts in his learning trusts in a broken reed. The man who trusts in his gifts trusts in a shadow.",
-"God's men must be men of prayer. Moses was a man of prayer. He talked with God face to face, as a man talks with his friend. Elijah was a man of prayer. He prayed and the heavens were shut. He prayed again and the heavens were opened.",
-"When a man is full of prayer, he is full of God. When a man is empty of prayer, he is empty of God. There is no middle way."
-]},
-{t:"SURA YA 3: Kilio cha Mhubiri - Omba!",paras:[
-"The preacher must pray. He must pray for himself. He must pray for his people. He must pray for the power of the Holy Spirit. Without this prayer, his preaching is as sounding brass and a tinkling cymbal.",
-"Prayer must come before preaching. Prayer must go with preaching. Prayer must follow preaching. The sermon that is not born in prayer will not bring life to the hearer.",
-"The minister who prays much will preach with power. The minister who prays little will preach with little power. It cannot be otherwise."
-]},
-{t:"SURA YA 4: Maombi ya Mhubiri",paras:[
-"Prayer is the preacher's mightiest weapon. It is stronger than learning. It is stronger than eloquence. It is stronger than influence. For prayer moves the hand that moves the world.",
-"The preacher must be alone with God. He must shut the door. He must forget the world. He must forget the crowd. He must be alone with God and God alone.",
-"If the preacher will give himself to prayer, God will give Himself to the preacher. And the people will feel the presence of God in his preaching."
-]},
-{t:"SURA YA 5: Maombi na Neno",paras:[
-"God's Word is a record of prayer and its answer. From Genesis to Revelation, we read of men who prayed and God answered. Abraham prayed. Jacob prayed. Moses prayed. David prayed. Daniel prayed. Paul prayed.",
-"The Word of God and prayer must go together. The Word without prayer is cold. Prayer without the Word is blind. Together they are the two wings by which the soul flies to God.",
-"Let the preacher feed on the Word in the morning, and let him pour out his soul in prayer. Then he will go to his people with a message from God."
-]},
-{t:"SURA YA 6: Maombi na Roho Mtakatifu",paras:[
-"The Holy Spirit is the Spirit of prayer. He teaches us how to pray. He helps our infirmities. For we know not what we should pray for as we ought, but the Spirit Himself makes intercession for us.",
-"Without the Spirit, prayer is a form. Without the Spirit, preaching is a form. Without the Spirit, the Church is a form. We need the Spirit to give life to all we do.",
-"Pray for the Spirit. Pray in the Spirit. Pray by the Spirit. Then your prayer will reach the throne of God."
-]},
-{t:"SURA YA 7: Maombi na Unyenyekevu",paras:[
-"Humility is the first lesson of prayer. The man who comes to God must come as a child. He must come with empty hands. He must come with a broken heart.",
-"The Pharisee prayed with himself. The publican prayed to God. The Pharisee went away empty. The publican went away justified. For God resists the proud, but gives grace to the humble.",
-"Let us humble ourselves before God. Let us confess our weakness. Let us confess our sin. Then God will lift us up."
-]},
-{t:"SURA YA 8: Maombi na Imani",paras:[
-"Faith is the life of prayer. Without faith, prayer is dead. Without faith, it is impossible to please God. For he that comes to God must believe that He is, and that He is a rewarder of them that diligently seek Him.",
-"Faith does not look at the difficulty. Faith looks at God. Faith does not look at the mountain. Faith looks at the God who can move the mountain.",
-"Pray in faith. Believe that God hears you. Believe that God will answer you. Then you will see the glory of God."
-]}
-]}
+{
+id:1, cat:"Maombi", title:"NGUVU YA MAOMBI", author:"E.M. Bounds", year:"2026",
+desc:"Maombi si maneno mengi. Maombi ni moyo unaomwendea Mungu.",
+full:[
+"UTANGULIZI | Maombi si maneno mengi. Maombi ni moyo unaomwendea Mungu. Watu wengi wanaomba, lakini wachache wanaomba kwa nguvu. Tofauti ni hii: Mtu mmoja anaomba kwa mazoea, mwingine anaomba kwa moyo.",
+"SURA 1: MAOMBI NI NINI | Yeremia 33:3 - Niite, nami nitakuitikia. Maombi ni kuzungumza na Mungu kama rafiki. Sio lazima utumie maneno magumu. Mungu anasikiliza Kiswahili chako. Maombi ya kweli yanatoka moyoni, sio mdomoni tu.",
+"SURA 2: KWA NINI HAYAJIBIWI | Yakobo 4:3 - Mwaomba vibaya. Wengine wanaomba kwa tamaa. Wengine bila imani. Wengine wanaomba na bado wanaishi dhambini. Mungu anajibu maombi yanayokubaliana na mapenzi yake.",
+"SURA 3: MAOMBI YA ASUBUHI | Marko 1:35 - Yesu aliamka asubuhi kuomba. Siku inayochanga na maombi inakuwa tofauti. Anza na dakika 10. Weka simu mbali, weka Biblia karibu.",
+"SURA 4: MAOMBI YA USIKU | Zaburi 4:8 - Kwa amani nitalala. Kabla hulala: 1. Asante kwa leo 2. Nisamehe 3. Nilinde. Usilale na hasira.",
+"SURA 5: MAOMBI NA IMANI | Waebrania 11:1 - Imani ni hakika. Omba mara moja kwa imani, kisha mshukuru kila siku kama umeshapokea.",
+"SURA 6: MAOMBI NA KUFUNGA | Mathayo 6:16 - Kufunga si kujitesa. Ni kuacha chakula kwa muda ili moyo umsikilize Mungu zaidi. Anza na mlo mmoja.",
+"SURA 7: KUOMBEA WENGINE | 1 Timotheo 2:1 - Waombeeni watu wote. Tengeneza orodha ya watu 5 wa kuwaombea kila siku.",
+"SURA 8: UVUMILIVU | Luka 18:1 - Usikate tamaa. Abrahamu alisubiri miaka 25. Yusufu miaka 13. Endelea kuomba, kuamini, kushukuru.",
+"HITIMISHO | Maombi ni nguvu ya Mkristo. Anza leo na dakika 10. Kesho ongeza kidogo. Soma, tenda, mshirikishe mwenzako."
+],
+ai:[
+"SURA 1: Urafiki, Sio Kazi | Maombi ni kukaa na Mungu kama rafiki. Mtu wa mazoea anaangalia saa, mtu wa moyo anaangalia Mungu.",
+"SURA 2: Kwa Nini Hayajibiwi | Sababu 3: Tamaa, kutokuamini, dhambi isiyotubika. Anza na: Bwana, mapenzi yako yatimie.",
+"SURA 3: Asubuhi Ndiyo Vita | Ukiamka na simu, siku ina kelele. Ukiamka na Mungu, siku ina amani. Anza dakika 10.",
+"SURA 4: Usiku - Maliza na Mungu | Shukuru, omba msamaha, omba ulinzi. Usilale na hasira.",
+"SURA 5: Imani Ndiyo Mkono | Omba mara 1 kwa imani, kisha shukuru siku 7 kama umeshapokea.",
+"SURA 6: Kufunga | Unamwambia Mungu: Wewe ni muhimu kuliko chakula. Anza mlo 1.",
+"SURA 7: Wengine + Uvumilivu | Ombea watu 5 kila siku. Usikate tamaa. Kuchelewa sio kukataliwa."
+]
+}
+// KITABU CHA 2 - NAKILI BLOCK YA JUU HAPA
 ];
-var filtered=BOOKS,curId=0,curPage=0,pages=[];
+// ===== MWISHO WA KUONGEZA =====
+var cat='Yote', cur=null, mode='full', page=0, pages=[];
+function setCat(c){cat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('on'));event.target.classList.add('on');render();}
 function render(){
-var g=document.getElementById('grid');g.innerHTML='';
-filtered.forEach(function(b){
-var d=document.createElement('div');d.className='card';
-d.innerHTML='<div class="cover"><b>'+b.title+'</b><span>'+b.author+'<br>'+b.year+'</span></div><div class="info"><h3>'+b.title+'</h3><div class="meta">'+b.author+' • '+b.year+' • '+b.lang+' • '+b.pages+'</div><p class="desc">'+b.desc+'</p><div class="btnRow"><button class="btn b1" onclick="openBook('+b.id+')">📖 Soma</button><button class="btn b2" onclick="downloadPDFDirect('+b.id+')">📕 Pakua PDF</button></div></div>';
-g.appendChild(d);
-});
+var q=document.getElementById('search').value.toLowerCase();
+var list=BOOKS.filter(b=>(cat==='Yote'||b.cat===cat||(cat==='AI'))&&(b.title+b.author).toLowerCase().includes(q));
+document.getElementById('grid').innerHTML=list.map(b=>`
+<div class="card"><b>${b.title}</b><br><span style="color:#64748b;font-size:13px">${b.author} • ${b.year} • ${b.cat}</span><p>${b.desc}</p>
+<button class="btn b1" onclick="openB(${b.id},'full')">📖 1. SOMA ONLINE - KITABU CHOTE</button>
+<button class="btn b2" onclick="openB(${b.id},'ai')">🤖 2. MUHTASARI WA AI - SURA 7</button>
+<button class="btn b3" onclick="dlDirect(${b.id},'full')">📕 3. PAKUA PDF KAMA OCEAN PDF</button>
+</div>`).join('');
 }
-function doSearch(){
-var q=document.getElementById('searchBox').value.toLowerCase();
-filtered=BOOKS.filter(function(b){return (b.title+' '+b.author).toLowerCase().includes(q)});
-render();
+function build(b,m){
+pages=[];var arr=m==='full'?b.full:b.ai;
+pages.push(`<h1 style="text-align:center;color:#0f766e">${b.title}</h1><p style="text-align:center">${b.author} • ${m==='full'?'Kitabu Chote':'Muhtasari wa AI - Sura 7'}</p><h3>YALIYOMO</h3>`+arr.map(x=>`<div style="border-bottom:1px dotted #ccc;padding:6px 0">${x.split('|')[0]}</div>`).join(''));
+arr.forEach(x=>{var p=x.split('|');pages.push(`<h2 style="color:#0f766e">${p[0]}</h2><p>${p[1]||''}</p>`);});
 }
-function buildPages(b){
-pages=[];
-pages.push('<h1>'+b.title+'</h1><p style="text-align:center">'+b.author+' • '+b.year+'</p><div class="quote">The Church is looking for better methods; God is looking for better men. - E. M. Bounds</div><h2>YALIYOMO</h2>'+b.chapters.map(function(c,i){return '<div style="display:flex;justify-content:space-between;border-bottom:1px dotted #cbd5e1;padding:8px 0"><span>'+c.t+'</span><span>Uk. '+(i+2)+'</span></div>'}).join('')+'<p style="text-align:center;margin-top:20px;color:#64748b">Kitabu hiki ni Public Domain - Bure kusoma na kupakua</p>');
-b.chapters.forEach(function(c){
-var html='<h2>'+c.t+'</h2>';
-c.paras.forEach(function(p){html+='<p>'+p+'</p>';});
-html+='<p style="text-align:center;color:#94a3b8;margin-top:20px">---</p>';
-pages.push(html);
-});
-}
-function openBook(id){
-curId=id;curPage=0;
-var b=BOOKS.find(function(x){return x.id===id});
-document.getElementById('rTitle').innerText=b.title;
-buildPages(b);
-showPage();
-document.getElementById('reader').style.display='flex';
-}
-function showPage(){
-document.getElementById('readerPage').innerHTML=pages[curPage]+'<p style="text-align:center;color:#94a3b8;margin-top:20px">Ukurasa '+(curPage+1)+' / '+pages.length+' • Maarifa Bure</p>';
-document.getElementById('readerBody').scrollTop=0;
-}
-function nextPage(){if(curPage<pages.length-1){curPage++;showPage();}}
-function prevPage(){if(curPage>0){curPage--;showPage();}}
-function closeReader(){document.getElementById('reader').style.display='none';}
-function downloadPDF(){
-var b=BOOKS.find(function(x){return x.id===curId});
-buildPages(b);
-var w=window.open('','_blank');
-w.document.write('<html><head><meta charset="UTF-8"><title>'+b.title+' - PDF</title><style>body{font-family:Arial;line-height:1.9;padding:30px;max-width:700px;margin:auto}h1,h2{text-align:center;color:#0f766e}</style></head><body>'+pages.join('<hr>')+'<p style="text-align:center">Maarifa Bure - '+b.title+' - '+b.author+'</p></body></html>');
-w.document.close();setTimeout(function(){w.print();},500);
-}
-function downloadPDFDirect(id){
-curId=id;
-downloadPDF();
-}
+function openB(id,m){cur=BOOKS.find(b=>b.id===id);mode=m;page=0;build(cur,m);document.getElementById('rTitle').innerText=cur.title+' - '+(m==='full'?'Kitabu Chote':'Muhtasari AI');show();document.getElementById('reader').style.display='flex';}
+function show(){document.getElementById('rPage').innerHTML=pages[page]+`<p style="text-align:center;color:#94a3b8">Ukurasa ${page+1} / ${pages.length}</p>`;document.getElementById('rBody').scrollTop=0;}
+function next(){if(page<pages.length-1){page++;show();}}
+function prev(){if(page>0){page--;show();}}
+function closeR(){document.getElementById('reader').style.display='none';}
+function dl(){if(!cur)return;var w=window.open('','_blank');w.document.write(`<html><head><meta charset="UTF-8"><title>${cur.title}</title></head><body style="font-family:Arial;line-height:1.9;padding:30px;max-width:700px;margin:auto">${pages.join('<hr>')}<p style="text-align:center">Maarifa Bure © 2026</p></body></html>`);w.document.close();setTimeout(()=>w.print(),500);}
+function dlDirect(id,m){cur=BOOKS.find(b=>b.id===id);mode=m;build(cur,m);dl();}
 render();
 </script>
 </body></html>
