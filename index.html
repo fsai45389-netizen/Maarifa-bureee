@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free Knowledge</title>
+<html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maarifa Bure</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f1f5f9}
 header{background:#0f766e;color:#fff;padding:14px;text-align:center;position:sticky;top:0}
@@ -11,77 +11,103 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc}
 .card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px}
 .btn{width:100%;padding:11px;border:0;border-radius:10px;font-weight:700;color:#fff;cursor:pointer;margin-top:6px}
 .b1{background:#0f766e}.b2{background:#7c3aed}.b3{background:#dc2626}
-.verse{background:#f0fdfa;border-left:4px solid #0f766e;padding:10px;margin:10px 0;font-weight:700}
+.mstari{background:#f0fdfa;border-left:4px solid #0f766e;padding:10px;margin:10px 0;font-weight:700}
 #reader{display:none;position:fixed;inset:0;background:#fff;flex-direction:column;z-index:99}
 #rTop{background:#0f766e;color:#fff;padding:12px;display:flex;justify-content:space-between}
 #rBody{flex:1;overflow:auto;padding:18px;line-height:1.9;max-width:700px;margin:auto;width:100%}
 .nav{display:flex;gap:6px;padding:10px;background:#eee}.nav button{flex:1;padding:11px;border-radius:10px;border:1px solid #ccc;background:#fff}
 </style></head>
 <body>
-<header><h1 style="margin:0">📚 FREE KNOWLEDGE</h1><p style="margin:4px 0 0;font-size:13px">Spiritual Books - Public Domain</p></header>
+<header><h1 style="margin:0">📚 MAARIFA BURE</h1><p style="margin:4px 0 0;font-size:13px">Vitabu 5 vya Kiroho - Visivyo na Hatimiliki</p></header>
 <div class="wrap">
-<input id="search" placeholder="🔍 Search book..." oninput="show()">
+<input id="search" placeholder="🔍 Tafuta kitabu..." oninput="onyesha()">
 <div class="cats">
-<button class="on" onclick="pick('All',this)">📚 All</button>
-<button onclick="pick('Prayer',this)">🙏 Prayer</button>
-<button onclick="pick('Summary',this)">🤖 Summary</button>
+<button class="on" onclick="chagua('Yote',this)">📚 Vyote</button>
+<button onclick="chagua('Maombi',this)">🙏 Maombi</button>
+<button onclick="chagua('Kujitoa',this)">❤️ Kujitoa</button>
+<button onclick="chagua('Mungu',this)">✨ Mungu</button>
 </div>
 <div id="grid"></div>
-<p style="text-align:center;color:#64748b;font-size:12px">To add a book: copy one block inside BOOKS below</p>
 </div>
-<div id="reader"><div id="rTop"><span id="rTitle"></span><button onclick="closeR()" style="background:#fff;border:0;padding:6px 10px;border-radius:8px">✕</button></div><div id="rBody"><div id="rPage"></div></div><div class="nav"><button onclick="prev()">⬅ Back</button><button onclick="download()">📕 Download PDF</button><button onclick="next()">Next ➡</button></div></div>
+<div id="reader"><div id="rTop"><span id="rTitle"></span><button onclick="funga()" style="background:#fff;border:0;padding:6px 10px;border-radius:8px">✕</button></div><div id="rBody"><div id="rPage"></div></div><div class="nav"><button onclick="nyuma()">⬅ Nyuma</button><button onclick="pakua()">📕 Pakua</button><button onclick="mbele()">Mbele ➡</button></div></div>
 <script>
-var BOOKS=[
-{
-id:1, cat:"Prayer", title:"POWER THROUGH PRAYER", author:"E. M. Bounds", year:"1910",
-desc:"The Church is looking for better methods; God is looking for better men.",
-full:[
-{t:"INTRODUCTION", verse:"", body:"Prayer is not many words. Prayer is a heart going to God. Many people pray, but few pray with power. The difference is this: one man prays from habit, another prays from the heart. E. M. Bounds was a man of prayer. He rose early in the morning to pray for many hours. That is why his words carry weight. Read one chapter a day. Do not hurry. Prayer is a journey, not a race."},
-{t:"CHAPTER 1: WHAT IS PRAYER", verse:"Jeremiah 33:3 - Call unto me, and I will answer thee.", body:"Prayer is talking to God as a friend. You do not need hard words. God listens to your language as He listens to Hebrew or Greek. A man who prays does not give up. He tells God his trouble, his joy, and his need. True prayer comes from the heart, not from the mouth only. Many think prayer is only asking for things. No. Prayer is staying with God. It is like a child staying with his father. Even if you ask nothing, staying with Him is enough."},
-{t:"CHAPTER 2: WHY PRAYERS ARE NOT ANSWERED", verse:"James 4:3 - Ye ask, and receive not, because ye ask amiss.", body:"Some pray from lust. They pray to appear successful before men. God does not answer such prayers. Some pray without faith. They pray but in their hearts they say, it is impossible. Faith is the hand that receives from God. Some pray and still live in sin. They cannot ask God to forgive them when they have not forgiven others. Prayer and life must go together. God answers prayers that agree with His will. Before you pray for your need, pray first: Lord, let Thy will be done."},
-{t:"CHAPTER 3: MORNING PRAYER", verse:"Mark 1:35 - And in the morning, rising up a great while before day, he went out, and departed into a solitary place, and there prayed.", body:"Jesus Himself rose in the morning to pray. If Jesus needed to pray in the morning, we need it more. A day that begins with prayer becomes different. A day that begins with the phone becomes full of noise. Choose to begin with God. You do not need two hours. Begin with ten minutes. After one week, you will see you want more. Put the phone far away. Put the Bible near. Sit in a quiet place. Tell God: Thank You for this new day."},
-{t:"CHAPTER 4: NIGHT PRAYER", verse:"Psalm 4:8 - I will both lay me down in peace, and sleep.", body:"Many people sleep with worry. They sleep with the phone. They sleep with anger. Night prayer helps you sleep in peace. Before you sleep, tell God three things: 1. Thank You for today 2. Forgive me where I failed today 3. Keep me this night. Do not sleep with anger. If you have quarreled with someone, forgive before you sleep."},
-{t:"CHAPTER 5: PRAYER AND FAITH", verse:"Hebrews 11:1 - Now faith is the substance of things hoped for, the evidence of things not seen.", body:"To pray without faith is like calling on the phone without believing anyone is on the other side. God is there. He hears. Faith does not mean everything will happen tomorrow. Faith means you trust God even if you have not yet received. When you pray, do not pray one hundred times in fear. Pray once in faith, then thank Him every day as if you have already received."},
-{t:"CHAPTER 6: PRAYER AND FASTING", verse:"Matthew 6:16 - Moreover when ye fast, be not, as the hypocrites, of a sad countenance.", body:"Fasting is not torturing yourself. Fasting is leaving food for a time so that your heart may listen to God more. When you pray and fast, you tell God: You are more important than my food. You do not need to fast forty days. Begin with one meal. In the morning do not eat, use that time to pray. Then eat at noon. The sick, pregnant women and children should not fast without speaking to a doctor."},
-{t:"CHAPTER 7: PRAYING FOR OTHERS", verse:"1 Timothy 2:1 - I exhort therefore, that, first of all, supplications, prayers, intercessions, and giving of thanks, be made for all men.", body:"Prayer is not for you alone. Pray for your mother, your father, your children, your neighbour, and even your enemy. A man who prays for others receives many blessings. God blesses those who bless others in prayer. Make a list of five people to pray for every day. Pray for their names one by one."},
-{t:"CHAPTER 8: PRAYER AND PATIENCE", verse:"Luke 18:1 - Men ought always to pray, and not to faint.", body:"God sometimes delays so that your faith may grow. Do not give up because you have not received today. Abraham waited twenty-five years. Joseph waited thirteen years. David waited many years before he became king. You also can wait. Continue to pray. Continue to thank. Continue to believe."},
-{t:"CONCLUSION", verse:"", body:"Prayer is the power of the Christian. Without prayer, the Christian is weak. With prayer, the Christian can overcome everything. Do not read this book and leave it. Begin to pray today. Begin with ten minutes. Tomorrow add a little. This book is old, its copyright has expired. Read, do, and share it with another."}
-],
-summary:[
-{t:"SUMMARY 1: FRIENDSHIP, NOT WORK", verse:"Jeremiah 33:3 - Call unto me, and I will answer thee.", body:"Prayer is staying with God as a friend. A man of habit watches the clock, a man of heart watches God."},
-{t:"SUMMARY 2: WHY NOT ANSWERED", verse:"James 4:3 - Ye ask amiss.", body:"Three reasons: lust, unbelief, unconfessed sin. Begin with: Lord, let Thy will be done."},
-{t:"SUMMARY 3: MORNING IS THE BATTLE", verse:"Mark 1:35 - He went out and prayed.", body:"If you rise with the phone, the day has noise. If you rise with God, the day has peace. Begin with ten minutes."},
-{t:"SUMMARY 4: NIGHT - END WITH GOD", verse:"Psalm 4:8 - I will lay me down in peace.", body:"Thank, ask forgiveness, ask protection. Do not sleep with anger."},
-{t:"SUMMARY 5: FAITH IS THE HAND", verse:"Hebrews 11:1 - Faith is the substance of things hoped for.", body:"Pray once in faith, then thank for seven days as if you have received."},
-{t:"SUMMARY 6: FASTING", verse:"Matthew 6:16 - When ye fast.", body:"You tell God: You are more important than my food. Begin with one meal."},
-{t:"SUMMARY 7: OTHERS AND PATIENCE", verse:"Luke 18:1 - Pray, and not faint.", body:"Pray for five people daily. Do not give up. Delay is not denial. Abraham waited 25 years, Joseph 13 years."}
-]
-}
+// MUUNDO: kitabu kimoja = [jina, mwandishi, aina, maelezo, [sura...] ]
+// Sura moja = "KICHWA | MSTARI | MAANDISHI"
+var VITABU=[
+[1,"NGUVU YA MAOMBI","E.M. Bounds","Maombi","Maombi si maneno mengi. Maombi ni moyo unaomwendea Mungu.",[
+"UTANGULIZI |  | Maombi si maneno mengi. Maombi ni moyo unaomwendea Mungu. Watu wengi wanaomba, lakini wachache wanaomba kwa nguvu. Tofauti ni hii: Mtu mmoja anaomba kwa mazoea, mwingine anaomba kwa moyo. Soma sura moja kwa siku. Maombi ni safari, sio mbio.",
+"SURA 1: MAOMBI NI NINI | Yeremia 33:3 - Niite, nami nitakuitikia. | Maombi ni kuzungumza na Mungu kama rafiki. Sio lazima utumie maneno magumu. Mungu anasikiliza Kiswahili chako. Maombi ya kweli yanatoka moyoni, sio mdomoni tu. Kuomba ni kukaa na Mungu kama mtoto anakaa na baba yake.",
+"SURA 2: KWA NINI HAYAJIBIWI | Yakobo 4:3 - Mwaomba vibaya. | Wengine wanaomba kwa tamaa. Wengine bila imani. Wengine wanaomba na bado wanaishi dhambini. Mungu anajibu maombi yanayokubaliana na mapenzi yake. Anza na: Bwana, mapenzi yako yatimie.",
+"SURA 3: MAOMBI YA ASUBUHI | Marko 1:35 - Aliamka asubuhi kuomba. | Yesu mwenyewe aliamka asubuhi kuomba. Siku inayochanga na maombi inakuwa tofauti. Anza na dakika 10. Weka simu mbali, weka Biblia karibu.",
+"SURA 4: MAOMBI YA USIKU | Zaburi 4:8 - Kwa amani nitalala. | Kabla hulala: 1. Asante kwa leo 2. Nisamehe 3. Nilinde. Usilale na hasira. Samehe kabla hulala.",
+"SURA 5: MAOMBI NA IMANI | Waebrania 11:1 - Imani ni hakika. | Omba mara moja kwa imani, kisha mshukuru kila siku kama umeshapokea. Imani inamaanisha unamwamini Mungu hata kama hujapokea bado.",
+"SURA 6: MAOMBI NA KUFUNGA | Mathayo 6:16 - Mfungapo, msiwe na uso wa huzuni. | Kufunga si kujitesa. Ni kuacha chakula kwa muda ili moyo umsikilize Mungu zaidi. Anza na mlo mmoja. Wagonjwa na wajawazito wasifunge bila daktari.",
+"SURA 7: KUOMBEA WENGINE | 1 Timotheo 2:1 - Waombeeni watu wote. | Ombea mama, baba, watoto, jirani, na hata adui. Tengeneza orodha ya watu 5 wa kuwaombea kila siku.",
+"SURA 8: UVUMILIVU | Luka 18:1 - Wasikate tamaa. | Abrahamu alisubiri miaka 25. Yusufu miaka 13. Daudi miaka mingi. Endelea kuomba, kushukuru, kuamini. Kuchelewa sio kukataliwa."
+]],
+[2,"KUJITOA KABISA","Andrew Murray","Kujitoa","Mungu hawezi kujaza chombo ambacho bado kimejaa sisi wenyewe.",[
+"UTANGULIZI |  | Kujitoa kabisa kunamaanisha kumwambia Mungu: Mimi ni wako kabisa. Sio nusu, sio sehemu, ni wote. Watu wengi wanataka baraka za Mungu lakini hawataki kumtoa Mungu wao wote.",
+"SURA 1: KUJITOA NI NINI | Warumi 12:1 - Jitoeni nafsi zenu. | Kujitoa ni kuweka maisha yako yote madhabahuni. Kazi yako, pesa yako, ndoto zako, familia yako. Kama bado unashikilia kitu, bado hujajitoa.",
+"SURA 2: KWA NINI TUNASHINDWA | Mathayo 16:24 - Ajikane mwenyewe. | Tunashindwa kwa sababu tunataka kumfuata Yesu huku tukijibeba sisi wenyewe. Hatuwezi kubeba msalaba na kubeba ubinafsi kwa wakati mmoja.",
+"SURA 3: ROHO MTAKATIFU | Matendo 1:8 - Mtapokea nguvu. | Hatuwezi kujitoa kwa nguvu zetu. Roho Mtakatifu ndiye anayetusaidia. Ukiomba kujitoa, omba kwanza Roho ajaze moyo wako.",
+"SURA 4: MAISHA YA KILA SIKU | 1 Wakorintho 10:31 - Fanyeni yote kwa utukufu wa Mungu. | Kujitoa hakuonekana kanisani tu. Kunaonekana nyumbani, kazini, kwenye pesa, kwenye maneno yako. Kila kitu kifanyike kwa ajili ya Mungu.",
+"SURA 5: AMANI YA KUJITOA | Yohana 14:27 - Amani yangu nawapa. | Mtu aliyejitoa hana wasiwasi. Anasema: Bwana, nifanyie unavyotaka. Amani inakuja baada ya kujitoa, sio kabla.",
+"SURA 6: ANZA LEO | Zaburi 37:5 - Mkabidhi Bwana njia yako. | Usisubiri hisia. Anza leo kwa maombi mafupi: Bwana, mimi ni wako. Nifanye unavyotaka."
+]],
+[3,"KUMTAFUTA MUNGU","A.W. Tozer","Mungu","Moyo ulio na kiu ya Mungu hauwezi kuridhishwa na vitu.",[
+"UTANGULIZI |  | Watu wengi wanamjua Mungu kwa kusikia, wachache wanamjua kwa kumtafuta. Kitabu hiki ni kwa wale wenye kiu. Kiu ya kumjua Mungu zaidi ya baraka zake.",
+"SURA 1: KIU YA MUNGU | Zaburi 42:1 - Kama ayala aioneavyo maji. | Kama kulungu anavyotamani maji, ndivyo roho yako inavyomtamani Mungu. Kiu hii haiwezi kuzimwa na pesa, kazi, au watu.",
+"SURA 2: KUMTAFUTA KWA MOYO WOTE | Yeremia 29:13 - Mtanitafuta, mtaniona. | Mungu hapatikani kwa mazoea. Hapatikani kwa haraka. Anapatikana na wale wanaomtafuta kwa moyo wote.",
+"SURA 3: KUACHA VIZUIZI | Waebrania 12:1 - Tuweke kando kila mzigo. | Vitu vingi vinatuzuia kumtafuta Mungu: simu, kelele, tamaa, hofu. Ukitaka kumjua Mungu, lazima uache kitu kinachokuzuia.",
+"SURA 4: KUKAA KIMYA | Zaburi 46:10 - Tulieni, mkajue kuwa mimi ni Mungu. | Mungu anasema na wale wanaotulia. Tenga dakika 10 za kimya kila siku. Zima kelele, msubiri Mungu.",
+"SURA 5: KUMJUA, SIO KUMJUA HABARI ZAKE | Yohana 17:3 - Uzima wa milele ni kukujua wewe. | Kuna tofauti kati ya kumjua Mungu na kujua habari za Mungu. Habari zinajazwa kichwani, kumjua kunajaza moyoni.",
+"SURA 6: SAFARI INAENDELEA | Wafilipi 3:10 - Nimjue yeye. | Kumtafuta Mungu sio siku moja. Ni safari ya maisha. Kila siku unamjua kidogo zaidi."
+]],
+[4,"YANGU YALIYO BORA KWAKE","Oswald Chambers","Kujitoa","Mungu hatuulizi kama tunaweza, anatuuliza kama tunampenda.",[
+"UTANGULIZI |  | Kitabu hiki ni mafundisho ya kila siku. Sio kusoma haraka. Soma kidogo, fikiri sana, tenda leo.",
+"SURA 1: KUMPA MUNGU YALIYO BORA | Malaki 1:8 - Mtoleeni Mungu yaliyo bora. | Watu wengi wanampa Mungu mabaki: mabaki ya muda, mabaki ya pesa, mabaki ya nguvu. Mungu anastahili yaliyo bora, sio mabaki.",
+"SURA 2: KUTII BILA KUULIZA | 1 Samweli 15:22 - Kuti ni bora kuliko sadaka. | Mungu hapendezwi na sadaka yako kama huti. Tii kwanza, utaelewa baadaye. Kuti ni ibada kubwa kuliko maneno.",
+"SURA 3: MAISHA YA KAWAIDA | Kolosai 3:23 - Fanyeni kwa moyo. | Utakatifu hauko kanisani tu. Uko jikoni, ofisini, shambani. Fanya kazi yako ya kawaida kama unamfanyia Mungu.",
+"SURA 4: KUTESEKA NA KUKUA | Yakobo 1:2 - Hesabuni kuwa furaha. | Mateso sio ishara Mungu amekuacha. Ni shule ya Mungu. Kila jaribu linakufanya ukue kama hutakimbia.",
+"SURA 5: MAOMBI YA KIMYA | Mathayo 6:6 - Ingia chumbani mwako. | Maombi makubwa hayahitaji kelele. Ingia chumbani, funga mlango, mwambie Mungu kwa kimya. Yeye anayesikia kwa siri atakujibu.",
+"SURA 6: ANZA TENA LEO | Maombolezo 3:23 - Rehema zake ni mpya kila asubuhi. | Kama jana ulianguka, leo ni siku mpya. Rehema za Mungu ni mpya kila asubuhi. Anza tena leo."
+]],
+[5,"UNYENYEKEVU","Andrew Murray","Kujitoa","Unyenyekevu ni uzuri wa Yesu. Ukimkosa huu, umemkosa Yesu.",[
+"UTANGULIZI |  | Unyenyekevu sio kujidharau. Unyenyekevu ni kumweka Mungu kwanza na sisi mwisho. Yesu alikuwa mnyenyekevu, na sisi tunapaswa kuwa kama Yeye.",
+"SURA 1: UNYENYEKEVU NI NINI | Wafilipi 2:5 - Iweni na nia ile ile aliyokuwa nayo Kristo. | Unyenyekevu ni nia ya Kristo. Yeye alikuwa Mungu, lakini alijishusha akawa mtumishi. Unyenyekevu ni kuacha kutaka kuwa mkubwa.",
+"SURA 2: KIBURI NI ADUI | Mithali 16:18 - Kiburi hutangulia anguko. | Kiburi hakikuja kwa kelele. Kinakuja kwa kimya: nataka nionekane, nataka nisifiwe, nataka niwe bora kuliko wengine. Kiburi ndicho kilimwangusha Shetani.",
+"SURA 3: YESU MFANO WETU | Mathayo 11:29 - Mimi ni mpole na mnyenyekevu wa moyo. | Yesu hakusema: Jifunzeni miujiza yangu. Alisema: Jifunzeni unyenyekevu wangu. Kama unataka kuwa kama Yesu, anza na unyenyekevu.",
+"SURA 4: KATIKA NYUMBA | Waefeso 5:21 - Nyenyekeeni ninyi kwa ninyi. | Unyenyekevu wa kweli unaonekana nyumbani. Kama wewe ni mnyenyekevu kanisani lakini mkali nyumbani, bado hujajifunza.",
+"SURA 5: KATIKA KAZI NA KANISA | 1 Petro 5:5 - Jivikeni unyenyekevu. | Usitafute cheo. Usitafute sifa. Fanya kazi yako kwa kimya. Mungu huwainua wanyenyekevu kwa wakati wake.",
+"SURA 6: NJIA YA KUJIFUNZA | 1 Petro 5:6 - Nyenyekeeni chini ya mkono wa Mungu. | Unyenyekevu unajifunza kwa kuomba kila siku: Bwana, niondoe mimi, ukae wewe. Anza leo kwa kumwomba mtu msamaha."
+]]
 ];
-var cat='All', cur=null, page=0, pages=[];
-function pick(c,el){cat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('on'));el.classList.add('on');show();}
-function show(){
+function badilisha(b){return {id:b[0],jina:b[1],mwandishi:b[2],aina:b[3],maelezo:b[4],sura:b[5]}}
+var aina='Yote', sasa=null, ukurasa=0, kurasa=[];
+function chagua(a,el){aina=a;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('on'));el.classList.add('on');onyesha();}
+function onyesha(){
 var q=document.getElementById('search').value.toLowerCase();
-var list=BOOKS.filter(b=>(cat==='All'||b.cat===cat||cat==='Summary')&&(b.title+b.author).toLowerCase().includes(q));
+var list=VITABU.map(badilisha).filter(b=>(aina==='Yote'||b.aina===aina)&&(b.jina+b.mwandishi).toLowerCase().includes(q));
 document.getElementById('grid').innerHTML=list.map(b=>`
-<div class="card"><b>${b.title}</b><br><span style="color:#64748b;font-size:13px">${b.author} • ${b.year} • ${b.cat}</span><p>${b.desc}</p>
-<button class="btn b1" onclick="openB(${b.id},'full')">📖 1. READ ONLINE - FULL BOOK</button>
-<button class="btn b2" onclick="openB(${b.id},'summary')">🤖 2. READ AI SUMMARY - 7 CHAPTERS</button>
-<button class="btn b3" onclick="dlOne(${b.id},'full')">📕 3. DOWNLOAD PDF</button>
+<div class="card"><b>${b.jina}</b><br><span style="color:#64748b;font-size:13px">${b.mwandishi} • ${b.aina}</span><p>${b.maelezo}</p>
+<button class="btn b1" onclick="fungua(${b.id},'kitabu')">📖 1. SOMA MTANDAONI - KITABU CHOTE</button>
+<button class="btn b2" onclick="fungua(${b.id},'muhtasari')">🤖 2. SOMA MUHTASARI - SURA 7</button>
+<button class="btn b3" onclick="pakuaMoja(${b.id})">📕 3. PAKUA - KITABU CHOTE</button>
 </div>`).join('');
 }
-function build(b,type){
-pages=[];var arr=type==='full'?b.full:b.summary;
-pages.push(`<h1 style="text-align:center;color:#0f766e">${b.title}</h1><p style="text-align:center">${b.author} • ${type==='full'?'Full Book':'AI Summary - 7 Chapters'}</p><h3>CONTENTS</h3>`+arr.map(x=>`<div style="border-bottom:1px dotted #ccc;padding:6px 0">${x.t}</div>`).join(''));
-arr.forEach(x=>{pages.push(`<h2 style="color:#0f766e">${x.t}</h2>${x.verse?`<div class="verse">${x.verse}</div>`:''}<p>${x.body}</p>`);});
+function tengeneza(b,namna){
+kurasa=[];var arr=b.sura;
+if(namna==='muhtasari'){arr=arr.slice(0,7);}
+kurasa.push(`<h1 style="text-align:center;color:#0f766e">${b.jina}</h1><p style="text-align:center">${b.mwandishi} • ${namna==='kitabu'?'Kitabu Chote':'Muhtasari - Sura 7'}</p><h3>YALIYOMO</h3>`+arr.map(x=>{var p=x.split(' | ');return `<div style="border-bottom:1px dotted #ccc;padding:6px 0">${p[0]}</div>`}).join(''));
+arr.forEach(x=>{var p=x.split(' | ');kurasa.push(`<h2 style="color:#0f766e">${p[0]}</h2>${p[1]?`<div class="mstari">${p[1]}</div>`:''}<p>${p[2]||''}</p>`);});
 }
-function openB(id,type){cur=BOOKS.find(b=>b.id===id);page=0;build(cur,type);document.getElementById('rTitle').innerText=cur.title+' - '+(type==='full'?'Full Book':'AI Summary');showPage();document.getElementById('reader').style.display='flex';}
-function showPage(){document.getElementById('rPage').innerHTML=pages[page]+`<p style="text-align:center;color:#94a3b8">Page ${page+1} / ${pages.length}</p>`;document.getElementById('rBody').scrollTop=0;}
-function next(){if(page<pages.length-1){page++;showPage();}}
-function prev(){if(page>0){page--;showPage();}}
-function closeR(){document.getElementById('reader').style.display='none';}
-function download(){if(!cur)return;var w=window.open('','_blank');w.document.write(`<html><head><meta charset="UTF-8"><title>${cur.title}</title></head><body style="font-family:Arial;line-height:1.9;padding:30px;max-width:700px;margin:auto">${pages.join('<hr>')}<p style="text-align:center">Free Knowledge © 2026</p></body></html>`);w.document.close();setTimeout(()=>w.print(),500);}
-function dlOne(id,type){cur=BOOKS.find(b=>b.id===id);build(cur,type);download();}
-show();
+function fungua(id,namna){sasa=badilisha(VITABU.find(b=>b[0]===id));ukurasa=0;tengeneza(sasa,namna);document.getElementById('rTitle').innerText=sasa.jina+' - '+(namna==='kitabu'?'Kitabu Chote':'Muhtasari');onyeshaUkurasa();document.getElementById('reader').style.display='flex';}
+function onyeshaUkurasa(){document.getElementById('rPage').innerHTML=kurasa[ukurasa]+`<p style="text-align:center;color:#94a3b8">Ukurasa ${ukurasa+1} / ${kurasa.length}</p>`;document.getElementById('rBody').scrollTop=0;}
+function mbele(){if(ukurasa<kurasa.length-1){ukurasa++;onyeshaUkurasa();}}
+function nyuma(){if(ukurasa>0){ukurasa--;onyeshaUkurasa();}}
+function funga(){document.getElementById('reader').style.display='none';}
+function pakua(){if(!sasa)return;var w=window.open('','_blank');w.document.write(`<html><head><meta charset="UTF-8"><title>${sasa.jina}</title></head><body style="font-family:Arial;line-height:1.9;padding:30px;max-width:700px;margin:auto">${kurasa.join('<hr>')}<p style="text-align:center">Maarifa Bure © 2026</p></body></html>`);w.document.close();setTimeout(()=>w.print(),500);}
+function pakuaMoja(id){sasa=badilisha(VITABU.find(b=>b[0]===id));tengeneza(sasa,'kitabu');pakua();}
+onyesha();
 </script>
 </body></html>
