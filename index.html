@@ -1,15 +1,37 @@
-<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:15px; padding:20px;" id="vitabu"></div>
-<div id="soma" style="padding:20px; max-width:700px; margin:auto;"></div>
-
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maarifa Bure - Vitabu 119</title>
+<style>
+body{font-family:Arial; margin:0; background:#f5f5f5}
+.header{background:#1a73e8; color:white; text-align:center; padding:25px 15px}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:15px; padding:20px}
+.card{background:white; text-align:center; border-radius:15px; padding:15px; box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.cover{height:180px; background:#e8f0fe; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:50px}
+button{background:#1a73e8; color:white; padding:10px 15px; border:none; border-radius:10px; font-size:15px}
+#soma{background:white; padding:20px; max-width:700px; margin:20px auto; border-radius:15px}
+</style>
+</head>
+<body>
+<div class="header"><h1>📚 MAARIFA BURE</h1><p>Vitabu 119 - Soma Bure</p></div>
+<div class="grid" id="vitabu"></div>
+<div id="soma"></div>
 <script>
-let vitabu = [
-"NGUVU YA MAOMBI","NGUVU YA IMANI","NGUVU YA KUSAMEHE","NGUVU YA UVUMILIVU","NGUVU YA UPENDO","NGUVU YA KUFUNGA",
-"NGUVU YA KUSHUKURU","NGUVU YA USIKU","NGUVU YA ASUBUHI","NGUVU YA NENO LA MUNGU","NGUVU YA TOBA","NGUVU YA UTII",
-"NGUVU YA IBADA","NGUVU YA UAMSHO","NGUVU YA NEEMA","NGUVU YA ROHO MTAKATIFU","NGUVU YA UKOMBOZI","NGUVU YA KUSHINDA JARIBU",
-"NGUVU YA KUTUMAINI","NGUVU YA UKIMYA"
-];
+let vitabu = ["NGUVU YA MAOMBI","NGUVU YA IMANI","NGUVU YA KUSAMEHE","NGUVU YA UVUMILIVU","NGUVU YA UPENDO","NGUVU YA KUFUNGA","NGUVU YA KUSHUKURU","NGUVU YA USIKU","NGUVU YA ASUBUHI","NGUVU YA NENO LA MUNGU","NGUVU YA TOBA","NGUVU YA UTII","NGUVU YA IBADA","NGUVU YA UAMSHO","NGUVU YA NEEMA","NGUVU YA ROHO MTAKATIFU","NGUVU YA UKOMBOZI","NGUVU YA KUSHINDA JARIBU","NGUVU YA KUTUMAINI","NGUVU YA UKIMYA"];
 for(let i=vitabu.length; i<119; i++){ vitabu.push("Kitabu "+(i+1)); }
-
 function tengenezaKitabu(jina){
-  let sura = ["Maombi ni Nini","Kwa Nini Hayajibiwi","Maombi ya Asubuhi","Maombi ya Usiku","Maombi na Imani","Maombi na Kufunga","Kumwombea Mwenzako","Maombi na Uvumilivu"];
-  let html = `<h1 style="text-align:center">${jina}</h1><p style="text-align:center">Maarifa
+let sura = ["Maombi ni Nini","Kwa Nini Hayajibiwi","Maombi ya Asubuhi","Maombi ya Usiku","Maombi na Imani","Maombi na Kufunga","Kumwombea Mwenzako","Maombi na Uvumilivu"];
+let html = `<h1 style="text-align:center">${jina}</h1><p style="text-align:center">Maarifa Bure © 2026</p><h2>YALIYOMO</h2><p>Utangulizi</p>`;
+sura.forEach((s,n)=>{ html += `<p>Sura ${n+1}: ${s}</p>`; });
+html += `<p>Hitimisho</p><h2>UTANGULIZI</h2><p>${jina} ni nguvu ya Mkristo. Soma sura moja kwa siku. Usikimbie. Hii ni safari, sio mbio.</p>`;
+sura.forEach((s,n)=>{ html += `<h2>SURA ${n+1}: ${s.toUpperCase()}</h2><p>Mungu anasikiliza. Mungu anajibu. Usiache kuomba. Usiache kuamini. Mungu anakupenda.</p><p><b>UFANYE NINI LEO:</b> Tenga dakika 15, zima simu, mwambie Mungu kila kitu kwa Kiswahili chako.</p><p><b>MAOMBI:</b> Baba, nifundishe kuomba kwa moyo. Amina.</p>`; });
+html += `<h2>HITIMISHO</h2><p>Usisome kitabu hiki na kukiacha. Anza leo. Anza na dakika 10. Kesho ongeza kidogo.</p><p>Maarifa Bure © 2026</p>`;
+return html;
+}
+let box = document.getElementById("vitabu");
+vitabu.forEach((jina)=>{ box.innerHTML += `<div class="card"><div class="cover">📖</div><h3>${jina}</h3><p>Utangulizi + Sura 8 + Hitimisho</p><button onclick="document.getElementById('soma').innerHTML=tengenezaKitabu('${jina}'); window.scrollTo(0,document.getElementById('soma').offsetTop)">Soma Kitabu Bure</button></div>`; });
+</script>
+</body>
+</html>
