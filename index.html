@@ -56,6 +56,98 @@ document.getElementById('grid').innerHTML=list.map(b=>`
 </button>
 
 <button class="btn b2" onclick="pakuaHTMLMoja(${b.id})">
+function jinaLaFaili(){
+  return sasa.jina
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g,"-") || "kitabu";
+}
+
+function htmlYaKitabu(){
+  return `<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${sasa.jina}</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+line-height:1.9;
+max-width:760px;
+margin:auto;
+padding:20px;
+color:#222;
+}
+h1,h2{color:#0f766e}
+.mstari{
+background:#f0fdfa;
+border-left:4px solid #0f766e;
+padding:10px;
+}
+</style>
+</head>
+<body>
+${kurasa.join("<hr>")}
+<p style="text-align:center">
+Maarifa Bure © 2026
+</p>
+</body>
+</html>`;
+}
+
+function hifadhiFaili(jina,data,type){
+  const blob=new Blob([data],{type:type});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download=jina;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+function pakuaHTML(){
+  if(!sasa)return;
+  hifadhiFaili(
+    jinaLaFaili()+".html",
+    htmlYaKitabu(),
+    "text/html;charset=utf-8"
+  );
+}
+
+function pakuaPDF(){
+  if(!sasa)return;
+
+  if(typeof html2pdf==="undefined"){
+    alert("Huduma ya PDF haijapakia. Jaribu tena ukiwa na internet.");
+    return;
+  }
+
+  const box=document.createElement("div");
+  box.innerHTML=htmlYaKitabu();
+  
+  html2pdf().set({
+    margin:10,
+    filename:jinaLaFaili()+".pdf",
+    image:{type:"jpeg",quality:0.98},
+    html2canvas:{scale:2},
+    jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}
+  }).from(box).save();
+}
+
+function pakuaPDFMoja(id){
+  sasa=VITABU.find(b=>b.id===id);
+  tengeneza(sasa,"kitabu");
+  pakuaPDF();
+}
+
+function pakuaHTMLMoja(id){
+  sasa=VITABU.find(b=>b.id===id);
+  tengeneza(sasa,"kitabu");
+  pakuaHTML();
+  }
+  
 🌐 PAKUA KITABU HTML (OFFLINE)
 </button>
 </div>`).join('');
