@@ -1,99 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="sw">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0f766e">
-<title>Maarifa Bure – Vitabu 37</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b32">
+<title>Maarifa Bure | Maktaba ya Kiroho</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#17212b}
-header{background:#0f766e;color:#fff;padding:16px;text-align:center;position:sticky;top:0;z-index:5}
-.wrap{max-width:850px;margin:auto;padding:12px}
-input{width:100%;padding:13px;border-radius:10px;border:1px solid #cbd5e1;font-size:16px}
-.cats{display:flex;gap:7px;margin:12px 0;flex-wrap:wrap}
-.cats button{padding:9px 12px;border-radius:20px;border:1px solid #cbd5e1;background:#fff;cursor:pointer}
-.cats button.on{background:#0f766e;color:white}
-.card{background:white;border-radius:12px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px #0000000a}
-.meta{font-size:13px;color:#64748b;margin-top:5px}
-.btn{width:100%;padding:11px;border:0;border-radius:9px;font-weight:bold;color:white;cursor:pointer;margin-top:7px}
-.b1{background:#0f766e}.b2{background:#7c3aed}.b3{background:#334155}
-#reader{display:none;position:fixed;inset:0;background:white;z-index:10;flex-direction:column}
-#rTop{background:#0f766e;color:white;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-#rBody{flex:1;overflow:auto;padding:20px;line-height:1.85;max-width:760px;margin:auto;width:100%}
-.nav{display:flex;gap:7px;padding:10px;background:#e2e8f0}.nav button{flex:1;padding:11px;border:1px solid #cbd5e1;border-radius:9px;background:white}
-.chapter{border-bottom:1px solid #e2e8f0;padding:12px 0}.verse{background:#f0fdfa;border-left:4px solid #0f766e;padding:10px;margin:12px 0}
-small.note{display:block;color:#64748b;line-height:1.5;margin-top:18px}
-</style>
-</head>
+:root{--g:#123b32;--g2:#23604f;--paper:#f6f4ed;--ink:#202722;--muted:#68736c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,Arial,sans-serif}
+header{background:linear-gradient(130deg,var(--g),var(--g2));color:white;padding:35px 18px}
+.wrap{max-width:1000px;margin:auto}.brand{color:#e9d7ad;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(32px,7vw,48px);margin:10px 0}header p{max-width:650px;line-height:1.7;color:#e6eee9}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}nav a{color:white;text-decoration:none;border:1px solid #ffffff66;border-radius:30px;padding:9px 14px}
+main{padding:30px 18px 55px}h2{margin:0 0 8px;font-size:26px}.muted{color:var(--muted);line-height:1.6}
+.tools{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}input,select{font:inherit;padding:12px;border:1px solid #d5d9d2;border-radius:10px;background:white}input{flex:1;min-width:210px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.book{background:white;border:1px solid #e4e5de;border-radius:16px;padding:18px;display:flex;flex-direction:column}
+.cover{height:110px;border-radius:11px;background:linear-gradient(145deg,#173f35,#2b6a56);display:grid;place-items:center;color:#f2d89d;font-size:38px;margin-bottom:15px}
+.tag{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--g2);font-weight:bold}
+h3{font-size:20px;margin:8px 0}.book p{font-size:14px;line-height:1.6;color:var(--muted)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.btn{padding:10px 13px;border-radius:9px;text-decoration:none;font-weight:650;font-size:14px}
+.primary{background:var(--g);color:white}.secondary{background:#edf2ee;color:var(--g)}
+.notice{margin-top:24px;padding:16px;background:#fff8e9;border-left:4px solid #d8ad55;border-radius:8px;line-height:1.6;font-size:14px}
+footer{background:#102d27;color:#dce7e1;padding:24px 18px;font-size:13px;line-height:1.7}footer a{color:#f0d18d}
+.empty{display:none;background:white;padding:18px;border-radius:10px;color:var(--muted)}
+</style></head>
 <body>
-<header><h1 style="margin:0">📚 MAARIFA BURE</h1><p style="margin:5px 0 0">Maktaba ya vitabu 37 vya kujifunza kwa Kiswahili</p></header>
-<div class="wrap">
-<input id="search" placeholder="🔍 Tafuta kitabu au mada..." oninput="renderBooks()">
-<div class="cats" id="cats"></div>
-<p id="count" style="text-align:center;color:#0f766e;font-weight:bold"></p>
-<div id="grid"></div>
-<small class="note">Tanbihi: Vitabu vilivyoandikwa “Maarifa Bure” ni miongozo mipya ya kujifunza iliyoandaliwa kwa lugha ya Kiswahili; si nakala wala tafsiri rasmi za vitabu vya waandishi wengine. Majina ya waandishi wa zamani kwenye vitabu saba vya mwanzo yanaonyesha marejeo ya mada, si kwamba maandishi haya ni vitabu vyao halisi. Kwa matumizi ya mafundisho, linganisha hoja na Biblia na vyanzo vingine.</small>
-</div>
-<div id="reader">
- <div id="rTop"><span id="rTitle"></span><button onclick="closeReader()" style="border:0;border-radius:8px;padding:7px 11px">✕ Funga</button></div>
- <div id="rBody"><div id="page"></div></div>
- <div class="nav"><button onclick="prevPage()">⬅ Nyuma</button><button onclick="downloadPDF()">📕 PDF</button><button onclick="downloadHTML()">🌐 HTML</button><button onclick="nextPage()">Mbele ➡</button></div>
-</div>
+<header><div class="wrap"><div class="brand">Maktaba ya Kiswahili</div>
+<h1>Maarifa Bure</h1>
+<p>Vitabu vya mafundisho ya kiroho kwa Kiswahili. Tunachagua matini halisi na matoleo ambayo ruhusa ya kusambazwa imehakikiwa.</p>
+<nav><a href="#vitabu">Vitabu</a><a href="#sera">Hakimiliki</a><a href="#chanzo">Vyanzo</a></nav></div></header>
+<main class="wrap"><section id="vitabu">
+<h2>Maktaba ya vitabu</h2><div class="muted">Tutaongeza kitabu baada ya kuthibitisha chanzo na ruhusa ya kukisambaza.</div>
+<div class="tools"><input id="search" type="search" placeholder="Tafuta kitabu au mwandishi..."><select id="filter"><option value="all">Mafundisho yote ya kiroho</option><option value="ukristo">Ukristo</option></select></div>
+<div class="grid" id="bookList">
+<article class="book" data-title="Biblia Takatifu" data-author="Johann Ludwig Krapf" data-category="ukristo">
+<div class="cover">✦</div><div class="tag">Maandiko ya Kikristo · Kiswahili cha Kimvita</div>
+<h3>Biblia Takatifu</h3><p><b>Mfasiri:</b> Dkt. Johann Ludwig Krapf<br><b>Tarehe ya tafsiri:</b> 1850<br><b>Yaliyopo:</b> Sehemu za Agano Jipya.</p>
+<p>Ni tafsiri ya kihistoria yenye lugha ya zamani (Kimvita), si Kiswahili sanifu cha sasa.</p>
+<div class="actions"><a class="btn primary" href="https://ebible.org/find/details.php?id=swh1850" target="_blank" rel="noopener">Soma kitabu</a><a class="btn secondary" href="https://ebible.org/find/details.php?id=swh1850" target="_blank" rel="noopener">Pakua PDF</a></div>
+</article></div><div class="empty" id="empty">Hakuna kitabu kinacholingana na utafutaji wako.</div>
+<div class="notice" id="sera"><b>Sera ya hakimiliki:</b> Chanzo cha kitabu hiki kinakiorodhesha kuwa Public Domain. Tutakagua kila kitabu na kila tafsiri kivyake kabla ya kukiongeza. Kitabu kupatikana bure mtandaoni hakimaanishi moja kwa moja kuwa kinaruhusiwa kusambazwa.</div>
+</section></main>
+<footer id="chanzo"><div class="wrap"><b>Maarifa Bure</b><br>Chanzo: <a href="https://ebible.org/find/details.php?id=swh1850" target="_blank" rel="noopener">eBible.org — Biblia Takatifu (swh1850)</a>.<br>Chanzo kinaeleza kuwa tafsiri ya Dkt. Johann Ludwig Krapf ilikamilishwa mwaka 1850 na iko Public Domain. Viungo vinaelekeza kwenye chanzo hicho.</div></footer>
 <script>
-const BOOKS = [{"id": 1, "title": "NGUVU YA MAOMBI", "author": "E. M. Bounds", "category": "Maombi", "description": "Mwongozo wa kujenga maisha ya maombi ya kweli."}, {"id": 2, "title": "KUJITOA KABISA", "author": "Andrew Murray", "category": "Utakatifu", "description": "Kujifunza kumkabidhi Mungu maisha yote."}, {"id": 3, "title": "KUMTAFUTA MUNGU", "author": "A. W. Tozer", "category": "Uhusiano na Mungu", "description": "Tafakari kuhusu kiu ya kumjua Mungu."}, {"id": 4, "title": "YANGU YALIYO BORA KWAKE", "author": "Oswald Chambers", "category": "Utakatifu", "description": "Kuweka maisha ya kila siku chini ya uongozi wa Mungu."}, {"id": 5, "title": "UNYENYEKEVU", "author": "Andrew Murray", "category": "Utakatifu", "description": "Kukuza tabia ya unyenyekevu wa Kikristo."}, {"id": 6, "title": "SAFARI YA MSIMAMO WA IMANI", "author": "John Bunyan", "category": "Imani", "description": "Mwongozo wa safari ya imani na uvumilivu."}, {"id": 7, "title": "JINSI YA KUOMBA", "author": "R. A. Torrey", "category": "Maombi", "description": "Misingi ya maombi yanayoongozwa na Biblia."}, {"id": 8, "title": "MSINGI WA NDOA IMARA", "author": "Maarifa Bure", "category": "Ndoa", "description": "Mawasiliano, uaminifu na kujitoa katika ndoa."}, {"id": 9, "title": "UPENDO UNAODUMU", "author": "Maarifa Bure", "category": "Ndoa", "description": "Kujenga upendo unaoonekana kwa vitendo."}, {"id": 10, "title": "KUJENGA FAMILIA YENYE AMANI", "author": "Maarifa Bure", "category": "Familia", "description": "Misingi ya heshima, ushirikiano na msamaha."}, {"id": 11, "title": "MAOMBI YA KILA SIKU", "author": "Maarifa Bure", "category": "Maombi", "description": "Ratiba rahisi ya maombi ya kila siku."}, {"id": 12, "title": "KUOMBEA FAMILIA", "author": "Maarifa Bure", "category": "Maombi", "description": "Kuwaombea wenzi, watoto na ndugu."}, {"id": 13, "title": "KUFUNGA KWA HEKIMA", "author": "Maarifa Bure", "category": "Maombi", "description": "Kuelewa kusudi na tahadhari za kufunga."}, {"id": 14, "title": "UTAKATIFU KATIKA MAISHA YA KAWAIDA", "author": "Maarifa Bure", "category": "Utakatifu", "description": "Kuishi kwa uaminifu nyumbani na kazini."}, {"id": 15, "title": "USHINDI JUU YA MAJARIBU", "author": "Maarifa Bure", "category": "Utakatifu", "description": "Njia za kujilinda na kushinda vishawishi."}, {"id": 16, "title": "TABIA YA KRISTO", "author": "Maarifa Bure", "category": "Utakatifu", "description": "Kukuza upendo, uvumilivu na kiasi."}, {"id": 17, "title": "KUMJUA ROHO MTAKATIFU", "author": "Maarifa Bure", "category": "Roho Mtakatifu", "description": "Misingi ya kibiblia kuhusu Roho Mtakatifu."}, {"id": 18, "title": "KUTEMBEA KATIKA ROHO", "author": "Maarifa Bure", "category": "Roho Mtakatifu", "description": "Kusikiliza Neno na kuishi kwa utii."}, {"id": 19, "title": "KARAMA NA MATUNDA YA ROHO", "author": "Maarifa Bure", "category": "Roho Mtakatifu", "description": "Kutofautisha karama na tabia ya Kikristo."}, {"id": 20, "title": "KUJAZWA NA ROHO MTAKATIFU", "author": "Maarifa Bure", "category": "Roho Mtakatifu", "description": "Kukua katika maombi, Neno na huduma."}, {"id": 21, "title": "USIMAMIZI WA FEDHA KWA HEKIMA", "author": "Maarifa Bure", "category": "Uchumi", "description": "Bajeti, akiba na matumizi yenye mpango."}, {"id": 22, "title": "KANUNI ZA UCHUMI WA FAMILIA", "author": "Maarifa Bure", "category": "Uchumi", "description": "Kupanga mapato na matumizi ya nyumbani."}, {"id": 23, "title": "KUTOKA MADENI KWENDA UHURU", "author": "Maarifa Bure", "category": "Uchumi", "description": "Mpango wa kupunguza madeni kwa nidhamu."}, {"id": 24, "title": "UKARIMU NA UTOAJI", "author": "Maarifa Bure", "category": "Uchumi", "description": "Kutoa kwa hiari, uwazi na uwajibikaji."}, {"id": 25, "title": "MALEZI YENYE UPENDO NA MIPAKA", "author": "Maarifa Bure", "category": "Malezi", "description": "Kulea kwa upendo, maelekezo na mipaka."}, {"id": 26, "title": "KUMJENGA MTOTO KWA TABIA NJEMA", "author": "Maarifa Bure", "category": "Malezi", "description": "Kufundisha uaminifu, heshima na uwajibikaji."}, {"id": 27, "title": "KUSIKILIZA WATOTO", "author": "Maarifa Bure", "category": "Malezi", "description": "Kujenga mawasiliano salama kati ya mzazi na mtoto."}, {"id": 28, "title": "MALEZI KATIKA DUNIA YA TEKNOLOJIA", "author": "Maarifa Bure", "category": "Malezi", "description": "Kuweka mipaka ya skrini na usalama wa mtandaoni."}, {"id": 29, "title": "MAHUSIANO YENYE HESHIMA", "author": "Maarifa Bure", "category": "Mahusiano", "description": "Kujenga mahusiano yenye mipaka na kuheshimiana."}, {"id": 30, "title": "MSAMAHA NA UPATANISHO", "author": "Maarifa Bure", "category": "Mahusiano", "description": "Kutatua migogoro bila udhalilishaji."}, {"id": 31, "title": "KUCHAGUA MCHUMBA KWA HEKIMA", "author": "Maarifa Bure", "category": "Mahusiano", "description": "Kutathmini maadili, malengo na utayari."}, {"id": 32, "title": "MAWASILIANO BORA", "author": "Maarifa Bure", "category": "Mahusiano", "description": "Kuzungumza kwa uwazi na kusikiliza kwa makini."}, {"id": 33, "title": "UONGOZI WA KIROHO NYUMBANI", "author": "Maarifa Bure", "category": "Familia", "description": "Kujenga mfano mwema wa imani nyumbani."}, {"id": 34, "title": "IMANI INAYOVUMILIA", "author": "Maarifa Bure", "category": "Imani", "description": "Kudumu katika matumaini wakati wa changamoto."}, {"id": 35, "title": "KUSOMA NA KUTENDA NENO", "author": "Maarifa Bure", "category": "Imani", "description": "Njia ya kujifunza Biblia na kuitumia kwa vitendo."}, {"id": 36, "title": "HUDUMA KWA UPENDO", "author": "Maarifa Bure", "category": "Huduma", "description": "Kutumikia jamii kwa unyenyekevu na uadilifu."}, {"id": 37, "title": "MAISHA YA SHUKRANI", "author": "Maarifa Bure", "category": "Maisha ya Kikristo", "description": "Kukuza moyo wa shukrani katika kila hali."}];
-const categories=["Vyote",...new Set(BOOKS.map(b=>b.category))];
-let activeCategory="Vyote", currentBook=null, pages=[], pageIndex=0;
-const chapters = [
- ["Msingi wa jambo","Anza kwa kuelewa maana ya mada hii. Soma maandiko yanayohusiana, andika maswali yako, kisha tafakari jinsi somo hili linavyohusu maisha ya kila siku."],
- ["Kanuni muhimu","Ukuaji wa kweli unahitaji ukweli, nidhamu na uvumilivu. Usikimbilie matokeo; jenga tabia ndogo zinazoweza kudumu na zipime kwa matendo."],
- ["Changamoto za kawaida","Kila mtu hukutana na changamoto. Zitambue mapema, zungumza na mtu mwaminifu unapohitaji msaada, na epuka maamuzi yanayotokana na hasira au hofu."],
- ["Hatua za vitendo","Chagua hatua moja unayoweza kuanza leo. Iandike, weka muda wa kuitekeleza, na mwisho wa wiki jiulize kilichofanikiwa na kinachohitaji kuboreshwa."],
- ["Tafakari na maombi","Tafakari ulichojifunza. Omba hekima, moyo wa kutenda yaliyo mema na nguvu ya kuendelea. Andika jambo moja ulilojifunza na jambo moja utakaloanza kutenda."]
-];
-function makeChapters(book){
- const topic=book.category.toLowerCase();
- const special = {
- "Maombi":"Maombi yanahitaji uaminifu, unyenyekevu na moyo wa kusikiliza. Tenga muda wa utulivu, tumia maneno yako mwenyewe, na usisahau kushukuru.",
- "Ndoa":"Ndoa yenye afya hujengwa kwa ridhaa, uaminifu, mawasiliano, kuheshimiana na usalama. Hakuna mtu anayepaswa kuvumilia ukatili au vitisho.",
- "Uchumi":"Usimamizi mzuri wa fedha huanza kwa kujua mapato na matumizi. Panga mahitaji ya lazima, weka akiba kadiri uwezavyo, na tafuta ushauri kabla ya kukopa.",
- "Malezi":"Watoto wanahitaji upendo, usalama, mipaka inayoeleweka na mfano mzuri. Nidhamu isihusishe vipigo vya kuumiza, vitisho au udhalilishaji.",
- "Mahusiano":"Mahusiano yenye afya yana mipaka, mawasiliano ya wazi na heshima ya pande zote. Kukataa, kutokubaliana au kuomba nafasi kunapaswa kuheshimiwa.",
- "Roho Mtakatifu":"Jifunze mafundisho kuhusu Roho Mtakatifu kwa kusoma Biblia katika muktadha wake. Pima mafundisho kwa Maandiko na tazama matunda ya tabia njema.",
- "Utakatifu":"Utakatifu unaonekana katika uaminifu, huruma, kujizuia na kutenda haki. Si kujiona bora kuliko wengine, bali kujifunza kuishi kwa upendo na ukweli."
- };
- return chapters.map((c,i)=>({title:`SURA ${i+1}: ${c[0].toUpperCase()}`,body:(special[book.category]||c[1])+" "+c[1]}));
-}
-function buildPages(book){
- const ch=makeChapters(book);
- pages=[`<h1>${esc(book.title)}</h1><p><b>Mwandishi:</b> ${esc(book.author)}<br><b>Mada:</b> ${esc(book.category)}</p><p>${esc(book.description)}</p><div class="verse"><b>Lengo la kijitabu:</b> Kujifunza kwa utaratibu na kutumia maarifa kwa busara.</div><h2>YALIYOMO</h2>${ch.map(x=>`<p>${esc(x.title)}</p>`).join("")}<p><b>Tanbihi:</b> Huu ni mwongozo wa kujifunza ulioandaliwa na Maarifa Bure; si nakala ya kitabu cha mwandishi aliyetajwa.</p>`];
- ch.forEach((c,i)=>pages.push(`<div class="chapter"><h2>${esc(c.title)}</h2><p>${esc(c.body)}</p><div class="verse"><b>Maswali ya tafakari</b><ol><li>Nimeelewa nini katika sura hii?</li><li>Ninawezaje kutumia somo hili kwa vitendo?</li><li>Ninahitaji msaada au ushauri gani?</li></ol></div><p><b>Zoezi:</b> Andika hatua moja utakayochukua wiki hii kuhusu ${esc(book.category.toLowerCase())}.</p></div>`));
- pages.push(`<h2>HITIMISHO</h2><p>Maarifa yana thamani yanapotumika kwa hekima. Endelea kujifunza, kuuliza maswali, kusoma Biblia na kutafuta ushauri unaofaa pale unapohitaji.</p>`);
-}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function renderCats(){document.getElementById("cats").innerHTML=categories.map(c=>`<button class="${c===activeCategory?'on':''}" onclick="setCategory('${c.replace(/'/g,"\\'")}')">${c==="Vyote"?"📚 ":""}${c}</button>`).join("");}
-function setCategory(c){activeCategory=c;renderCats();renderBooks();}
-function renderBooks(){
- const q=document.getElementById("search").value.toLowerCase();
- const list=BOOKS.filter(b=>(activeCategory==="Vyote"||b.category===activeCategory)&&(b.title+" "+b.author+" "+b.category+" "+b.description).toLowerCase().includes(q));
- document.getElementById("count").textContent=`Vitabu vilivyopatikana: ${list.length} / ${BOOKS.length}`;
- document.getElementById("grid").innerHTML=list.map(b=>`<div class="card"><b>${esc(b.id)}. ${esc(b.title)}</b><div class="meta">${esc(b.author)} • ${esc(b.category)}</div><p>${esc(b.description)}</p><button class="btn b1" onclick="openBook(${b.id})">📖 SOMA KITABU</button></div>`).join("");
-}
-function openBook(id){currentBook=BOOKS.find(b=>b.id===id);buildPages(currentBook);pageIndex=0;document.getElementById("rTitle").textContent=currentBook.title;showPage();document.getElementById("reader").style.display="flex";}
-function showPage(){document.getElementById("page").innerHTML=pages[pageIndex]+`<p style="text-align:center;color:#94a3b8">Sehemu ${pageIndex+1} / ${pages.length}</p>`;document.getElementById("rBody").scrollTop=0;}
-function nextPage(){if(pageIndex<pages.length-1){pageIndex++;showPage();}}
-function prevPage(){if(pageIndex>0){pageIndex--;showPage();}}
-function closeReader(){document.getElementById("reader").style.display="none";}
-function fullHTML(){return `<!DOCTYPE html><html lang="sw"><head><meta charset="UTF-8"><title>${esc(currentBook.title)}</title><style>body{font-family:Arial;line-height:1.8;max-width:760px;margin:auto;padding:24px}.verse{background:#f0fdfa;padding:12px;border-left:4px solid #0f766e}</style></head><body>${pages.join("<hr>")}</body></html>`;}
-function saveBlob(name,data,type){const blob=new Blob([data],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
-function slug(){return currentBook.title.toLowerCase().replace(/[^a-z0-9]+/g,"-")||"kitabu";}
-function downloadHTML(){if(currentBook)saveBlob(slug()+".html",fullHTML(),"text/html;charset=utf-8");}
-function downloadPDF(){
- if(!currentBook)return;
- if(typeof html2pdf==="undefined"){alert("PDF inahitaji intaneti ili kupakia huduma yake. Unaweza kupakua HTML bila intaneti.");return;}
- const box=document.createElement("div");box.innerHTML=pages.join("<hr>");
- html2pdf().set({margin:12,filename:slug()+".pdf",image:{type:"jpeg",quality:.98},html2canvas:{scale:2},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}}).from(box).save();
-}
-renderCats();renderBooks();
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-</body></html>
+const s=document.getElementById('search'),f=document.getElementById('filter'),cards=[...document.querySelectorAll('.book')],e=document.getElementById('empty');
+function update(){let n=0;cards.forEach(c=>{let ok=(c.dataset.title+' '+c.dataset.author).toLowerCase().includes(s.value.trim().toLowerCase())&&(f.value==='all'||c.dataset.category===f.value);c.style.display=ok?'flex':'none';if(ok)n++});e.style.display=n?'none':'block'}
+s.addEventListener('input',update);f.addEventListener('change',update);
+</script></body></html>
