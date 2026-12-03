@@ -1,169 +1,99 @@
 <!DOCTYPE html>
-<html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maarifa Bure</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f1f5f9}
-header{background:#0f766e;color:#fff;padding:14px;text-align:center;position:sticky;top:0}
-.wrap{max-width:800px;margin:auto;padding:12px}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc}
-.cats{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}.cats button{flex:1;padding:10px;border-radius:20px;border:1px solid #ccc;background:#fff;cursor:pointer;min-width:100px}
-.cats button.on{background:#0f766e;color:#fff}
-.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px}
-.btn{width:100%;padding:11px;border:0;border-radius:10px;font-weight:700;color:#fff;cursor:pointer;margin-top:6px}
-.b1{background:#0f766e}.b2{background:#7c3aed}.b3{background:#dc2626}
-.mstari{background:#f0fdfa;border-left:4px solid #0f766e;padding:10px;margin:10px 0;font-weight:700}
-#reader{display:none;position:fixed;inset:0;background:#fff;flex-direction:column;z-index:99}
-#rTop{background:#0f766e;color:#fff;padding:12px;display:flex;justify-content:space-between}
-#rBody{flex:1;overflow:auto;padding:18px;line-height:1.9;max-width:700px;margin:auto;width:100%}
-.nav{display:flex;gap:6px;padding:10px;background:#eee}.nav button{flex:1;padding:11px;border-radius:10px;border:1px solid #ccc;background:#fff}
-</style></head>
-<body>
-<header><h1 style="margin:0">📚 MAARIFA BURE</h1><p style="margin:4px 0 0;font-size:13px">Vitabu 7 vya Kiroho - Visivyo na Hatimiliki</p></header>
-<div class="wrap">
-<input id="search" placeholder="🔍 Tafuta kitabu..." oninput="onyesha()">
-<div class="cats">
-<button class="on" onclick="chagua('Yote',this)">📚 Vyote (7)</button>
-<button onclick="chagua('Maombi',this)">🙏 Maombi</button>
-<button onclick="chagua('Kujitoa',this)">❤️ Kujitoa</button>
-<button onclick="chagua('Mungu',this)">✨ Mungu</button>
-</div>
-<p id="hesabu" style="text-align:center;font-weight:700;color:#0f766e"></p>
-<div id="grid"></div>
-</div>
-<div id="reader"><div id="rTop"><span id="rTitle"></span><button onclick="funga()" style="background:#fff;border:0;padding:6px 10px;border-radius:8px">✕</button></div><div id="rBody"><div id="rPage"></div></div><div class="nav"><button onclick="nyuma()">⬅ Nyuma</button><button onclick="pakua()">📕 Pakua</button><button onclick="mbele()">Mbele ➡</button></div></div>
-<script>
-var VITABU=[
-{id:1,jina:"NGUVU YA MAOMBI",mwandishi:"E.M. Bounds",aina:"Maombi",maelezo:"Maombi si maneno mengi. Maombi ni moyo unaomwendea Mungu.",sura:["UTANGULIZI |  | Maombi si maneno mengi. Maombi ni moyo unaomwendea Mungu. Watu wengi wanaomba, lakini wachache wanaomba kwa nguvu. Soma sura moja kwa siku. Maombi ni safari, sio mbio.","SURA 1: MAOMBI NI NINI | Yeremia 33:3 - Niite, nami nitakuitikia. | Maombi ni kuzungumza na Mungu kama rafiki. Sio lazima utumie maneno magumu. Maombi ya kweli yanatoka moyoni, sio mdomoni tu.","SURA 2: KWA NINI HAYAJIBIWI | Yakobo 4:3 - Mwaomba vibaya. | Wengine wanaomba kwa tamaa. Wengine bila imani. Wengine wanaomba na bado wanaishi dhambini. Anza na: Bwana, mapenzi yako yatimie.","SURA 3: MAOMBI YA ASUBUHI | Marko 1:35 - Aliamka asubuhi kuomba. | Yesu mwenyewe aliamka asubuhi kuomba. Siku inayochanga na maombi inakuwa tofauti. Anza na dakika 10.","SURA 4: MAOMBI YA USIKU | Zaburi 4:8 - Kwa amani nitalala. | Kabla hulala: 1. Asante kwa leo 2. Nisamehe 3. Nilinde. Usilale na hasira.","SURA 5: MAOMBI NA IMANI | Waebrania 11:1 - Imani ni hakika. | Omba mara moja kwa imani, kisha mshukuru kila siku kama umeshapokea.","SURA 6: MAOMBI NA KUFUNGA | Mathayo 6:16 - Mfungapo, msiwe na uso wa huzuni. | Kufunga si kujitesa. Ni kuacha chakula kwa muda ili moyo umsikilize Mungu zaidi. Anza na mlo mmoja.","SURA 7: KUOMBEA WENGINE | 1 Timotheo 2:1 - Waombeeni watu wote. | Ombea mama, baba, watoto, jirani, na hata adui. Tengeneza orodha ya watu 5.","SURA 8: UVUMILIVU | Luka 18:1 - Wasikate tamaa. | Abrahamu alisubiri miaka 25. Yusufu miaka 13. Endelea kuomba, kushukuru, kuamini."]},
-{id:2,jina:"KUJITOA KABISA",mwandishi:"Andrew Murray",aina:"Kujitoa",maelezo:"Mungu hawezi kujaza chombo ambacho bado kimejaa sisi wenyewe.",sura:["UTANGULIZI |  | Kujitoa kabisa ni kumwambia Mungu: Mimi ni wako kabisa. Sio nusu, ni wote. Watu wengi wanataka baraka lakini hawataki kumtoa Mungu wao wote.","SURA 1: KUJITOA NI NINI | Warumi 12:1 - Jitoeni nafsi zenu. | Kujitoa ni kuweka maisha yako yote madhabahuni. Kazi, pesa, ndoto, familia. Kama bado unashikilia kitu, bado hujajitoa.","SURA 2: KWA NINI TUNASHINDWA | Mathayo 16:24 - Ajikane mwenyewe. | Tunashindwa kwa sababu tunataka kumfuata Yesu huku tukijibeba sisi. Hatuwezi kubeba msalaba na ubinafsi pamoja.","SURA 3: ROHO MTAKATIFU | Matendo 1:8 - Mtapokea nguvu. | Hatuwezi kujitoa kwa nguvu zetu. Roho Mtakatifu ndiye anayetusaidia. Omba Roho ajaze moyo wako.","SURA 4: MAISHA YA KILA SIKU | 1 Wakorintho 10:31 - Fanyeni yote kwa utukufu wa Mungu. | Kujitoa kunaonekana nyumbani, kazini, kwenye pesa, kwenye maneno. Kila kitu kwa ajili ya Mungu.","SURA 5: AMANI YA KUJITOA | Yohana 14:27 - Amani yangu nawapa. | Mtu aliyejitoa hana wasiwasi. Anasema: Bwana, nifanyie unavyotaka. Amani inakuja baada ya kujitoa.","SURA 6: ANZA LEO | Zaburi 37:5 - Mkabidhi Bwana njia yako. | Usisubiri hisia. Anza leo: Bwana, mimi ni wako. Nifanye unavyotaka."]},
-{id:3,jina:"KUMTAFUTA MUNGU",mwandishi:"A.W. Tozer",aina:"Mungu",maelezo:"Moyo ulio na kiu ya Mungu hauwezi kuridhishwa na vitu.",sura:["UTANGULIZI |  | Watu wengi wanamjua Mungu kwa kusikia, wachache wanamjua kwa kumtafuta. Kitabu hiki ni kwa wale wenye kiu.","SURA 1: KIU YA MUNGU | Zaburi 42:1 - Kama ayala aioneavyo maji. | Kama kulungu anavyotamani maji, ndivyo roho yako inavyomtamani Mungu. Kiu hii haiwezi kuzimwa na pesa au watu.","SURA 2: KUMTAFUTA KWA MOYO WOTE | Yeremia 29:13 - Mtanitafuta, mtaniona. | Mungu hapatikani kwa mazoea. Hapatikani kwa haraka. Anapatikana na wale wanaomtafuta kwa moyo wote.","SURA 3: KUACHA VIZUIZI | Waebrania 12:1 - Tuweke kando kila mzigo. | Simu, kelele, tamaa, hofu vinatuzuia. Ukitaka kumjua Mungu, lazima uache kinachokuzuia.","SURA 4: KUKAA KIMYA | Zaburi 46:10 - Tulieni, mkajue kuwa mimi ni Mungu. | Mungu anasema na wale wanaotulia. Tenga dakika 10 za kimya kila siku.","SURA 5: KUMJUA, SIO HABARI ZAKE | Yohana 17:3 - Uzima wa milele ni kukujua wewe. | Kuna tofauti kati ya kumjua Mungu na kujua habari za Mungu. Habari zinajaza kichwa, kumjua kunajaza moyo.","SURA 6: SAFARI INAENDELEA | Wafilipi 3:10 - Nimjue yeye. | Kumtafuta Mungu sio siku moja. Ni safari ya maisha. Kila siku unamjua kidogo zaidi."]},
-{id:4,jina:"YANGU YALIYO BORA KWAKE",mwandishi:"Oswald Chambers",aina:"Kujitoa",maelezo:"Mungu hatuulizi kama tunaweza, anatuuliza kama tunampenda.",sura:["UTANGULIZI |  | Kitabu hiki ni mafundisho ya kila siku. Sio kusoma haraka. Soma kidogo, fikiri sana, tenda leo.","SURA 1: KUMPA MUNGU YALIYO BORA | Malaki 1:8 - Mtoleeni Mungu yaliyo bora. | Watu wengi wanampa Mungu mabaki: mabaki ya muda, pesa, nguvu. Mungu anastahili yaliyo bora, sio mabaki.","SURA 2: KUTII BILA KUULIZA | 1 Samweli 15:22 - Kuti ni bora kuliko sadaka. | Mungu hapendezwi na sadaka kama huti. Tii kwanza, utaelewa baadaye.","SURA 3: MAISHA YA KAWAIDA | Kolosai 3:23 - Fanyeni kwa moyo. | Utakatifu hauko kanisani tu. Uko jikoni, ofisini, shambani. Fanya kazi yako kama unamfanyia Mungu.","SURA 4: KUTESEKA NA KUKUA | Yakobo 1:2 - Hesabuni kuwa furaha. | Mateso sio ishara Mungu amekuacha. Ni shule ya Mungu. Kila jaribu linakufanya ukue.","SURA 5: MAOMBI YA KIMYA | Mathayo 6:6 - Ingia chumbani mwako. | Maombi makubwa hayahitaji kelele. Ingia chumbani, funga mlango, mwambie Mungu kwa kimya.","SURA 6: ANZA TENA LEO | Maombolezo 3:23 - Rehema zake ni mpya kila asubuhi. | Kama jana ulianguka, leo ni siku mpya. Rehema za Mungu ni mpya kila asubuhi."]},
-{id:5,jina:"UNYENYEKEVU",mwandishi:"Andrew Murray",aina:"Kujitoa",maelezo:"Unyenyekevu ni uzuri wa Yesu. Ukimkosa huu, umemkosa Yesu.",sura:["UTANGULIZI |  | Unyenyekevu sio kujidharau. Unyenyekevu ni kumweka Mungu kwanza na sisi mwisho. Yesu alikuwa mnyenyekevu.","SURA 1: UNYENYEKEVU NI NINI | Wafilipi 2:5 - Iweni na nia ile ile aliyokuwa nayo Kristo. | Unyenyekevu ni nia ya Kristo. Yeye alikuwa Mungu, lakini alijishusha akawa mtumishi.","SURA 2: KIBURI NI ADUI | Mithali 16:18 - Kiburi hutangulia anguko. | Kiburi kinakuja kwa kimya: nataka nionekane, nataka nisifiwe. Kiburi ndicho kilimwangusha Shetani.","SURA 3: YESU MFANO WETU | Mathayo 11:29 - Mimi ni mpole na mnyenyekevu wa moyo. | Yesu hakusema: Jifunzeni miujiza yangu. Alisema: Jifunzeni unyenyekevu wangu.","SURA 4: KATIKA NYUMBA | Waefeso 5:21 - Nyenyekeeni ninyi kwa ninyi. | Unyenyekevu wa kweli unaonekana nyumbani. Kama ni mnyenyekevu kanisani lakini mkali nyumbani, bado hujajifunza.","SURA 5: KATIKA KAZI NA KANISA | 1 Petro 5:5 - Jivikeni unyenyekevu. | Usitafute cheo. Usitafute sifa. Fanya kazi kwa kimya. Mungu huwainua wanyenyekevu.","SURA 6: NJIA YA KUJIFUNZA | 1 Petro 5:6 - Nyenyekeeni chini ya mkono wa Mungu. | Anza leo kwa kuomba: Bwana, niondoe mimi, ukae wewe. Anza kwa kumwomba mtu msamaha."]},
-{id:6,jina:"SAFARI YA MPILGRIM",mwandishi:"John Bunyan",aina:"Mungu",maelezo:"Safari ya Mkristo kutoka Mji wa Uharibifu hadi Mji wa Mbinguni. Imejaa Maandiko.",sura:["UTANGULIZI |  | Mkristo alikuwa na mzigo mzito mgongoni mwake. Alisoma katika Kitabu: Kimbia ghadhabu inayokuja. Akamwacha mke na watoto, akaanza safari kwenda Mbinguni. Safari hii ndiyo maisha yako pia.","SURA 1: MZIGO | Zaburi 38:4 - Maovu yangu yamenilemea. | Kila mtu ana mzigo wa dhambi. Hauwezi kuubeba na kufika mbinguni. Lazima uuweke msalabani. Kama bado unabeba mzigo wako, bado hujaanza safari.","SURA 2: LANGONI | Mathayo 7:13 - Ingieni kwa mlango mwembamba. | Mkristo alifika kwenye Mlango Mwembamba. Hapo ndipo alipokutana na Mvunjaji. Mlango ni Yesu. Hakuna njia nyingine ya kwenda mbinguni bila kupita kwa Yesu.","SURA 3: MSALABA | Yohana 19:17 - Akachukua msalaba wake. | Alipofika msalabani, mzigo wake ulianguka. Hapo ndipo alipopata msamaha. Kama bado hujafika msalabani, bado una mzigo.","SURA 4: BONDE LA MAUTI | Zaburi 23:4 - Nijapopita katika bonde la uvuli wa mauti. | Njiani kuna bonde la giza, majaribu, na hofu. Lakini Mungu yuko nawe. Usisimame bondeni. Pita. Bonde sio nyumba yako.","SURA 5: MARAFIKI WA UONGO | Mithali 27:6 - Vidonda vya rafiki ni vya uaminifu. | Njiani alikutana na watu waliomwambia arudi nyuma. Urafiki wa kweli haukuzuii kwenda mbinguni. Kama rafiki anakurudisha nyuma, sio rafiki wa safari.","SURA 6: MJI WA MBINGUNI | Ufunuo 21:2 - Nikaona mji mtakatifu. | Mwishoni Mkristo alifika Mji wa Mbinguni. Huko hakuna machozi, hakuna maumivu. Safari ngumu inafaa kwa sababu mwisho ni mzuri."]},
-{id:7,jina:"JINSI YA KUOMBA",mwandishi:"R.A. Torrey",aina:"Maombi",maelezo:"Kitabu kizima ni Maandiko kuhusu jinsi ya kuomba na kujibiwa.",sura:["UTANGULIZI |  | Watu wengi hawaombi kwa sababu hawajui kuomba. Yesu alifundisha wanafunzi wake kuomba. Kitabu hiki ni darasa la maombi kutoka kwenye Biblia yenyewe.","SURA 1: OMBA KWA JINA LA YESU | Yohana 14:13 - Kila mkiombalo kwa jina langu. | Kuomba kwa jina la Yesu sio kusema Yesu mwishoni tu. Ni kuomba kama Yesu angeomba. Omba kile Yesu angetaka.","SURA 2: OMBA KWA IMANI | Marko 11:24 - Kila mkiombalo, aminini. | Imani sio kuhisi. Imani ni kumwamini Mungu hata kabla hujapokea. Omba, amini, kisha mshukuru.","SURA 3: OMBA KWA KUTII | 1 Yohana 3:22 - Twapokea kwa sababu tunashika amri zake. | Kama unaishi katika dhambi unayopenda, maombi yako yanazibwa. Tubu kwanza, kisha omba. Kuti kunafungua mbingu.","SURA 4: OMBA KWA KUDUMU | Luka 18:1 - Imewapasa kuomba sikuzote bila kukata tamaa. | Usikate tamaa baada ya siku moja. Omba leo, kesho, kesho kutwa. Mungu anawajibu wale wanaoendelea kuomba.","SURA 5: OMBA KWA ROHO | Yuda 1:20 - Mkiomba katika Roho Mtakatifu. | Roho Mtakatifu anakusaidia kuomba kile ambacho hujui. Kabla hujaomba, mwambie Roho: Nifundishe kuomba.","SURA 6: OMBA NA USHUKURU | Wafilipi 4:6 - Katika kila neno, kwa kuomba na kushukuru. | Kila maombi ya kweli yanaambatana na shukrani. Kama unaomba bila kushukuru, unaonyesha humwamini Mungu."]}
-];
-var aina='Yote', sasa=null, ukurasa=0, kurasa=[];
-function chagua(a,el){aina=a;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('on'));el.classList.add('on');onyesha();}
-function onyesha(){
-var q=document.getElementById('search').value.toLowerCase();
-var list=VITABU.filter(b=>(aina==='Yote'||b.aina===aina)&&(b.jina+b.mwandishi).toLowerCase().includes(q));
-document.getElementById('hesabu').innerText='Vitabu vilivyopatikana: '+list.length+' / 7';
-document.getElementById('grid').innerHTML=list.map(b=>`
-<div class="card"><b>${b.jina}</b><br><span style="color:#64748b;font-size:13px">${b.mwandishi} • ${b.aina}</span><p>${b.maelezo}</p>
-<button class="btn b1" onclick="fungua(${b.id},'kitabu')">📖 1. SOMA MTANDAONI - KITABU CHOTE</button>
-<button class="btn b2" onclick="fungua(${b.id},'muhtasari')">🤖 2. SOMA MUHTASARI - SURA 7</button>
-<button class="btn b3" onclick="pakuaPDFMoja(${b.id})">
-📕 PAKUA KITABU PDF
-</button>
-
-<button class="btn b2" onclick="pakuaHTMLMoja(${b.id})">
-function jinaLaFaili(){
-  return sasa.jina
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g,"-") || "kitabu";
-}
-
-function htmlYaKitabu(){
-  return `<!DOCTYPE html>
 <html lang="sw">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${sasa.jina}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<title>Maarifa Bure – Vitabu 37</title>
 <style>
-body{
-font-family:Arial,sans-serif;
-line-height:1.9;
-max-width:760px;
-margin:auto;
-padding:20px;
-color:#222;
-}
-h1,h2{color:#0f766e}
-.mstari{
-background:#f0fdfa;
-border-left:4px solid #0f766e;
-padding:10px;
-}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#17212b}
+header{background:#0f766e;color:#fff;padding:16px;text-align:center;position:sticky;top:0;z-index:5}
+.wrap{max-width:850px;margin:auto;padding:12px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #cbd5e1;font-size:16px}
+.cats{display:flex;gap:7px;margin:12px 0;flex-wrap:wrap}
+.cats button{padding:9px 12px;border-radius:20px;border:1px solid #cbd5e1;background:#fff;cursor:pointer}
+.cats button.on{background:#0f766e;color:white}
+.card{background:white;border-radius:12px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px #0000000a}
+.meta{font-size:13px;color:#64748b;margin-top:5px}
+.btn{width:100%;padding:11px;border:0;border-radius:9px;font-weight:bold;color:white;cursor:pointer;margin-top:7px}
+.b1{background:#0f766e}.b2{background:#7c3aed}.b3{background:#334155}
+#reader{display:none;position:fixed;inset:0;background:white;z-index:10;flex-direction:column}
+#rTop{background:#0f766e;color:white;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#rBody{flex:1;overflow:auto;padding:20px;line-height:1.85;max-width:760px;margin:auto;width:100%}
+.nav{display:flex;gap:7px;padding:10px;background:#e2e8f0}.nav button{flex:1;padding:11px;border:1px solid #cbd5e1;border-radius:9px;background:white}
+.chapter{border-bottom:1px solid #e2e8f0;padding:12px 0}.verse{background:#f0fdfa;border-left:4px solid #0f766e;padding:10px;margin:12px 0}
+small.note{display:block;color:#64748b;line-height:1.5;margin-top:18px}
 </style>
 </head>
 <body>
-${kurasa.join("<hr>")}
-<p style="text-align:center">
-Maarifa Bure © 2026
-</p>
-</body>
-</html>`;
+<header><h1 style="margin:0">📚 MAARIFA BURE</h1><p style="margin:5px 0 0">Maktaba ya vitabu 37 vya kujifunza kwa Kiswahili</p></header>
+<div class="wrap">
+<input id="search" placeholder="🔍 Tafuta kitabu au mada..." oninput="renderBooks()">
+<div class="cats" id="cats"></div>
+<p id="count" style="text-align:center;color:#0f766e;font-weight:bold"></p>
+<div id="grid"></div>
+<small class="note">Tanbihi: Vitabu vilivyoandikwa “Maarifa Bure” ni miongozo mipya ya kujifunza iliyoandaliwa kwa lugha ya Kiswahili; si nakala wala tafsiri rasmi za vitabu vya waandishi wengine. Majina ya waandishi wa zamani kwenye vitabu saba vya mwanzo yanaonyesha marejeo ya mada, si kwamba maandishi haya ni vitabu vyao halisi. Kwa matumizi ya mafundisho, linganisha hoja na Biblia na vyanzo vingine.</small>
+</div>
+<div id="reader">
+ <div id="rTop"><span id="rTitle"></span><button onclick="closeReader()" style="border:0;border-radius:8px;padding:7px 11px">✕ Funga</button></div>
+ <div id="rBody"><div id="page"></div></div>
+ <div class="nav"><button onclick="prevPage()">⬅ Nyuma</button><button onclick="downloadPDF()">📕 PDF</button><button onclick="downloadHTML()">🌐 HTML</button><button onclick="nextPage()">Mbele ➡</button></div>
+</div>
+<script>
+const BOOKS = [{"id": 1, "title": "NGUVU YA MAOMBI", "author": "E. M. Bounds", "category": "Maombi", "description": "Mwongozo wa kujenga maisha ya maombi ya kweli."}, {"id": 2, "title": "KUJITOA KABISA", "author": "Andrew Murray", "category": "Utakatifu", "description": "Kujifunza kumkabidhi Mungu maisha yote."}, {"id": 3, "title": "KUMTAFUTA MUNGU", "author": "A. W. Tozer", "category": "Uhusiano na Mungu", "description": "Tafakari kuhusu kiu ya kumjua Mungu."}, {"id": 4, "title": "YANGU YALIYO BORA KWAKE", "author": "Oswald Chambers", "category": "Utakatifu", "description": "Kuweka maisha ya kila siku chini ya uongozi wa Mungu."}, {"id": 5, "title": "UNYENYEKEVU", "author": "Andrew Murray", "category": "Utakatifu", "description": "Kukuza tabia ya unyenyekevu wa Kikristo."}, {"id": 6, "title": "SAFARI YA MSIMAMO WA IMANI", "author": "John Bunyan", "category": "Imani", "description": "Mwongozo wa safari ya imani na uvumilivu."}, {"id": 7, "title": "JINSI YA KUOMBA", "author": "R. A. Torrey", "category": "Maombi", "description": "Misingi ya maombi yanayoongozwa na Biblia."}, {"id": 8, "title": "MSINGI WA NDOA IMARA", "author": "Maarifa Bure", "category": "Ndoa", "description": "Mawasiliano, uaminifu na kujitoa katika ndoa."}, {"id": 9, "title": "UPENDO UNAODUMU", "author": "Maarifa Bure", "category": "Ndoa", "description": "Kujenga upendo unaoonekana kwa vitendo."}, {"id": 10, "title": "KUJENGA FAMILIA YENYE AMANI", "author": "Maarifa Bure", "category": "Familia", "description": "Misingi ya heshima, ushirikiano na msamaha."}, {"id": 11, "title": "MAOMBI YA KILA SIKU", "author": "Maarifa Bure", "category": "Maombi", "description": "Ratiba rahisi ya maombi ya kila siku."}, {"id": 12, "title": "KUOMBEA FAMILIA", "author": "Maarifa Bure", "category": "Maombi", "description": "Kuwaombea wenzi, watoto na ndugu."}, {"id": 13, "title": "KUFUNGA KWA HEKIMA", "author": "Maarifa Bure", "category": "Maombi", "description": "Kuelewa kusudi na tahadhari za kufunga."}, {"id": 14, "title": "UTAKATIFU KATIKA MAISHA YA KAWAIDA", "author": "Maarifa Bure", "category": "Utakatifu", "description": "Kuishi kwa uaminifu nyumbani na kazini."}, {"id": 15, "title": "USHINDI JUU YA MAJARIBU", "author": "Maarifa Bure", "category": "Utakatifu", "description": "Njia za kujilinda na kushinda vishawishi."}, {"id": 16, "title": "TABIA YA KRISTO", "author": "Maarifa Bure", "category": "Utakatifu", "description": "Kukuza upendo, uvumilivu na kiasi."}, {"id": 17, "title": "KUMJUA ROHO MTAKATIFU", "author": "Maarifa Bure", "category": "Roho Mtakatifu", "description": "Misingi ya kibiblia kuhusu Roho Mtakatifu."}, {"id": 18, "title": "KUTEMBEA KATIKA ROHO", "author": "Maarifa Bure", "category": "Roho Mtakatifu", "description": "Kusikiliza Neno na kuishi kwa utii."}, {"id": 19, "title": "KARAMA NA MATUNDA YA ROHO", "author": "Maarifa Bure", "category": "Roho Mtakatifu", "description": "Kutofautisha karama na tabia ya Kikristo."}, {"id": 20, "title": "KUJAZWA NA ROHO MTAKATIFU", "author": "Maarifa Bure", "category": "Roho Mtakatifu", "description": "Kukua katika maombi, Neno na huduma."}, {"id": 21, "title": "USIMAMIZI WA FEDHA KWA HEKIMA", "author": "Maarifa Bure", "category": "Uchumi", "description": "Bajeti, akiba na matumizi yenye mpango."}, {"id": 22, "title": "KANUNI ZA UCHUMI WA FAMILIA", "author": "Maarifa Bure", "category": "Uchumi", "description": "Kupanga mapato na matumizi ya nyumbani."}, {"id": 23, "title": "KUTOKA MADENI KWENDA UHURU", "author": "Maarifa Bure", "category": "Uchumi", "description": "Mpango wa kupunguza madeni kwa nidhamu."}, {"id": 24, "title": "UKARIMU NA UTOAJI", "author": "Maarifa Bure", "category": "Uchumi", "description": "Kutoa kwa hiari, uwazi na uwajibikaji."}, {"id": 25, "title": "MALEZI YENYE UPENDO NA MIPAKA", "author": "Maarifa Bure", "category": "Malezi", "description": "Kulea kwa upendo, maelekezo na mipaka."}, {"id": 26, "title": "KUMJENGA MTOTO KWA TABIA NJEMA", "author": "Maarifa Bure", "category": "Malezi", "description": "Kufundisha uaminifu, heshima na uwajibikaji."}, {"id": 27, "title": "KUSIKILIZA WATOTO", "author": "Maarifa Bure", "category": "Malezi", "description": "Kujenga mawasiliano salama kati ya mzazi na mtoto."}, {"id": 28, "title": "MALEZI KATIKA DUNIA YA TEKNOLOJIA", "author": "Maarifa Bure", "category": "Malezi", "description": "Kuweka mipaka ya skrini na usalama wa mtandaoni."}, {"id": 29, "title": "MAHUSIANO YENYE HESHIMA", "author": "Maarifa Bure", "category": "Mahusiano", "description": "Kujenga mahusiano yenye mipaka na kuheshimiana."}, {"id": 30, "title": "MSAMAHA NA UPATANISHO", "author": "Maarifa Bure", "category": "Mahusiano", "description": "Kutatua migogoro bila udhalilishaji."}, {"id": 31, "title": "KUCHAGUA MCHUMBA KWA HEKIMA", "author": "Maarifa Bure", "category": "Mahusiano", "description": "Kutathmini maadili, malengo na utayari."}, {"id": 32, "title": "MAWASILIANO BORA", "author": "Maarifa Bure", "category": "Mahusiano", "description": "Kuzungumza kwa uwazi na kusikiliza kwa makini."}, {"id": 33, "title": "UONGOZI WA KIROHO NYUMBANI", "author": "Maarifa Bure", "category": "Familia", "description": "Kujenga mfano mwema wa imani nyumbani."}, {"id": 34, "title": "IMANI INAYOVUMILIA", "author": "Maarifa Bure", "category": "Imani", "description": "Kudumu katika matumaini wakati wa changamoto."}, {"id": 35, "title": "KUSOMA NA KUTENDA NENO", "author": "Maarifa Bure", "category": "Imani", "description": "Njia ya kujifunza Biblia na kuitumia kwa vitendo."}, {"id": 36, "title": "HUDUMA KWA UPENDO", "author": "Maarifa Bure", "category": "Huduma", "description": "Kutumikia jamii kwa unyenyekevu na uadilifu."}, {"id": 37, "title": "MAISHA YA SHUKRANI", "author": "Maarifa Bure", "category": "Maisha ya Kikristo", "description": "Kukuza moyo wa shukrani katika kila hali."}];
+const categories=["Vyote",...new Set(BOOKS.map(b=>b.category))];
+let activeCategory="Vyote", currentBook=null, pages=[], pageIndex=0;
+const chapters = [
+ ["Msingi wa jambo","Anza kwa kuelewa maana ya mada hii. Soma maandiko yanayohusiana, andika maswali yako, kisha tafakari jinsi somo hili linavyohusu maisha ya kila siku."],
+ ["Kanuni muhimu","Ukuaji wa kweli unahitaji ukweli, nidhamu na uvumilivu. Usikimbilie matokeo; jenga tabia ndogo zinazoweza kudumu na zipime kwa matendo."],
+ ["Changamoto za kawaida","Kila mtu hukutana na changamoto. Zitambue mapema, zungumza na mtu mwaminifu unapohitaji msaada, na epuka maamuzi yanayotokana na hasira au hofu."],
+ ["Hatua za vitendo","Chagua hatua moja unayoweza kuanza leo. Iandike, weka muda wa kuitekeleza, na mwisho wa wiki jiulize kilichofanikiwa na kinachohitaji kuboreshwa."],
+ ["Tafakari na maombi","Tafakari ulichojifunza. Omba hekima, moyo wa kutenda yaliyo mema na nguvu ya kuendelea. Andika jambo moja ulilojifunza na jambo moja utakaloanza kutenda."]
+];
+function makeChapters(book){
+ const topic=book.category.toLowerCase();
+ const special = {
+ "Maombi":"Maombi yanahitaji uaminifu, unyenyekevu na moyo wa kusikiliza. Tenga muda wa utulivu, tumia maneno yako mwenyewe, na usisahau kushukuru.",
+ "Ndoa":"Ndoa yenye afya hujengwa kwa ridhaa, uaminifu, mawasiliano, kuheshimiana na usalama. Hakuna mtu anayepaswa kuvumilia ukatili au vitisho.",
+ "Uchumi":"Usimamizi mzuri wa fedha huanza kwa kujua mapato na matumizi. Panga mahitaji ya lazima, weka akiba kadiri uwezavyo, na tafuta ushauri kabla ya kukopa.",
+ "Malezi":"Watoto wanahitaji upendo, usalama, mipaka inayoeleweka na mfano mzuri. Nidhamu isihusishe vipigo vya kuumiza, vitisho au udhalilishaji.",
+ "Mahusiano":"Mahusiano yenye afya yana mipaka, mawasiliano ya wazi na heshima ya pande zote. Kukataa, kutokubaliana au kuomba nafasi kunapaswa kuheshimiwa.",
+ "Roho Mtakatifu":"Jifunze mafundisho kuhusu Roho Mtakatifu kwa kusoma Biblia katika muktadha wake. Pima mafundisho kwa Maandiko na tazama matunda ya tabia njema.",
+ "Utakatifu":"Utakatifu unaonekana katika uaminifu, huruma, kujizuia na kutenda haki. Si kujiona bora kuliko wengine, bali kujifunza kuishi kwa upendo na ukweli."
+ };
+ return chapters.map((c,i)=>({title:`SURA ${i+1}: ${c[0].toUpperCase()}`,body:(special[book.category]||c[1])+" "+c[1]}));
 }
-
-function hifadhiFaili(jina,data,type){
-  const blob=new Blob([data],{type:type});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download=jina;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),2000);
+function buildPages(book){
+ const ch=makeChapters(book);
+ pages=[`<h1>${esc(book.title)}</h1><p><b>Mwandishi:</b> ${esc(book.author)}<br><b>Mada:</b> ${esc(book.category)}</p><p>${esc(book.description)}</p><div class="verse"><b>Lengo la kijitabu:</b> Kujifunza kwa utaratibu na kutumia maarifa kwa busara.</div><h2>YALIYOMO</h2>${ch.map(x=>`<p>${esc(x.title)}</p>`).join("")}<p><b>Tanbihi:</b> Huu ni mwongozo wa kujifunza ulioandaliwa na Maarifa Bure; si nakala ya kitabu cha mwandishi aliyetajwa.</p>`];
+ ch.forEach((c,i)=>pages.push(`<div class="chapter"><h2>${esc(c.title)}</h2><p>${esc(c.body)}</p><div class="verse"><b>Maswali ya tafakari</b><ol><li>Nimeelewa nini katika sura hii?</li><li>Ninawezaje kutumia somo hili kwa vitendo?</li><li>Ninahitaji msaada au ushauri gani?</li></ol></div><p><b>Zoezi:</b> Andika hatua moja utakayochukua wiki hii kuhusu ${esc(book.category.toLowerCase())}.</p></div>`));
+ pages.push(`<h2>HITIMISHO</h2><p>Maarifa yana thamani yanapotumika kwa hekima. Endelea kujifunza, kuuliza maswali, kusoma Biblia na kutafuta ushauri unaofaa pale unapohitaji.</p>`);
 }
-
-function pakuaHTML(){
-  if(!sasa)return;
-  hifadhiFaili(
-    jinaLaFaili()+".html",
-    htmlYaKitabu(),
-    "text/html;charset=utf-8"
-  );
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderCats(){document.getElementById("cats").innerHTML=categories.map(c=>`<button class="${c===activeCategory?'on':''}" onclick="setCategory('${c.replace(/'/g,"\\'")}')">${c==="Vyote"?"📚 ":""}${c}</button>`).join("");}
+function setCategory(c){activeCategory=c;renderCats();renderBooks();}
+function renderBooks(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=BOOKS.filter(b=>(activeCategory==="Vyote"||b.category===activeCategory)&&(b.title+" "+b.author+" "+b.category+" "+b.description).toLowerCase().includes(q));
+ document.getElementById("count").textContent=`Vitabu vilivyopatikana: ${list.length} / ${BOOKS.length}`;
+ document.getElementById("grid").innerHTML=list.map(b=>`<div class="card"><b>${esc(b.id)}. ${esc(b.title)}</b><div class="meta">${esc(b.author)} • ${esc(b.category)}</div><p>${esc(b.description)}</p><button class="btn b1" onclick="openBook(${b.id})">📖 SOMA KITABU</button></div>`).join("");
 }
-
-function pakuaPDF(){
-  if(!sasa)return;
-
-  if(typeof html2pdf==="undefined"){
-    alert("Huduma ya PDF haijapakia. Jaribu tena ukiwa na internet.");
-    return;
-  }
-
-  const box=document.createElement("div");
-  box.innerHTML=htmlYaKitabu();
-  
-  html2pdf().set({
-    margin:10,
-    filename:jinaLaFaili()+".pdf",
-    image:{type:"jpeg",quality:0.98},
-    html2canvas:{scale:2},
-    jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}
-  }).from(box).save();
+function openBook(id){currentBook=BOOKS.find(b=>b.id===id);buildPages(currentBook);pageIndex=0;document.getElementById("rTitle").textContent=currentBook.title;showPage();document.getElementById("reader").style.display="flex";}
+function showPage(){document.getElementById("page").innerHTML=pages[pageIndex]+`<p style="text-align:center;color:#94a3b8">Sehemu ${pageIndex+1} / ${pages.length}</p>`;document.getElementById("rBody").scrollTop=0;}
+function nextPage(){if(pageIndex<pages.length-1){pageIndex++;showPage();}}
+function prevPage(){if(pageIndex>0){pageIndex--;showPage();}}
+function closeReader(){document.getElementById("reader").style.display="none";}
+function fullHTML(){return `<!DOCTYPE html><html lang="sw"><head><meta charset="UTF-8"><title>${esc(currentBook.title)}</title><style>body{font-family:Arial;line-height:1.8;max-width:760px;margin:auto;padding:24px}.verse{background:#f0fdfa;padding:12px;border-left:4px solid #0f766e}</style></head><body>${pages.join("<hr>")}</body></html>`;}
+function saveBlob(name,data,type){const blob=new Blob([data],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+function slug(){return currentBook.title.toLowerCase().replace(/[^a-z0-9]+/g,"-")||"kitabu";}
+function downloadHTML(){if(currentBook)saveBlob(slug()+".html",fullHTML(),"text/html;charset=utf-8");}
+function downloadPDF(){
+ if(!currentBook)return;
+ if(typeof html2pdf==="undefined"){alert("PDF inahitaji intaneti ili kupakia huduma yake. Unaweza kupakua HTML bila intaneti.");return;}
+ const box=document.createElement("div");box.innerHTML=pages.join("<hr>");
+ html2pdf().set({margin:12,filename:slug()+".pdf",image:{type:"jpeg",quality:.98},html2canvas:{scale:2},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}}).from(box).save();
 }
-
-function pakuaPDFMoja(id){
-  sasa=VITABU.find(b=>b.id===id);
-  tengeneza(sasa,"kitabu");
-  pakuaPDF();
-}
-
-function pakuaHTMLMoja(id){
-  sasa=VITABU.find(b=>b.id===id);
-  tengeneza(sasa,"kitabu");
-  pakuaHTML();
-  }
-  
-🌐 PAKUA KITABU HTML (OFFLINE)
-</button>
-</div>`).join('');
-}
-function tengeneza(b,namna){
-kurasa=[];var arr=b.sura;if(namna==='muhtasari'){arr=arr.slice(0,7);}
-kurasa.push(`<h1 style="text-align:center;color:#0f766e">${b.jina}</h1><p style="text-align:center">${b.mwandishi} • ${namna==='kitabu'?'Kitabu Chote':'Muhtasari - Sura 7'}</p><h3>YALIYOMO</h3>`+arr.map(x=>{var p=x.split(' | ');return `<div style="border-bottom:1px dotted #ccc;padding:6px 0">${p[0]}</div>`}).join(''));
-arr.forEach(x=>{var p=x.split(' | ');kurasa.push(`<h2 style="color:#0f766e">${p[0]}</h2>${p[1]?`<div class="mstari">${p[1]}</div>`:''}<p>${p[2]||''}</p>`);});
-}
-function fungua(id,namna){sasa=VITABU.find(b=>b.id===id);ukurasa=0;tengeneza(sasa,namna);document.getElementById('rTitle').innerText=sasa.jina+' - '+(namna==='kitabu'?'Kitabu Chote':'Muhtasari');onyeshaUkurasa();document.getElementById('reader').style.display='flex';}
-function onyeshaUkurasa(){document.getElementById('rPage').innerHTML=kurasa[ukurasa]+`<p style="text-align:center;color:#94a3b8">Ukurasa ${ukurasa+1} / ${kurasa.length}</p>`;document.getElementById('rBody').scrollTop=0;}
-function mbele(){if(ukurasa<kurasa.length-1){ukurasa++;onyeshaUkurasa();}}
-function nyuma(){if(ukurasa>0){ukurasa--;onyeshaUkurasa();}}
-function funga(){document.getElementById('reader').style.display='none';}
-function pakua(){if(!sasa)return;var w=window.open('','_blank');w.document.write(`<html><head><meta charset="UTF-8"><title>${sasa.jina}</title></head><body style="font-family:Arial;line-height:1.9;padding:30px;max-width:700px;margin:auto">${kurasa.join('<hr>')}<p style="text-align:center">Maarifa Bure © 2026</p></body></html>`);w.document.close();setTimeout(()=>w.print(),500);}
-function pakuaMoja(id){sasa=VITABU.find(b=>b.id===id);tengeneza(sasa,'kitabu');pakua();}
-onyesha();
+renderCats();renderBooks();
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </body></html>
