@@ -51,7 +51,13 @@ document.getElementById('grid').innerHTML=list.map(b=>`
 <div class="card"><b>${b.jina}</b><br><span style="color:#64748b;font-size:13px">${b.mwandishi} • ${b.aina}</span><p>${b.maelezo}</p>
 <button class="btn b1" onclick="fungua(${b.id},'kitabu')">📖 1. SOMA MTANDAONI - KITABU CHOTE</button>
 <button class="btn b2" onclick="fungua(${b.id},'muhtasari')">🤖 2. SOMA MUHTASARI - SURA 7</button>
-<button class="btn b3" onclick="pakuaMoja(${b.id})">📕 3. PAKUA - KITABU CHOTE</button>
+<button class="btn b3" onclick="pakuaPDFMoja(${b.id})">
+📕 PAKUA KITABU PDF
+</button>
+
+<button class="btn b2" onclick="pakuaHTMLMoja(${b.id})">
+🌐 PAKUA KITABU HTML (OFFLINE)
+</button>
 </div>`).join('');
 }
 function tengeneza(b,namna){
