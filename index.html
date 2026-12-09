@@ -1,232 +1,264 @@
+
 <!doctype html>
-<html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123b32"><meta name="description" content="Maarifa Bure: katalogi ya vitabu vya Kikristo vya Kiswahili.">
-<title>Maarifa Bure — Vitabu 30 vya Kikristo</title>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b32">
+<meta name="description" content="Maarifa Bure ni maktaba ya kidijitali yenye katalogi ya vitabu na mafundisho ya Kikristo kwa Kiswahili.">
+<meta name="keywords" content="vitabu vya Kikristo, Biblia, Kiswahili, mafundisho ya Kikristo, Maarifa Bure">
+<meta name="author" content="Maarifa Bure">
+<title>Maarifa Bure | Maktaba ya Vitabu vya Kikristo</title>
 <style>
 :root{--green:#123b32;--green2:#24604f;--gold:#d9b56b;--paper:#f5f4ef;--ink:#202722;--muted:#69736d}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header{background:linear-gradient(135deg,#102f29,var(--green2));color:#fff;padding:32px 18px 28px}
-.wrap{max-width:1120px;margin:auto}.eyebrow{color:#e7d5aa;letter-spacing:2px;text-transform:uppercase;font-size:12px}
-h1{font-size:clamp(32px,6vw,48px);margin:9px 0}header p{max-width:720px;line-height:1.7;color:#e5eee8}
-nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}nav a{color:white;text-decoration:none;border:1px solid #ffffff55;border-radius:30px;padding:8px 13px;font-size:14px}
-main{padding:28px 18px 60px}.heading{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap}
-h2{margin:0 0 7px;font-size:26px}.muted{color:var(--muted);line-height:1.6}
-.count{background:#e4eee8;color:var(--green);font-weight:700;border-radius:30px;padding:8px 12px;font-size:13px}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}input,select{font:inherit;padding:12px 14px;border:1px solid #d5d9d2;border-radius:10px;background:#fff;color:var(--ink)}input{flex:1;min-width:220px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:15px}
-.book{background:white;border:1px solid #e3e6df;border-radius:15px;padding:15px;display:flex;flex-direction:column;min-height:300px;box-shadow:0 5px 18px #17251b09}
-.cover{height:116px;border-radius:11px;background:linear-gradient(145deg,#143c32,#33705d);color:#f4d99c;display:flex;align-items:center;justify-content:center;flex-direction:column;margin-bottom:14px}
-.cover span{font-family:Georgia,serif;font-size:37px}.cover small{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#f6e8c9}
-.meta{font-size:11px;color:var(--green2);font-weight:800;text-transform:uppercase;letter-spacing:.7px}
-h3{font-size:18px;line-height:1.35;margin:7px 0}.author{font-size:13px!important;font-weight:700;color:#56635b!important;margin:2px 0!important}
-.book p{font-size:13px;color:var(--muted);line-height:1.55;margin:7px 0}.actions{margin-top:auto;padding-top:12px}
-.btn{display:inline-block;text-decoration:none;background:var(--green);color:#fff;padding:10px 13px;border-radius:9px;font-weight:700;font-size:13px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,system-ui,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding-left:18px;padding-right:18px}
+header{background:linear-gradient(135deg,#102f29,var(--green2));color:white;padding:30px 0}
+.eyebrow{color:#e7d5aa;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(32px,6vw,48px);margin:9px 0}
+header p{max-width:720px;line-height:1.7;color:#e5eee8}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+nav a{color:white;text-decoration:none;border:1px solid #ffffff55;border-radius:25px;padding:9px 13px;font-size:13px}
+nav a:hover{background:#ffffff20}
+main{padding-top:28px;padding-bottom:55px}
+section{margin-bottom:35px;scroll-margin-top:15px}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap}
+h2{margin:0 0 7px;font-size:25px;color:var(--green)}
+h3{font-size:18px;line-height:1.35;margin:7px 0}
+.muted{color:var(--muted);line-height:1.7}
+.count{background:#e4eee8;color:var(--green);font-weight:bold;border-radius:30px;padding:9px 13px;font-size:13px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+input,select{font:inherit;padding:12px 14px;border:1px solid #d5d9d2;border-radius:10px;background:white;color:var(--ink)}
+input{flex:1;min-width:200px}
+select{max-width:100%;min-width:190px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:15px}
+.book{background:white;border:1px solid #e3e6df;border-radius:15px;padding:15px;display:flex;flex-direction:column;min-height:290px;box-shadow:0 5px 18px #17251b09}
+.cover{height:110px;border-radius:11px;background:linear-gradient(145deg,#143c32,#33705d);color:#f4d99c;display:flex;align-items:center;justify-content:center;flex-direction:column;margin-bottom:13px}
+.cover span{font-family:Georgia,serif;font-size:36px}
+.cover small{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#f6e8c9;text-align:center;padding:0 5px}
+.meta{font-size:11px;color:var(--green2);font-weight:bold;text-transform:uppercase;letter-spacing:.7px}
+.author{font-size:13px;font-weight:bold;color:#56635b;margin:2px 0}
+.book p{font-size:13px;color:var(--muted);line-height:1.55;margin:7px 0}
+.actions{margin-top:auto;padding-top:12px}
+.btn{display:inline-block;text-decoration:none;background:var(--green);color:white;padding:10px 14px;border-radius:9px;font-weight:bold;font-size:13px}
+.btn:hover{background:var(--green2)}
 .rights{border-top:1px solid #edf0eb;padding-top:9px;margin-top:12px;color:#8a6a2e;font-size:11px;line-height:1.45}
-.notice{background:#fff8e9;border-left:4px solid var(--gold);padding:15px;border-radius:8px;margin-top:24px;font-size:13px;line-height:1.65}
+.notice{background:#fff8e9;border-left:4px solid var(--gold);padding:15px;border-radius:8px;margin-top:22px;font-size:13px;line-height:1.7}
+.panel{background:white;border:1px solid #e3e6df;border-radius:14px;padding:20px;line-height:1.8}
+.panel p{color:#59645d}
+.panel a{color:var(--green2)}
 .empty{display:none;padding:22px;background:white;border-radius:10px;color:var(--muted)}
-footer{background:#102d27;color:#dce7e1;padding:24px 18px;font-size:13px;line-height:1.7}footer a{color:#f0d18d}
-</style></head><body>
-<header><div class="wrap"><div class="eyebrow">Maktaba ya Kiswahili</div><h1>Maarifa Bure</h1>
-<p>Vitabu 30 vya Kikristo katika mada za maisha ya Mkristo, maombi, Roho Mtakatifu, imani, wokovu, vita vya kiroho, uongozi wa kanisa, ndoa na mahusiano.</p>
-<nav><a href="#vitabu">Vitabu</a><a href="#hakimiliki">Hakimiliki</a><a href="#vyanzo">Vyanzo</a></nav></div></header>
-<main class="wrap"><section id="vitabu"><div class="heading"><div><h2>Vitabu 30</h2><div class="muted">Tafuta kwa jina la kitabu, mwandishi au mada.</div></div><div class="count">Vitabu 30</div></div>
-<div class="tools"><input id="search" type="search" placeholder="Tafuta kitabu au mwandishi..." aria-label="Tafuta kitabu"><select id="category" aria-label="Chagua mada"><option value="Mada zote">Mada zote</option><option value="Maisha ya Mkristo">Maisha ya Mkristo</option><option value="Maombi na kufunga">Maombi na kufunga</option><option value="Roho Mtakatifu">Roho Mtakatifu</option><option value="Imani na wokovu">Imani na wokovu</option><option value="Vita vya kiroho">Vita vya kiroho</option><option value="Uongozi wa kanisa">Uongozi wa kanisa</option><option value="Ndoa na mahusiano">Ndoa na mahusiano</option></select></div>
-<div class="grid" id="books"><article class="book" data-category="Maisha ya Mkristo" data-search="kukua na ufunzo christian training online maisha ya mkristo">
-      <div class="cover"><span>01</span><small>Maisha ya Mkristo</small></div>
-      <div class="meta">Maisha ya Mkristo</div><h3>Kukua na Ufunzo</h3>
-      <p class="author">Christian Training Online</p><p>Mafunzo ya ukuaji wa kiroho na uanafunzi.</p>
-      <div class="actions"><a class="btn primary" href="https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Maisha ya Mkristo" data-search="ninyi mlio wa kristo churches of god maisha ya mkristo">
-      <div class="cover"><span>02</span><small>Maisha ya Mkristo</small></div>
-      <div class="meta">Maisha ya Mkristo</div><h3>Ninyi Mlio wa Kristo</h3>
-      <p class="author">Churches of God</p><p>Mazungumzo na waumini kuhusu kukua katika Kristo.</p>
-      <div class="actions"><a class="btn primary" href="https://churchesofgod.info/free-books/swahili/" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Maisha ya Mkristo" data-search="kuishi katika nyumba ya mungu churches of god maisha ya mkristo">
-      <div class="cover"><span>03</span><small>Maisha ya Mkristo</small></div>
-      <div class="meta">Maisha ya Mkristo</div><h3>Kuishi Katika Nyumba ya Mungu</h3>
-      <p class="author">Churches of God</p><p>Mafundisho kuhusu maisha ya pamoja ya waumini.</p>
-      <div class="actions"><a class="btn primary" href="https://churchesofgod.info/free-books/swahili/" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Maisha ya Mkristo" data-search="uwe hai kwa mungu churches of god maisha ya mkristo">
-      <div class="cover"><span>04</span><small>Maisha ya Mkristo</small></div>
-      <div class="meta">Maisha ya Mkristo</div><h3>Uwe Hai kwa Mungu</h3>
-      <p class="author">Churches of God</p><p>Ushauri kwa vijana wa Kikristo kuhusu maisha, uchumba na utakatifu.</p>
-      <div class="actions"><a class="btn primary" href="https://churchesofgod.info/free-books/swahili/" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Maisha ya Mkristo" data-search="unaweza kusikia sauti ya mungu communion with god ministries maisha ya mkristo">
-      <div class="cover"><span>05</span><small>Maisha ya Mkristo</small></div>
-      <div class="meta">Maisha ya Mkristo</div><h3>Unaweza Kusikia Sauti ya Mungu</h3>
-      <p class="author">Communion With God Ministries</p><p>Kijitabu cha mafundisho kuhusu kusikiliza mwongozo wa Mungu.</p>
-      <div class="actions"><a class="btn primary" href="https://www.cwgministries.org/languages/swahili" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Maisha ya Mkristo" data-search="kuvunja mkate: historia, uchunguzi na maana churches of god maisha ya mkristo">
-      <div class="cover"><span>06</span><small>Maisha ya Mkristo</small></div>
-      <div class="meta">Maisha ya Mkristo</div><h3>Kuvunja Mkate: Historia, Uchunguzi na Maana</h3>
-      <p class="author">Churches of God</p><p>Mafundisho kuhusu Meza ya Bwana.</p>
-      <div class="actions"><a class="btn primary" href="https://churchesofgod.info/free-books/swahili/" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Maombi na kufunga" data-search="njia ya ibada society for promoting christian knowledge maombi na kufunga">
-      <div class="cover"><span>07</span><small>Maombi na kufunga</small></div>
-      <div class="meta">Maombi na kufunga</div><h3>Njia ya Ibada</h3>
-      <p class="author">Society for Promoting Christian Knowledge</p><p>Sala za asubuhi na jioni, litania na ibada.</p>
-      <div class="actions"><a class="btn primary" href="https://justus.anglican.org/resources/bcp/Swahili/std.html" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Maombi na kufunga" data-search="kitabu cha sala ya asubuhi na jioni society for promoting christian knowledge maombi na kufunga">
-      <div class="cover"><span>08</span><small>Maombi na kufunga</small></div>
-      <div class="meta">Maombi na kufunga</div><h3>Kitabu cha Sala ya Asubuhi na Jioni</h3>
-      <p class="author">Society for Promoting Christian Knowledge</p><p>Sehemu za sala za kanisa katika Kiswahili.</p>
-      <div class="actions"><a class="btn primary" href="https://justus.anglican.org/resources/bcp/Swahili/std.html" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Maombi na kufunga" data-search="litania na ushirika mtakatifu society for promoting christian knowledge maombi na kufunga">
-      <div class="cover"><span>09</span><small>Maombi na kufunga</small></div>
-      <div class="meta">Maombi na kufunga</div><h3>Litania na Ushirika Mtakatifu</h3>
-      <p class="author">Society for Promoting Christian Knowledge</p><p>Sala na ibada za pamoja.</p>
-      <div class="actions"><a class="btn primary" href="https://justus.anglican.org/resources/bcp/Swahili/std.html" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Roho Mtakatifu" data-search="majina ya roho mtakatifu christian training online roho mtakatifu">
-      <div class="cover"><span>10</span><small>Roho Mtakatifu</small></div>
-      <div class="meta">Roho Mtakatifu</div><h3>Majina ya Roho Mtakatifu</h3>
-      <p class="author">Christian Training Online</p><p>Mafundisho kuhusu majina na maelezo ya Roho Mtakatifu.</p>
-      <div class="actions"><a class="btn primary" href="https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Roho Mtakatifu" data-search="unaweza kusikia sauti ya mungu! communion with god ministries roho mtakatifu">
-      <div class="cover"><span>11</span><small>Roho Mtakatifu</small></div>
-      <div class="meta">Roho Mtakatifu</div><h3>Unaweza Kusikia Sauti ya Mungu!</h3>
-      <p class="author">Communion With God Ministries</p><p>Kijitabu cha mafundisho ya kusikia sauti ya Mungu.</p>
-      <div class="actions"><a class="btn primary" href="https://www.cwgministries.org/languages/swahili" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Imani na wokovu" data-search="misingi ya imani yetu revival ministries australia imani na wokovu">
-      <div class="cover"><span>12</span><small>Imani na wokovu</small></div>
-      <div class="meta">Imani na wokovu</div><h3>Misingi ya Imani Yetu</h3>
-      <p class="author">Revival Ministries Australia</p><p>Mafundisho ya misingi ya imani ya Kikristo.</p>
-      <div class="actions"><a class="btn primary" href="https://revivalministries.org.au/Swahili-Material.php" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Imani na wokovu" data-search="kuzaliwa mara ya pili revival ministries australia imani na wokovu">
-      <div class="cover"><span>13</span><small>Imani na wokovu</small></div>
-      <div class="meta">Imani na wokovu</div><h3>Kuzaliwa Mara ya Pili</h3>
-      <p class="author">Revival Ministries Australia</p><p>Mafundisho kuhusu kuzaliwa mara ya pili.</p>
-      <div class="actions"><a class="btn primary" href="https://revivalministries.org.au/Swahili-Material.php" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Imani na wokovu" data-search="dhamira: hakuna lawama springs of revival international imani na wokovu">
-      <div class="cover"><span>14</span><small>Imani na wokovu</small></div>
-      <div class="meta">Imani na wokovu</div><h3>Dhamira: Hakuna Lawama</h3>
-      <p class="author">Springs of Revival International</p><p>Mafundisho kuhusu utambulisho wa mwamini katika Kristo.</p>
-      <div class="actions"><a class="btn primary" href="https://www.springsofrevival.com/download/7-free-e-books/9-swahili" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Imani na wokovu" data-search="nini springs of revival international uamini springs of revival international imani na wokovu">
-      <div class="cover"><span>15</span><small>Imani na wokovu</small></div>
-      <div class="meta">Imani na wokovu</div><h3>Nini Springs of Revival International Uamini</h3>
-      <p class="author">Springs of Revival International</p><p>Tamko la imani la huduma hiyo.</p>
-      <div class="actions"><a class="btn primary" href="https://www.springsofrevival.com/download/7-free-e-books/9-swahili" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Imani na wokovu" data-search="ubatizo: maana na mafundisho yake churches of god imani na wokovu">
-      <div class="cover"><span>16</span><small>Imani na wokovu</small></div>
-      <div class="meta">Imani na wokovu</div><h3>Ubatizo: Maana na Mafundisho Yake</h3>
-      <p class="author">Churches of God</p><p>Mafundisho ya Biblia kuhusu ubatizo.</p>
-      <div class="actions"><a class="btn primary" href="https://churchesofgod.info/free-books/swahili/" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Imani na wokovu" data-search="ufalme wa mungu na taifa takatifu churches of god imani na wokovu">
-      <div class="cover"><span>17</span><small>Imani na wokovu</small></div>
-      <div class="meta">Imani na wokovu</div><h3>Ufalme wa Mungu na Taifa Takatifu</h3>
-      <p class="author">Churches of God</p><p>Mafundisho kuhusu Ufalme wa Mungu.</p>
-      <div class="actions"><a class="btn primary" href="https://churchesofgod.info/free-books/swahili/" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Vita vya kiroho" data-search="vita vya kiroho revival ministries australia vita vya kiroho">
-      <div class="cover"><span>18</span><small>Vita vya kiroho</small></div>
-      <div class="meta">Vita vya kiroho</div><h3>Vita vya Kiroho</h3>
-      <p class="author">Revival Ministries Australia</p><p>Mafundisho ya kiroho kuhusu vita vya mwamini.</p>
-      <div class="actions"><a class="btn primary" href="https://revivalministries.org.au/Swahili-Material.php" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Vita vya kiroho" data-search="vita vya kiroho katika biblia christian training online vita vya kiroho">
-      <div class="cover"><span>19</span><small>Vita vya kiroho</small></div>
-      <div class="meta">Vita vya kiroho</div><h3>Vita vya Kiroho Katika Biblia</h3>
-      <p class="author">Christian Training Online</p><p>Mafundisho ya vita vya kiroho kwa msingi wa Biblia.</p>
-      <div class="actions"><a class="btn primary" href="https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Vita vya kiroho" data-search="vita vya kiroho katika vitabu christian training online vita vya kiroho">
-      <div class="cover"><span>20</span><small>Vita vya kiroho</small></div>
-      <div class="meta">Vita vya kiroho</div><h3>Vita vya Kiroho Katika Vitabu</h3>
-      <p class="author">Christian Training Online</p><p>Mwongozo wa mada ya vita vya kiroho.</p>
-      <div class="actions"><a class="btn primary" href="https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Uongozi wa kanisa" data-search="masomo ya uongozi kutoka katika biblia christian training online uongozi wa kanisa">
-      <div class="cover"><span>21</span><small>Uongozi wa kanisa</small></div>
-      <div class="meta">Uongozi wa kanisa</div><h3>Masomo ya Uongozi Kutoka Katika Biblia</h3>
-      <p class="author">Christian Training Online</p><p>Mafunzo ya uongozi yanayotokana na Biblia.</p>
-      <div class="actions"><a class="btn primary" href="https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Uongozi wa kanisa" data-search="majukumu ya mchungaji christian training online uongozi wa kanisa">
-      <div class="cover"><span>22</span><small>Uongozi wa kanisa</small></div>
-      <div class="meta">Uongozi wa kanisa</div><h3>Majukumu ya Mchungaji</h3>
-      <p class="author">Christian Training Online</p><p>Mafundisho kuhusu wajibu wa mchungaji.</p>
-      <div class="actions"><a class="btn primary" href="https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Uongozi wa kanisa" data-search="ushauri wa paulo kwa wachungaji christian training online uongozi wa kanisa">
-      <div class="cover"><span>23</span><small>Uongozi wa kanisa</small></div>
-      <div class="meta">Uongozi wa kanisa</div><h3>Ushauri wa Paulo kwa Wachungaji</h3>
-      <p class="author">Christian Training Online</p><p>Mafundisho ya uongozi wa kichungaji.</p>
-      <div class="actions"><a class="btn primary" href="https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Uongozi wa kanisa" data-search="kuhubiri na kufundisha neno la mungu christian training online uongozi wa kanisa">
-      <div class="cover"><span>24</span><small>Uongozi wa kanisa</small></div>
-      <div class="meta">Uongozi wa kanisa</div><h3>Kuhubiri na Kufundisha Neno la Mungu</h3>
-      <p class="author">Christian Training Online</p><p>Mafunzo ya kuhubiri na kufundisha.</p>
-      <div class="actions"><a class="btn primary" href="https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Uongozi wa kanisa" data-search="shirikisha na ubadilishe: kufikia jamii springs of revival international uongozi wa kanisa">
-      <div class="cover"><span>25</span><small>Uongozi wa kanisa</small></div>
-      <div class="meta">Uongozi wa kanisa</div><h3>Shirikisha na Ubadilishe: Kufikia Jamii</h3>
-      <p class="author">Springs of Revival International</p><p>Mafundisho ya kuwafikia watu katika jamii.</p>
-      <div class="actions"><a class="btn primary" href="https://www.springsofrevival.com/download/7-free-e-books/9-swahili" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Ndoa na mahusiano" data-search="ndoa na utumishi christian training online ndoa na mahusiano">
-      <div class="cover"><span>26</span><small>Ndoa na mahusiano</small></div>
-      <div class="meta">Ndoa na mahusiano</div><h3>Ndoa na Utumishi</h3>
-      <p class="author">Christian Training Online</p><p>Mafundisho kuhusu ndoa na huduma.</p>
-      <div class="actions"><a class="btn primary" href="https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Ndoa na mahusiano" data-search="uwe hai kwa mungu: ushauri kwa vijana churches of god ndoa na mahusiano">
-      <div class="cover"><span>27</span><small>Ndoa na mahusiano</small></div>
-      <div class="meta">Ndoa na mahusiano</div><h3>Uwe Hai kwa Mungu: Ushauri kwa Vijana</h3>
-      <p class="author">Churches of God</p><p>Maswali kuhusu uchumba, ndoa na utakatifu.</p>
-      <div class="actions"><a class="btn primary" href="https://churchesofgod.info/free-books/swahili/" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Ndoa na mahusiano" data-search="ushauri wa kibiblia christian training online ndoa na mahusiano">
-      <div class="cover"><span>28</span><small>Ndoa na mahusiano</small></div>
-      <div class="meta">Ndoa na mahusiano</div><h3>Ushauri wa Kibiblia</h3>
-      <p class="author">Christian Training Online</p><p>Mafundisho ya ushauri kwa misingi ya Biblia.</p>
-      <div class="actions"><a class="btn primary" href="https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Ndoa na mahusiano" data-search="historia ya kanisa scriptura evangelical literature mission ndoa na mahusiano">
-      <div class="cover"><span>29</span><small>Ndoa na mahusiano</small></div>
-      <div class="meta">Ndoa na mahusiano</div><h3>Historia ya Kanisa</h3>
-      <p class="author">Scriptura Evangelical Literature Mission</p><p>Nyenzo ya Kiswahili kuhusu historia ya kanisa; si kitabu cha ndoa, lakini ni rejea ya kujifunza maisha ya kanisa.</p>
-      <div class="actions"><a class="btn primary" href="https://scriptura.nu/resurs/" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article><article class="book" data-category="Ndoa na mahusiano" data-search="imani ya kikristo scriptura evangelical literature mission ndoa na mahusiano">
-      <div class="cover"><span>30</span><small>Ndoa na mahusiano</small></div>
-      <div class="meta">Ndoa na mahusiano</div><h3>Imani ya Kikristo</h3>
-      <p class="author">Scriptura Evangelical Literature Mission</p><p>Nyenzo ya Kiswahili kuhusu imani ya Kikristo; inahitaji kuhakikiwa kabla ya kuongezwa kama PDF ya tovuti.</p>
-      <div class="actions"><a class="btn primary" href="https://scriptura.nu/resurs/" target="_blank" rel="noopener">Fungua chanzo</a></div>
-      <div class="rights">Hali ya ruhusa: hakiki masharti ya chanzo kabla ya kupakia nakala kwenye Maarifa Bure.</div>
-    </article></div><div class="empty" id="empty">Hakuna kitabu kilichopatikana kwa utafutaji huo.</div>
-<div class="notice" id="hakimiliki"><b>Taarifa muhimu kuhusu hakimiliki:</b> Hii ni katalogi ya vitabu na viungo vya vyanzo vyake. Kitabu kupatikana bure mtandaoni hakumaanishi moja kwa moja kuwa tuna ruhusa ya kunakili PDF na kuihost kwenye GitHub. Kabla ya kupakia faili kwenye tovuti, hakiki masharti ya kila chanzo. Viungo vya sasa vinafungua tovuti za wamiliki wa nyenzo.</div>
-</section></main>
-<footer id="vyanzo"><div class="wrap"><b>Maarifa Bure</b><br>
-Vyanzo vilivyotumika: <a href="https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/" target="_blank" rel="noopener">Christian Training Online</a> ·
-<a href="https://www.springsofrevival.com/download/7-free-e-books/9-swahili" target="_blank" rel="noopener">Springs of Revival</a> ·
-<a href="https://churchesofgod.info/free-books/swahili/" target="_blank" rel="noopener">Churches of God</a> ·
-<a href="https://revivalministries.org.au/Swahili-Material.php" target="_blank" rel="noopener">Revival Ministries Australia</a> ·
-<a href="https://scriptura.nu/resurs/" target="_blank" rel="noopener">Scriptura</a> ·
-<a href="https://justus.anglican.org/resources/bcp/Swahili/std.html" target="_blank" rel="noopener">Njia ya Ibada</a>.
-</div></footer>
+footer{background:#102d27;color:#dce7e1;padding:25px 0;font-size:13px;line-height:1.8}
+footer a{color:#f0d18d}
+.footerlinks{display:flex;gap:15px;flex-wrap:wrap;margin-top:10px}
+footer a:hover{text-decoration:none}
+@media(max-width:550px){
+ nav a{font-size:12px;padding:8px 10px}
+ .grid{grid-template-columns:1fr}
+ .heading{align-items:start}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<div class="eyebrow">Maktaba ya Kiswahili</div>
+<h1>Maarifa Bure</h1>
+<p>Karibu katika maktaba ya kidijitali ya Kikristo. Gundua vitabu, mafundisho na nyenzo zinazokusaidia kukua katika maarifa ya Neno la Mungu.</p>
+<nav>
+<a href="#vitabu">Vitabu</a>
+<a href="#kuhusu">Kuhusu Sisi</a>
+<a href="#mawasiliano">Mawasiliano</a>
+<a href="#faragha">Sera ya Faragha</a>
+<a href="#masharti">Masharti</a>
+<a href="#premium">Premium</a>
+</nav>
+</div>
+</header>
+
+<main class="wrap">
+
+<section id="vitabu">
+<div class="heading">
+<div>
+<h2>Maktaba ya Vitabu</h2>
+<div class="muted">Tafuta kitabu kwa jina, mwandishi au mada.</div>
+</div>
+<div class="count" id="count">Vitabu 0</div>
+</div>
+
+<div class="tools">
+<input id="search" type="search" placeholder="Tafuta kitabu au mwandishi..." aria-label="Tafuta kitabu">
+<select id="category" aria-label="Chagua mada">
+<option value="all">Mada zote</option>
+<option>Maisha ya Mkristo</option>
+<option>Maombi na kufunga</option>
+<option>Roho Mtakatifu</option>
+<option>Imani na wokovu</option>
+<option>Vita vya kiroho</option>
+<option>Uongozi wa kanisa</option>
+<option>Ndoa na mahusiano</option>
+<option>Historia ya Kanisa</option>
+</select>
+</div>
+
+<div class="grid" id="books"></div>
+<div class="empty" id="empty">Hakuna kitabu kilichopatikana. Jaribu jina au mada nyingine.</div>
+
+<div class="notice">
+<b>Taarifa kuhusu hakimiliki:</b>
+Maarifa Bure ni katalogi ya vitabu na viungo vya vyanzo vyake. Kitabu kupatikana bure mtandaoni hakumaanishi moja kwa moja kuwa tuna ruhusa ya kunakili au kusambaza PDF yake. Tafadhali tembelea chanzo husika na uhakiki masharti ya matumizi.
+</div>
+</section>
+
+<section id="kuhusu">
+<div class="panel">
+<h2>Kuhusu Maarifa Bure</h2>
+<p>Maarifa Bure ni jukwaa linalolenga kurahisisha upatikanaji wa vitabu, mafundisho na nyenzo za Kikristo kwa lugha ya Kiswahili.</p>
+<p>Dhamira yetu ni kuwasaidia wasomaji, wanafunzi wa Biblia, viongozi wa kanisa na watu wengine wanaotafuta maarifa ya Kikristo kupata vyanzo vya kujifunza kwa urahisi.</p>
+<p>Tovuti hii inaunganisha wasomaji na vyanzo vya nyenzo. Hatudai umiliki wa vitabu vilivyoandikwa na watu au taasisi nyingine.</p>
+</div>
+</section>
+
+<section id="mawasiliano">
+<div class="panel">
+<h2>Wasiliana Nasi</h2>
+<p>Una maoni, swali, pendekezo la kitabu au taarifa kuhusu hakimiliki? Tunakaribisha ujumbe wako.</p>
+<p><b>Barua pepe:</b> BADILISHA-HAPA-WEKA-EMAIL-YAKO</p>
+<p>Badilisha maandishi hayo na barua pepe yako halisi kabla ya kuchapisha tovuti.</p>
+</div>
+</section>
+
+<section id="faragha">
+<div class="panel">
+<h2>Sera ya Faragha</h2>
+<p>Faragha ya wageni wa Maarifa Bure ni muhimu kwetu. Sera hii inaeleza kwa ujumla jinsi tovuti inavyoweza kushughulikia taarifa za wageni.</p>
+<h3>1. Taarifa tunazokusanya</h3>
+<p>Tovuti hii ni katalogi ya taarifa na viungo vya nje. Hatutaki wageni waweke taarifa binafsi kwenye tovuti hii. Hata hivyo, huduma za wahusika wengine zinaweza kukusanya taarifa za matumizi kulingana na sera zao.</p>
+<h3>2. Vidakuzi (Cookies)</h3>
+<p>Huduma za wahusika wengine, ikiwemo huduma za matangazo au takwimu endapo zitaongezwa, zinaweza kutumia vidakuzi au teknolojia zinazofanana. Wageni wanapaswa kusoma sera za huduma hizo.</p>
+<h3>3. Viungo vya tovuti nyingine</h3>
+<p>Tovuti yetu ina viungo vinavyoelekeza kwenye tovuti nyingine. Hatuwajibikii sera za faragha au maudhui ya tovuti hizo.</p>
+<h3>4. Usalama</h3>
+<p>Tunajitahidi kuweka taarifa za tovuti katika hali salama, lakini hakuna mfumo wa mtandao unaoweza kuhakikishiwa usalama kamili.</p>
+<h3>5. Mabadiliko ya sera</h3>
+<p>Tunaweza kuboresha sera hii kadri huduma zinavyobadilika. Toleo jipya litachapishwa kwenye ukurasa huu.</p>
+<p><b>Muhimu:</b> Kabla ya kutumia sera hii kwa matangazo au huduma nyingine, ibadilishe ili iakisi teknolojia na huduma unazotumia kweli, na uongeze maelezo yanayotakiwa na huduma husika.</p>
+</div>
+</section>
+
+<section id="masharti">
+<div class="panel">
+<h2>Vigezo na Masharti</h2>
+<h3>1. Matumizi ya tovuti</h3>
+<p>Mtumiaji anakubali kutumia Maarifa Bure kwa madhumuni halali na kwa heshima ya haki za wengine.</p>
+<h3>2. Hakimiliki</h3>
+<p>Vitabu, maandishi na nyenzo zinazomilikiwa na waandishi au taasisi nyingine hubaki kuwa mali ya wamiliki husika. Viungo vinavyotolewa vinaelekeza kwenye vyanzo vyao. Mtumiaji anapaswa kufuata masharti ya chanzo husika.</p>
+<h3>3. Viungo vya nje</h3>
+<p>Hatuwajibikii mabadiliko, upatikanaji au maudhui ya tovuti za nje tunazozielekeza.</p>
+<h3>4. Mabadiliko</h3>
+<p>Tunaweza kuboresha, kuongeza au kuondoa sehemu za tovuti kadri huduma inavyoendelea.</p>
+<h3>5. Mawasiliano</h3>
+<p>Kwa maswali kuhusu masharti haya, tumia taarifa za mawasiliano zilizowekwa kwenye tovuti.</p>
+</div>
+</section>
+
+<section id="premium">
+<div class="panel">
+<h2>Huduma za Premium</h2>
+<p>Tunapanga kuboresha huduma za Maarifa Bure na kuanzisha vipengele vya ziada kwa wanachama wa Premium siku zijazo.</p>
+<p>Kwa sasa hakuna malipo yanayopokelewa kupitia ukurasa huu. Taarifa za huduma zitatangazwa rasmi zitakapokuwa tayari.</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">
+<b>Maarifa Bure</b>
+<p>Maktaba ya kidijitali ya vitabu na mafundisho ya Kikristo kwa Kiswahili.</p>
+<div>Vyanzo vya nyenzo:</div>
+<div class="footerlinks">
+<a href="https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/" target="_blank" rel="noopener">Christian Training Online</a>
+<a href="https://www.springsofrevival.com/download/7-free-e-books/9-swahili" target="_blank" rel="noopener">Springs of Revival</a>
+<a href="https://churchesofgod.info/free-books/swahili/" target="_blank" rel="noopener">Churches of God</a>
+<a href="https://revivalministries.org.au/Swahili-Material.php" target="_blank" rel="noopener">Revival Ministries Australia</a>
+<a href="https://scriptura.nu/resurs/" target="_blank" rel="noopener">Scriptura</a>
+<a href="https://justus.anglican.org/resources/bcp/Swahili/std.html" target="_blank" rel="noopener">Njia ya Ibada</a>
+</div>
+<p>© <span id="year"></span> Maarifa Bure. Haki zote zimehifadhiwa.</p>
+</div>
+</footer>
+
 <script>
-const search=document.getElementById('search'),category=document.getElementById('category');
-const cards=[...document.querySelectorAll('.book')],empty=document.getElementById('empty');
-function filterBooks(){let shown=0;const q=search.value.trim().toLocaleLowerCase('sw');
-cards.forEach(card=>{const ok=card.dataset.search.includes(q)&&(category.value==='Mada zote'||card.dataset.category===category.value);
-card.style.display=ok?'flex':'none';if(ok)shown++;});empty.style.display=shown?'none':'block';}
-search.addEventListener('input',filterBooks);category.addEventListener('change',filterBooks);
-</script></body></html>
+const books = [
+["Kukua na Ufunzo","Christian Training Online","Maisha ya Mkristo","Mafunzo ya ukuaji wa kiroho na uanafunzi.","https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"],
+["Ninyi Mlio wa Kristo","Churches of God","Maisha ya Mkristo","Mazungumzo na waumini kuhusu kukua katika Kristo.","https://churchesofgod.info/free-books/swahili/"],
+["Kuishi Katika Nyumba ya Mungu","Churches of God","Maisha ya Mkristo","Mafundisho kuhusu maisha ya pamoja ya waumini.","https://churchesofgod.info/free-books/swahili/"],
+["Uwe Hai kwa Mungu","Churches of God","Maisha ya Mkristo","Ushauri kwa vijana kuhusu maisha na utakatifu.","https://churchesofgod.info/free-books/swahili/"],
+["Unaweza Kusikia Sauti ya Mungu","Communion With God Ministries","Maisha ya Mkristo","Mafundisho kuhusu kusikiliza mwongozo wa Mungu.","https://www.cwgministries.org/languages/swahili"],
+["Kuvunja Mkate: Historia, Uchunguzi na Maana","Churches of God","Maisha ya Mkristo","Mafundisho kuhusu Meza ya Bwana.","https://churchesofgod.info/free-books/swahili/"],
+["Njia ya Ibada","Society for Promoting Christian Knowledge","Maombi na kufunga","Sala za asubuhi na jioni, litania na ibada.","https://justus.anglican.org/resources/bcp/Swahili/std.html"],
+["Kitabu cha Sala ya Asubuhi na Jioni","Society for Promoting Christian Knowledge","Maombi na kufunga","Sehemu za sala za kanisa katika Kiswahili.","https://justus.anglican.org/resources/bcp/Swahili/std.html"],
+["Litania na Ushirika Mtakatifu","Society for Promoting Christian Knowledge","Maombi na kufunga","Sala na ibada za pamoja.","https://justus.anglican.org/resources/bcp/Swahili/std.html"],
+["Majina ya Roho Mtakatifu","Christian Training Online","Roho Mtakatifu","Mafundisho kuhusu majina na maelezo ya Roho Mtakatifu.","https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"],
+["Unaweza Kusikia Sauti ya Mungu!","Communion With God Ministries","Roho Mtakatifu","Mafundisho ya kusikia sauti ya Mungu.","https://www.cwgministries.org/languages/swahili"],
+["Misingi ya Imani Yetu","Revival Ministries Australia","Imani na wokovu","Mafundisho ya misingi ya imani ya Kikristo.","https://revivalministries.org.au/Swahili-Material.php"],
+["Kuzaliwa Mara ya Pili","Revival Ministries Australia","Imani na wokovu","Mafundisho kuhusu kuzaliwa mara ya pili.","https://revivalministries.org.au/Swahili-Material.php"],
+["Dhamira: Hakuna Lawama","Springs of Revival International","Imani na wokovu","Mafundisho kuhusu utambulisho wa mwamini katika Kristo.","https://www.springsofrevival.com/download/7-free-e-books/9-swahili"],
+["Tamko la Imani","Springs of Revival International","Imani na wokovu","Tamko la imani la huduma hiyo.","https://www.springsofrevival.com/download/7-free-e-books/9-swahili"],
+["Ubatizo: Maana na Mafundisho Yake","Churches of God","Imani na wokovu","Mafundisho ya Biblia kuhusu ubatizo.","https://churchesofgod.info/free-books/swahili/"],
+["Ufalme wa Mungu na Taifa Takatifu","Churches of God","Imani na wokovu","Mafundisho kuhusu Ufalme wa Mungu.","https://churchesofgod.info/free-books/swahili/"],
+["Vita vya Kiroho","Revival Ministries Australia","Vita vya kiroho","Mafundisho ya kiroho kuhusu vita vya mwamini.","https://revivalministries.org.au/Swahili-Material.php"],
+["Vita vya Kiroho Katika Biblia","Christian Training Online","Vita vya kiroho","Mafundisho ya vita vya kiroho kwa msingi wa Biblia.","https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"],
+["Vita vya Kiroho Katika Vitabu","Christian Training Online","Vita vya kiroho","Mwongozo wa mada ya vita vya kiroho.","https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"],
+["Masomo ya Uongozi Kutoka Katika Biblia","Christian Training Online","Uongozi wa kanisa","Mafunzo ya uongozi yanayotokana na Biblia.","https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"],
+["Majukumu ya Mchungaji","Christian Training Online","Uongozi wa kanisa","Mafundisho kuhusu wajibu wa mchungaji.","https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"],
+["Ushauri wa Paulo kwa Wachungaji","Christian Training Online","Uongozi wa kanisa","Mafundisho ya uongozi wa kichungaji.","https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"],
+["Kuhubiri na Kufundisha Neno la Mungu","Christian Training Online","Uongozi wa kanisa","Mafunzo ya kuhubiri na kufundisha.","https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"],
+["Shirikisha na Ubadilishe: Kufikia Jamii","Springs of Revival International","Uongozi wa kanisa","Mafundisho ya kuwafikia watu katika jamii.","https://www.springsofrevival.com/download/7-free-e-books/9-swahili"],
+["Ndoa na Utumishi","Christian Training Online","Ndoa na mahusiano","Mafundisho kuhusu ndoa na huduma.","https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"],
+["Uwe Hai kwa Mungu: Ushauri kwa Vijana","Churches of God","Ndoa na mahusiano","Maswali kuhusu uchumba, ndoa na utakatifu.","https://churchesofgod.info/free-books/swahili/"],
+["Ushauri wa Kibiblia","Christian Training Online","Ndoa na mahusiano","Mafundisho ya ushauri kwa misingi ya Biblia.","https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"],
+["Historia ya Kanisa","Scriptura Evangelical Literature Mission","Historia ya Kanisa","Nyenzo ya Kiswahili kuhusu historia ya kanisa.","https://scriptura.nu/resurs/"],
+["Imani ya Kikristo","Scriptura Evangelical Literature Mission","Imani na wokovu","Nyenzo ya Kiswahili kuhusu imani ya Kikristo.","https://scriptura.nu/resurs/"]
+];
+
+const booksArea=document.getElementById("books");
+const search=document.getElementById("search");
+const category=document.getElementById("category");
+const empty=document.getElementById("empty");
+const count=document.getElementById("count");
+
+function showBooks(){
+ const q=search.value.trim().toLocaleLowerCase("sw");
+ const selected=category.value;
+ const filtered=books.filter(b=>{
+  const text=b.join(" ").toLocaleLowerCase("sw");
+  return text.includes(q)&&(selected==="all"||b[2]===selected);
+ });
+ count.textContent="Vitabu "+filtered.length+" kati ya "+books.length;
+ empty.style.display=filtered.length?"none":"block";
+ booksArea.innerHTML=filtered.map(b=>{
+  const index=books.indexOf(b)+1;
+  return `<article class="book">
+   <div class="cover"><span>${String(index).padStart(2,"0")}</span><small>${b[2]}</small></div>
+   <div class="meta">${b[2]}</div>
+   <h3>${b[0]}</h3>
+   <div class="author">${b[1]}</div>
+   <p>${b[3]}</p>
+   <div class="actions"><a class="btn" href="${b[4]}" target="_blank" rel="noopener noreferrer">Tembelea chanzo</a></div>
+   <div class="rights">Hakiki masharti ya chanzo kabla ya kunakili au kusambaza kitabu.</div>
+  </article>`;
+ }).join("");
+}
+search.addEventListener("input",showBooks);
+category.addEventListener("change",showBooks);
+document.getElementById("year").textContent=new Date().getFullYear();
+showBooks();
+</script>
+</body>
+</html>
