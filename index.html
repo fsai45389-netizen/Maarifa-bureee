@@ -5,10 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Maarifa Bure - Maktaba ya vitabu vya Kikristo vya Kiswahili.">
+<meta name="theme-color" content="#123b32">
 <title>Maarifa Bure | Maktaba ya Kikristo</title>
 
 <style>
-:root {
+:root{
   --green:#123b32;
   --gold:#d6a84f;
   --bg:#f4f7f5;
@@ -16,6 +17,7 @@
   --text:#25342d;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
   margin:0;
   font-family:Arial,sans-serif;
@@ -45,6 +47,43 @@ header p{
 .intro{text-align:center;margin-bottom:25px}
 .intro h2{color:var(--green)}
 .intro p{color:#66756d;line-height:1.6}
+
+.donation{
+  background:linear-gradient(135deg,#123b32,#23634d);
+  color:white;
+  text-align:center;
+  padding:28px 18px;
+  border-radius:15px;
+  margin:30px 0;
+  box-shadow:0 5px 18px #00000012;
+}
+.donation h2{color:var(--gold);margin-top:0}
+.donation p{line-height:1.7}
+.mpesa-number{
+  font-size:30px;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin:15px 0;
+  color:#fff;
+}
+.copy-btn{
+  background:var(--gold);
+  color:#123b32;
+  border:0;
+  border-radius:8px;
+  padding:13px 22px;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:14px;
+}
+.copy-btn:hover{background:#edc66f}
+.copy-message{
+  min-height:20px;
+  font-size:13px;
+  color:#f5dfaa;
+  margin-top:10px;
+}
+
 .controls{
   display:grid;
   grid-template-columns:2fr 1fr;
@@ -173,6 +212,7 @@ footer{
   header h1{font-size:32px}
   .controls{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr}
+  .mpesa-number{font-size:25px}
 }
 </style>
 </head>
@@ -199,11 +239,32 @@ footer{
     </p>
   </section>
 
+  <!-- SEHEMU YA MICHANGO -->
+  <section class="donation">
+    <h2>❤️ Saidia Maarifa Bure</h2>
+    <p>
+      Unaweza kusaidia kuendeleza maktaba hii kwa kutoa
+      mchango wako wa hiari. Kila msaada unathaminiwa.
+    </p>
+
+    <h3>Vodacom M-Pesa</h3>
+    <div class="mpesa-number" id="mpesaNumber">0755593669</div>
+    <p>Jina la mpokeaji: <strong>Frank John Sai</strong></p>
+
+    <button class="copy-btn" id="copyNumber">
+      Nakili Namba ya M-Pesa
+    </button>
+
+    <div class="copy-message" id="copyMessage" aria-live="polite"></div>
+    <p>Asante kwa kuunga mkono Maarifa Bure! ❤️</p>
+  </section>
+
   <section class="controls">
     <input id="search" type="search"
-      placeholder="Tafuta kitabu au mwandishi...">
+      placeholder="Tafuta kitabu au mwandishi..."
+      aria-label="Tafuta kitabu au mwandishi">
 
-    <select id="category">
+    <select id="category" aria-label="Chagua kundi">
       <option value="all">Makundi yote</option>
       <option>Maisha ya Mkristo</option>
       <option>Maombi na kufunga</option>
@@ -219,9 +280,11 @@ footer{
 
   <div id="count"></div>
   <section class="grid" id="books"></section>
+
   <div class="empty" id="empty">
     Hakuna kitabu kilichopatikana. Jaribu kutafuta tena.
   </div>
+
   <div class="pagination" id="pagination"></div>
 
   <div class="notice">
@@ -236,12 +299,11 @@ footer{
 <footer>
   <strong>Maarifa Bure</strong><br>
   Maktaba ya Vitabu vya Kikristo vya Kiswahili<br>
-  © <span id="year"></span>
+  © <span id="year"></span> Maarifa Bure. Haki zote zimehifadhiwa.
 </footer>
 
 <script>
 const books = [
-
   {
     title:"Madhehebu na Dini Potofu",
     author:"Christian Training Online",
@@ -472,7 +534,6 @@ const PAGE_SIZE = 24;
 let currentPage = 1;
 
 function showBooks(){
-
   const q = search.value.trim().toLocaleLowerCase("sw");
   const selected = category.value;
 
@@ -577,6 +638,19 @@ search.addEventListener("input", () => {
 category.addEventListener("change", () => {
   currentPage = 1;
   showBooks();
+});
+
+// KUNAKILI NAMBA YA M-PESA
+document.getElementById("copyNumber").addEventListener("click", async () => {
+  const number = document.getElementById("mpesaNumber").textContent.trim();
+  const message = document.getElementById("copyMessage");
+
+  try {
+    await navigator.clipboard.writeText(number);
+    message.textContent = "Namba imenakiliwa kikamilifu!";
+  } catch (error) {
+    message.textContent = "Tafadhali nakili namba hii mwenyewe: " + number;
+  }
 });
 
 document.getElementById("year").textContent =
