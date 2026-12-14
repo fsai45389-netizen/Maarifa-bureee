@@ -42,19 +42,16 @@ header h1{font-size:30px}
 </style>
 </head>
 <body>
-
 <header>
 <div style="color:#e2bd69;font-size:12px;letter-spacing:2px">MAKTABA YA ELIMU YA KIKRISTO</div>
 <h1>Maarifa Bure</h1>
 <p>Jifunze Neno la Mungu, ongeza maarifa na jenga maisha yako ya kiroho kupitia vitabu.</p>
 </header>
-
 <main>
 <section class="intro">
 <h2>Karibu kwenye Maktaba Yetu</h2>
 <p>Tafuta kitabu kwa jina, mwandishi au mada.</p>
 </section>
-
 <section class="donation">
 <h2>❤️ Saidia Maarifa Bure</h2>
 <p>Mchango wako wa hiari unasaidia kuendeleza maktaba hii.</p>
@@ -64,7 +61,6 @@ header h1{font-size:30px}
 <button onclick="copyNumber()">Nakili namba ya M-Pesa</button>
 <p id="copyMsg" aria-live="polite"></p>
 </section>
-
 <div class="controls">
 <input id="search" type="search" placeholder="Tafuta kitabu au mwandishi...">
 <select id="category">
@@ -80,57 +76,42 @@ header h1{font-size:30px}
 <option>Masomo ya Biblia</option>
 </select>
 </div>
-
 <div id="count"></div>
 <section class="grid" id="books"></section>
 <div id="empty">Hakuna kitabu kilichopatikana.</div>
 <div class="pages" id="pages"></div>
-
 <div class="notice">
-<b>TAARIFA:</b>
-Vitabu vyote hapa vinapakuliwa moja kwa moja kutoka kwenye ghala letu. Hakuna kwenda sehemu nyingine.
+<b>TAARIFA:</b> Vitabu vyote hapa vinapakuliwa moja kwa moja kutoka kwenye ghala letu. Hakuna kwenda sehemu nyingine.
 </div>
-
 </main>
-
 <footer>
 <b>Maarifa Bure</b><br>
 Maktaba ya Vitabu vya Kikristo<br>
 © <span id="year"></span> Maarifa Bure
 </footer>
-
 <script>
-// BADILISHA HAPA TU: Weka link ya ghala lako la Supabase
-// Mfano wa link: https://xxxx.supabase.co/storage/v1/object/public/vitabu/jina-la-kitabu.pdf
-// Kila kitabu unachokipakia kwenye ghala, nakili link yake na uiweke hapa.
-
-const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co/storage/v1/object/public/vitabu/";
+// LINK YAKO HALISI - USIBADILISHE
+const SUPABASE_URL = "https://vhrzbtdjskazddvzixqo.supabase.co/storage/v1/object/public/vitabu/";
 
 const books = [
+// Kila mstari hapa = kitabu 1 ulichokipakia kwenye ghala.
+// file: lazima ifanane EXACT na jina lilivyo kwenye Supabase, pamoja na .pdf
+{title:"Jinsi ya Kusoma Ulimwengu wa Mungu",author:"Christian Training Online",category:"Masomo ya Biblia",description:"Mwongozo wa kujifunza Neno la Mungu.",file:"JINZI-YA-KUSOMA-ULIMWENGU-WA-MUNGU.pdf"},
+{title:"Table of the Lord",author:"Churches of God",category:"Masomo ya Biblia",description:"Somo kuhusu meza ya Bwana.",file:"Table_of_the_Lord.pdf"},
 {title:"Kusadikika",author:"Shaaban Robert",category:"Maisha ya Mkristo",description:"Kitabu cha kale cha Kiswahili kuhusu maisha na hekima.",file:"kusadikika.pdf"},
-{title:"Madhehebu na Dini Potofu",author:"Christian Training Online",category:"Imani na wokovu",description:"Mafundisho kuhusu madhehebu na dini mbalimbali.",file:"madhehebu-na-dini-potofu.pdf"},
-{title:"Kwa Nini Tunaamini",author:"Christian Training Online",category:"Imani na wokovu",description:"Mafundisho kuhusu msingi wa imani ya Kikristo.",file:"kwa-nini-tunaamini.pdf"},
-{title:"Kiumbe Kipya",author:"GraceTree Press",category:"Imani na wokovu",description:"Utambulisho wa Mkristo ndani ya Kristo.",file:"kiumbe-kipya.pdf"},
-{title:"The Practice of the Presence of God",author:"Brother Lawrence",category:"Maisha ya Mkristo",description:"Kuishi katika uwepo wa Mungu.",file:"practice-of-presence.pdf"},
 ];
-
 const $ = id => document.getElementById(id);
 const pageSize = 20;
 let page = 1;
-
 function render(){
 const q = $("search").value.toLowerCase().trim();
 const cat = $("category").value;
-const found = books.filter(b =>
-(b.title+" "+b.author+" "+b.category).toLowerCase().includes(q) &&
-(!cat || b.category === cat)
-);
+const found = books.filter(b => (b.title+" "+b.author+" "+b.category).toLowerCase().includes(q) && (!cat || b.category === cat));
 const total = Math.max(1,Math.ceil(found.length/pageSize));
 page = Math.min(page,total);
 const shown = found.slice((page-1)*pageSize,page*pageSize);
 $("count").textContent = `Vitabu ${found.length} kati ya ${books.length}`;
 $("empty").style.display = found.length ? "none" : "block";
-
 $("books").innerHTML = shown.map(b => `
 <article class="book">
 <div class="cover">✦</div>
@@ -138,25 +119,16 @@ $("books").innerHTML = shown.map(b => `
 <h3>${b.title}</h3>
 <div class="author">${b.author}</div>
 <p>${b.description}</p>
-<a class="btn" href="${SUPABASE_URL}${b.file}" download>
-⬇ PAKUA KITABU - PDF
-</a>
-<div class="small">Pakua moja kwa moja kutoka ghala letu. Hakuna kwenda sehemu nyingine.</div>
+<a class="btn" href="${SUPABASE_URL}${b.file}" download>⬇ PAKUA KITABU - PDF</a>
+<div class="small">Pakua moja kwa moja kutoka ghala letu.</div>
 </article>
 `).join("");
-
-$("pages").innerHTML = found.length ? `
-<button ${page===1?"disabled":""} onclick="move(-1)">Iliyotangulia</button>
-<span>Ukurasa ${page} / ${total}</span>
-<button ${page===total?"disabled":""} onclick="move(1)">Unaofuata</button>
-` : "";
+$("pages").innerHTML = found.length ? `<button ${page===1?"disabled":""} onclick="move(-1)">Iliyotangulia</button><span>Ukurasa ${page} / ${total}</span><button ${page===total?"disabled":""} onclick="move(1)">Unaofuata</button>` : "";
 }
 function move(step){ page+=step; render(); window.scrollTo({top:0,behavior:"smooth"}); }
 function copyNumber(){
 const n=$("mpesa").textContent;
-if(navigator.clipboard){
-navigator.clipboard.writeText(n).then(()=>$("copyMsg").textContent="Namba imenakiliwa.").catch(()=>$("copyMsg").textContent="Nakili namba: "+n);
-}else{ $("copyMsg").textContent="Nakili namba: "+n; }
+if(navigator.clipboard){ navigator.clipboard.writeText(n).then(()=>$("copyMsg").textContent="Namba imenakiliwa.").catch(()=>$("copyMsg").textContent="Nakili namba: "+n); } else { $("copyMsg").textContent="Nakili namba: "+n; }
 }
 $("search").addEventListener("input",()=>{page=1;render();});
 $("category").addEventListener("change",()=>{page=1;render();});
