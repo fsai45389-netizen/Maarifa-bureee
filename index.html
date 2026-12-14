@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="sw">
 <head>
@@ -6,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123b32">
 <title>Maarifa Bure | Maktaba ya Kikristo</title>
-
 <style>
 :root{--green:#123b32;--gold:#d6a84f;--bg:#f4f7f5}
 *{box-sizing:border-box}
@@ -19,7 +17,7 @@ main{width:min(1100px,92%);margin:28px auto}
 .donation{background:var(--green);color:white;text-align:center;padding:24px;border-radius:14px;margin:26px 0}
 .donation h2{color:var(--gold)}
 .number{font-size:28px;font-weight:bold;margin:12px}
-button,.btn{border:0;border-radius:7px;padding:11px 15px;background:var(--green);color:white;cursor:pointer;text-decoration:none;display:inline-block}
+button,.btn{border:0;border-radius:7px;padding:11px 15px;background:var(--green);color:white;cursor:pointer;text-decoration:none;display:inline-block;text-align:center;width:100%}
 .donation button{background:var(--gold);color:var(--green);font-weight:bold}
 .controls{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:22px 0}
 input,select{padding:14px;border:1px solid #d5ded8;border-radius:8px;font-size:15px;background:white;width:100%}
@@ -43,7 +41,6 @@ header h1{font-size:30px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -53,7 +50,6 @@ header h1{font-size:30px}
 </header>
 
 <main>
-
 <section class="intro">
 <h2>Karibu kwenye Maktaba Yetu</h2>
 <p>Tafuta kitabu kwa jina, mwandishi au mada.</p>
@@ -92,7 +88,7 @@ header h1{font-size:30px}
 
 <div class="notice">
 <b>TAARIFA:</b>
-Viungo vya vitabu vya kale vinaelekeza kwenye sehemu za kutafuta nakala. Hii haithibitishi kuwa kila nakala au tafsiri ni ya bure. Hakiki haki na masharti ya toleo kabla ya kupakua au kusambaza.
+Vitabu vyote hapa vinapakuliwa moja kwa moja kutoka kwenye ghala letu. Hakuna kwenda sehemu nyingine.
 </div>
 
 </main>
@@ -104,97 +100,20 @@ Maktaba ya Vitabu vya Kikristo<br>
 </footer>
 
 <script>
+// BADILISHA HAPA TU: Weka link ya ghala lako la Supabase
+// Mfano wa link: https://xxxx.supabase.co/storage/v1/object/public/vitabu/jina-la-kitabu.pdf
+// Kila kitabu unachokipakia kwenye ghala, nakili link yake na uiweke hapa.
 
-// ORODHA YA VITABU 80
-// Kuongeza kitabu: ongeza mstari mmoja ndani ya orodha hii.
+const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co/storage/v1/object/public/vitabu/";
 
 const books = [
-
-{title:"Madhehebu na Dini Potofu",author:"Christian Training Online",category:"Imani na wokovu",description:"Mafundisho kuhusu madhehebu na dini mbalimbali.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Mada ya Biblia",author:"Christian Training Online",category:"Masomo ya Biblia",description:"Mada mbalimbali za kujifunza Biblia.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Kwa Nini Tunaamini",author:"Christian Training Online",category:"Imani na wokovu",description:"Mafundisho kuhusu msingi wa imani ya Kikristo.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Kuzaliwa kwa Yesu",author:"Christian Training Online",category:"Masomo ya Biblia",description:"Somo kuhusu kuzaliwa kwa Yesu Kristo.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Kuhubiri na Kufundisha Neno la Mungu",author:"Christian Training Online",category:"Uongozi wa kanisa",description:"Mafundisho kuhusu kuhubiri na kufundisha.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Kuhubiri na Kufundisha Neno la Mungu: Ushauri kwa Wachungaji",author:"Christian Training Online",category:"Uongozi wa kanisa",description:"Mafundisho ya huduma ya kuhubiri.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Jinsi ya Kusoma Ulimwengu wa Mungu",author:"Christian Training Online",category:"Masomo ya Biblia",description:"Mwongozo wa kujifunza Neno la Mungu.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Ushauri wa Kibiblia",author:"Christian Training Online",category:"Maisha ya Mkristo",description:"Ushauri unaotegemea kanuni za Biblia.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Nini Mungu Anatarajia kwa Wachungaji",author:"Christian Training Online",category:"Uongozi wa kanisa",description:"Matarajio ya Mungu kwa wachungaji.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Ndoa na Utumishi",author:"Christian Training Online",category:"Ndoa na mahusiano",description:"Mafundisho kuhusu ndoa na huduma.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Masomo ya Uongozi Kutoka Katika Biblia",author:"Christian Training Online",category:"Uongozi wa kanisa",description:"Masomo ya uongozi kutoka Biblia.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Majukumu ya Mchungaji",author:"Christian Training Online",category:"Uongozi wa kanisa",description:"Majukumu ya mchungaji.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Kukua na Ufunzo",author:"Christian Training Online",category:"Maisha ya Mkristo",description:"Ukuaji wa kiroho na uanafunzi.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Yoshua: Ibada",author:"Christian Training Online",category:"Masomo ya Biblia",description:"Somo la Biblia kuhusu Yoshua.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Wanaume wa Agano la Kale",author:"Christian Training Online",category:"Masomo ya Biblia",description:"Mafunzo kutoka kwa wanaume wa Agano la Kale.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Vita vya Kiroho Katika Vitabu",author:"Christian Training Online",category:"Vita vya kiroho",description:"Mwongozo wa vita vya kiroho.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Vita vya Kiroho Katika Biblia",author:"Christian Training Online",category:"Vita vya kiroho",description:"Mafundisho ya vita vya kiroho.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Vitabu vya Agano Jipya",author:"Christian Training Online",category:"Masomo ya Biblia",description:"Utangulizi wa Agano Jipya.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Ushauri wa Paulo kwa Wachungaji",author:"Christian Training Online",category:"Uongozi wa kanisa",description:"Ushauri wa Paulo kwa viongozi.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Unabii wa Kibiblia",author:"Christian Training Online",category:"Masomo ya Biblia",description:"Mafundisho kuhusu unabii wa Biblia.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Muhtasari wa Biblia: Matendo hadi Ufunuo",author:"Christian Training Online",category:"Masomo ya Biblia",description:"Muhtasari wa Agano Jipya.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Muhtasari wa Biblia: Musa",author:"Christian Training Online",category:"Masomo ya Biblia",description:"Masomo kuhusu Musa.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Muhtasari wa Biblia: Maisha ya Yesu",author:"Christian Training Online",category:"Masomo ya Biblia",description:"Maisha na huduma ya Yesu Kristo.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Muhtasari wa Biblia",author:"Christian Training Online",category:"Masomo ya Biblia",description:"Mwongozo wa muhtasari wa Biblia.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Majukumu ya Mchungaji: Mwongozo wa Mafunzo",author:"Christian Training Online",category:"Uongozi wa kanisa",description:"Mwongozo wa mafunzo ya wachungaji.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Majina ya Roho Mtakatifu",author:"Christian Training Online",category:"Roho Mtakatifu",description:"Mafundisho kuhusu Roho Mtakatifu.",url:"https://www.christiantrainingonline.org/ministries/swahili-book-and-article-downloads-pdfs/"},
-{title:"Kuhusu Makanisa ya Mungu",author:"Churches of God",category:"Historia ya Kanisa",description:"Historia na mafundisho kuhusu Makanisa ya Mungu.",url:"https://churchesofgod.info/free-books/swahili/"},
-{title:"Uwe Hai Kwa Mungu",author:"Churches of God",category:"Maisha ya Mkristo",description:"Kuishi maisha yanayompendeza Mungu.",url:"https://churchesofgod.info/free-books/swahili/"},
-{title:"Ushauri Mzuri kwa Vijana wa Kikristo",author:"Churches of God",category:"Ndoa na mahusiano",description:"Ushauri wa kibiblia kwa vijana.",url:"https://churchesofgod.info/free-books/swahili/"},
-{title:"Kiumbe Kipya",author:"GraceTree Press",category:"Imani na wokovu",description:"Utambulisho wa Mkristo ndani ya Kristo.",url:"https://gracetreepress.com/sw/books/new-creation/"},
-
-{title:"The Practice of the Presence of God",author:"Brother Lawrence",category:"Maisha ya Mkristo",description:"Kuishi katika uwepo wa Mungu.",url:"https://archive.org/search?query=The%20Practice%20of%20the%20Presence%20of%20God"},
-{title:"The Imitation of Christ",author:"Thomas à Kempis",category:"Maisha ya Mkristo",description:"Kitabu cha kale kuhusu kumfuata Kristo.",url:"https://archive.org/search?query=The%20Imitation%20of%20Christ"},
-{title:"The Pilgrim's Progress",author:"John Bunyan",category:"Maisha ya Mkristo",description:"Safari ya kiroho ya Mkristo.",url:"https://archive.org/search?query=The%20Pilgrims%20Progress"},
-{title:"The Deeper Christian Life",author:"Andrew Murray",category:"Maisha ya Mkristo",description:"Ukuaji wa ndani wa kiroho.",url:"https://archive.org/search?query=The%20Deeper%20Christian%20Life"},
-{title:"Absolute Surrender",author:"Andrew Murray",category:"Maisha ya Mkristo",description:"Kujitoa kikamilifu kwa Mungu.",url:"https://archive.org/search?query=Absolute%20Surrender%20Andrew%20Murray"},
-{title:"The True Vine",author:"Andrew Murray",category:"Maisha ya Mkristo",description:"Kukaa ndani ya Kristo.",url:"https://archive.org/search?query=The%20True%20Vine%20Andrew%20Murray"},
-{title:"Humility",author:"Andrew Murray",category:"Maisha ya Mkristo",description:"Mafundisho kuhusu unyenyekevu.",url:"https://archive.org/search?query=Humility%20Andrew%20Murray"},
-{title:"Holiness",author:"J. C. Ryle",category:"Maisha ya Mkristo",description:"Mafundisho kuhusu utakatifu.",url:"https://archive.org/search?query=Holiness%20JC%20Ryle"},
-{title:"Practical Religion",author:"J. C. Ryle",category:"Maisha ya Mkristo",description:"Mafundisho ya vitendo ya Kikristo.",url:"https://archive.org/search?query=Practical%20Religion%20Ryle"},
-{title:"Power Through Prayer",author:"E. M. Bounds",category:"Maombi na kufunga",description:"Nguvu ya maombi.",url:"https://archive.org/search?query=Power%20Through%20Prayer"},
-{title:"The Necessity of Prayer",author:"E. M. Bounds",category:"Maombi na kufunga",description:"Umuhimu wa maombi.",url:"https://archive.org/search?query=The%20Necessity%20of%20Prayer"},
-{title:"The Reality of Prayer",author:"E. M. Bounds",category:"Maombi na kufunga",description:"Uhalisia wa maombi.",url:"https://archive.org/search?query=The%20Reality%20of%20Prayer"},
-{title:"The Weapon of Prayer",author:"E. M. Bounds",category:"Maombi na kufunga",description:"Maombi katika maisha ya kiroho.",url:"https://archive.org/search?query=The%20Weapon%20of%20Prayer"},
-{title:"The Essentials of Prayer",author:"E. M. Bounds",category:"Maombi na kufunga",description:"Misingi ya maombi.",url:"https://archive.org/search?query=The%20Essentials%20of%20Prayer"},
-{title:"With Christ in the School of Prayer",author:"Andrew Murray",category:"Maombi na kufunga",description:"Mafundisho ya Yesu kuhusu maombi.",url:"https://archive.org/search?query=With%20Christ%20in%20the%20School%20of%20Prayer"},
-{title:"Prevailing Prayer",author:"D. L. Moody",category:"Maombi na kufunga",description:"Maombi yenye bidii.",url:"https://archive.org/search?query=Prevailing%20Prayer%20Moody"},
-{title:"The School of Obedience",author:"Andrew Murray",category:"Maisha ya Mkristo",description:"Kujifunza utii kwa Mungu.",url:"https://archive.org/search?query=The%20School%20of%20Obedience"},
-{title:"The Prayer Life",author:"Andrew Murray",category:"Maombi na kufunga",description:"Mwongozo wa maisha ya maombi.",url:"https://archive.org/search?query=The%20Prayer%20Life%20Andrew%20Murray"},
-{title:"All of Grace",author:"Charles H. Spurgeon",category:"Imani na wokovu",description:"Neema ya Mungu katika wokovu.",url:"https://archive.org/search?query=All%20of%20Grace%20Spurgeon"},
-{title:"Faith's Checkbook",author:"Charles H. Spurgeon",category:"Imani na wokovu",description:"Tafakari kuhusu ahadi za Mungu.",url:"https://archive.org/search?query=Faiths%20Checkbook"},
-{title:"Morning and Evening",author:"Charles H. Spurgeon",category:"Maisha ya Mkristo",description:"Tafakari za asubuhi na jioni.",url:"https://archive.org/search?query=Morning%20and%20Evening%20Spurgeon"},
-{title:"The Saint's Everlasting Rest",author:"Richard Baxter",category:"Maisha ya Mkristo",description:"Tumaini la uzima wa milele.",url:"https://archive.org/search?query=The%20Saints%20Everlasting%20Rest"},
-{title:"Grace Abounding to the Chief of Sinners",author:"John Bunyan",category:"Imani na wokovu",description:"Neema ya Mungu katika maisha ya Bunyan.",url:"https://archive.org/search?query=Grace%20Abounding%20Bunyan"},
-{title:"The Holy War",author:"John Bunyan",category:"Vita vya kiroho",description:"Mfano wa mapambano ya kiroho.",url:"https://archive.org/search?query=The%20Holy%20War%20John%20Bunyan"},
-{title:"The Christian in Complete Armour",author:"William Gurnall",category:"Vita vya kiroho",description:"Mafundisho kuhusu silaha za Mungu.",url:"https://archive.org/search?query=The%20Christian%20in%20Complete%20Armour"},
-{title:"Religious Affections",author:"Jonathan Edwards",category:"Maisha ya Mkristo",description:"Uchunguzi wa maisha ya imani.",url:"https://archive.org/search?query=Religious%20Affections"},
-{title:"The Life and Diary of David Brainerd",author:"Jonathan Edwards",category:"Historia ya Kanisa",description:"Maisha ya mmisionari David Brainerd.",url:"https://archive.org/search?query=Life%20Diary%20David%20Brainerd"},
-{title:"The Treasury of David",author:"Charles H. Spurgeon",category:"Masomo ya Biblia",description:"Maelezo na tafakari za Zaburi.",url:"https://archive.org/search?query=Treasury%20of%20David"},
-{title:"Commentary on the Whole Bible",author:"Matthew Henry",category:"Masomo ya Biblia",description:"Maelezo ya vitabu vya Biblia.",url:"https://archive.org/search?query=Matthew%20Henry%20Commentary"},
-{title:"Exposition of the Entire Bible",author:"John Gill",category:"Masomo ya Biblia",description:"Ufafanuzi wa Biblia.",url:"https://archive.org/search?query=John%20Gill%20Bible%20Exposition"},
-{title:"The Training of the Twelve",author:"A. B. Bruce",category:"Uongozi wa kanisa",description:"Yesu kuwafundisha wanafunzi wake.",url:"https://archive.org/search?query=The%20Training%20of%20the%20Twelve"},
-{title:"The Life and Times of Jesus the Messiah",author:"Alfred Edersheim",category:"Masomo ya Biblia",description:"Utafiti kuhusu maisha ya Yesu.",url:"https://archive.org/search?query=Life%20and%20Times%20of%20Jesus%20Messiah"},
-{title:"The Temple: Its Ministry and Services",author:"Alfred Edersheim",category:"Masomo ya Biblia",description:"Historia ya hekalu na huduma zake.",url:"https://archive.org/search?query=The%20Temple%20Edersheim"},
-{title:"The Reformed Pastor",author:"Richard Baxter",category:"Uongozi wa kanisa",description:"Wajibu wa mchungaji.",url:"https://archive.org/search?query=The%20Reformed%20Pastor"},
-{title:"A Serious Call to a Devout and Holy Life",author:"William Law",category:"Maisha ya Mkristo",description:"Wito wa kuishi maisha ya utakatifu.",url:"https://archive.org/search?query=A%20Serious%20Call%20William%20Law"},
-{title:"Confessions",author:"Augustine of Hippo",category:"Historia ya Kanisa",description:"Maisha na safari ya imani ya Augustine.",url:"https://archive.org/search?query=Confessions%20Augustine"},
-{title:"The City of God",author:"Augustine of Hippo",category:"Historia ya Kanisa",description:"Kazi ya kale ya teolojia ya Kikristo.",url:"https://archive.org/search?query=The%20City%20of%20God%20Augustine"},
-{title:"The Didache",author:"Early Church",category:"Historia ya Kanisa",description:"Maandishi ya kale ya kanisa.",url:"https://archive.org/search?query=The%20Didache"},
-{title:"Ecclesiastical History",author:"Eusebius",category:"Historia ya Kanisa",description:"Historia ya kanisa la mwanzo.",url:"https://archive.org/search?query=Ecclesiastical%20History%20Eusebius"},
-{title:"The Martyrdom of Polycarp",author:"Early Church",category:"Historia ya Kanisa",description:"Ushuhuda wa Polycarp.",url:"https://archive.org/search?query=Martyrdom%20of%20Polycarp"},
-{title:"Foxe's Book of Martyrs",author:"John Foxe",category:"Historia ya Kanisa",description:"Historia ya mateso ya Wakristo.",url:"https://archive.org/search?query=Foxes%20Book%20of%20Martyrs"},
-{title:"The Apology",author:"Justin Martyr",category:"Historia ya Kanisa",description:"Utetezi wa imani ya Kikristo.",url:"https://archive.org/search?query=Justin%20Martyr%20Apology"},
-{title:"On the Incarnation",author:"Athanasius",category:"Imani na wokovu",description:"Mafundisho kuhusu Kristo kufanyika mwili.",url:"https://archive.org/search?query=On%20the%20Incarnation%20Athanasius"},
-{title:"The Rule of Saint Benedict",author:"Benedict of Nursia",category:"Maisha ya Mkristo",description:"Mwongozo wa kale wa maisha ya kiroho.",url:"https://archive.org/search?query=Rule%20of%20Saint%20Benedict"},
-{title:"The Interior Castle",author:"Teresa of Ávila",category:"Maisha ya Mkristo",description:"Safari ya ndani ya kiroho.",url:"https://archive.org/search?query=The%20Interior%20Castle%20Teresa"},
-{title:"The Practice of Piety",author:"Lewis Bayly",category:"Maisha ya Mkristo",description:"Mwongozo wa ibada na maisha ya Kikristo.",url:"https://archive.org/search?query=The%20Practice%20of%20Piety"},
-{title:"The Overcoming Life",author:"D. L. Moody",category:"Maisha ya Mkristo",description:"Maisha ya ushindi wa kiroho.",url:"https://archive.org/search?query=The%20Overcoming%20Life%20Moody"},
-{title:"The Life of God in the Soul of Man",author:"Henry Scougal",category:"Maisha ya Mkristo",description:"Maisha ya Mungu ndani ya mwanadamu.",url:"https://archive.org/search?query=The%20Life%20of%20God%20in%20the%20Soul%20of%20Man"},
-{title:"The Almost Christian",author:"Matthew Mead",category:"Imani na wokovu",description:"Tofauti ya imani ya nje na ya kweli.",url:"https://archive.org/search?query=The%20Almost%20Christian%20Matthew%20Mead"},
-{title:"The Christian's Secret of a Happy Life",author:"Hannah Whitall Smith",category:"Maisha ya Mkristo",description:"Maisha ya imani na kumtegemea Mungu.",url:"https://archive.org/search?query=The%20Christians%20Secret%20of%20a%20Happy%20Life"}
-
+{title:"Kusadikika",author:"Shaaban Robert",category:"Maisha ya Mkristo",description:"Kitabu cha kale cha Kiswahili kuhusu maisha na hekima.",file:"kusadikika.pdf"},
+{title:"Madhehebu na Dini Potofu",author:"Christian Training Online",category:"Imani na wokovu",description:"Mafundisho kuhusu madhehebu na dini mbalimbali.",file:"madhehebu-na-dini-potofu.pdf"},
+{title:"Kwa Nini Tunaamini",author:"Christian Training Online",category:"Imani na wokovu",description:"Mafundisho kuhusu msingi wa imani ya Kikristo.",file:"kwa-nini-tunaamini.pdf"},
+{title:"Kiumbe Kipya",author:"GraceTree Press",category:"Imani na wokovu",description:"Utambulisho wa Mkristo ndani ya Kristo.",file:"kiumbe-kipya.pdf"},
+{title:"The Practice of the Presence of God",author:"Brother Lawrence",category:"Maisha ya Mkristo",description:"Kuishi katika uwepo wa Mungu.",file:"practice-of-presence.pdf"},
 ];
 
-// MFUMO WA KUONYESHA VITABU
 const $ = id => document.getElementById(id);
 const pageSize = 20;
 let page = 1;
@@ -202,17 +121,13 @@ let page = 1;
 function render(){
 const q = $("search").value.toLowerCase().trim();
 const cat = $("category").value;
-
 const found = books.filter(b =>
 (b.title+" "+b.author+" "+b.category).toLowerCase().includes(q) &&
 (!cat || b.category === cat)
 );
-
 const total = Math.max(1,Math.ceil(found.length/pageSize));
 page = Math.min(page,total);
-
 const shown = found.slice((page-1)*pageSize,page*pageSize);
-
 $("count").textContent = `Vitabu ${found.length} kati ya ${books.length}`;
 $("empty").style.display = found.length ? "none" : "block";
 
@@ -223,10 +138,10 @@ $("books").innerHTML = shown.map(b => `
 <h3>${b.title}</h3>
 <div class="author">${b.author}</div>
 <p>${b.description}</p>
-<a class="btn" href="${b.url}" target="_blank" rel="noopener">
-Fungua kitabu / chanzo
+<a class="btn" href="${SUPABASE_URL}${b.file}" download>
+⬇ PAKUA KITABU - PDF
 </a>
-<div class="small">Upatikanaji hutegemea chanzo na haki za toleo.</div>
+<div class="small">Pakua moja kwa moja kutoka ghala letu. Hakuna kwenda sehemu nyingine.</div>
 </article>
 `).join("");
 
@@ -236,37 +151,17 @@ $("pages").innerHTML = found.length ? `
 <button ${page===total?"disabled":""} onclick="move(1)">Unaofuata</button>
 ` : "";
 }
-
-function move(step){
-page+=step;
-render();
-window.scrollTo({top:0,behavior:"smooth"});
-}
-
+function move(step){ page+=step; render(); window.scrollTo({top:0,behavior:"smooth"}); }
 function copyNumber(){
 const n=$("mpesa").textContent;
 if(navigator.clipboard){
-navigator.clipboard.writeText(n)
-.then(()=>$("copyMsg").textContent="Namba imenakiliwa.")
-.catch(()=>$("copyMsg").textContent="Nakili namba: "+n);
-}else{
-$("copyMsg").textContent="Nakili namba: "+n;
+navigator.clipboard.writeText(n).then(()=>$("copyMsg").textContent="Namba imenakiliwa.").catch(()=>$("copyMsg").textContent="Nakili namba: "+n);
+}else{ $("copyMsg").textContent="Nakili namba: "+n; }
 }
-}
-
-$("search").addEventListener("input",()=>{
-page=1;
-render();
-});
-
-$("category").addEventListener("change",()=>{
-page=1;
-render();
-});
-
+$("search").addEventListener("input",()=>{page=1;render();});
+$("category").addEventListener("change",()=>{page=1;render();});
 $("year").textContent=new Date().getFullYear();
 render();
-
 </script>
 </body>
 </html>
