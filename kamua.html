@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kamua Kitabu - Ghala Langu</title>
+<style>
+  body{font-family:Arial; background:#f5f5f5; padding:20px; text-align:center;}
+  .box{background:white; padding:20px; border-radius:12px; max-width:450px; margin:auto; box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+  h2{color:#111;}
+  button{background:#16a34a; color:white; border:none; padding:12px 20px; border-radius:8px; font-size:16px; width:100%; margin-top:10px;}
+  #result{margin-top:15px; font-size:14px;}
+  input{margin-top:10px;}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>📚 Kamua Kitabu Chako</h2>
+  <p>Chagua PDF, mfumo utakikamua kutoka MB kubwa mpaka MB ndogo kama Ocean PDF.</p>
+
+  <input type="file" id="pdfFile" accept=".pdf">
+  <p id="kabla"></p>
+
+  <button onclick="kamua()">KAMUA SASA</button>
+
+  <div id="result"></div>
+  <a id="downloadLink" style="display:none;"><button>PAKUA KILICHOKAMULIWA</button></a>
+</div>
+
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script>
+let fileBytes;
+
+document.getElementById('pdfFile').addEventListener('change', async (e)=>{
+  let file = e.target.files[0];
+  if(!file) return;
+  fileBytes = await file.arrayBuffer();
+  document.getElementById('kabla').innerText = "Ukubwa wa mwanzo: " + (file.size / 1024 / 1024).toFixed(2) + " MB";
+});
+
+async function kamua(){
+  if(!fileBytes){
+    alert("Chagua kitabu kwanza!");
+    return;
+  }
+  document.getElementById('result').innerText = "Inakamua... subiri kidogo...";
+
+  const { PDFDocument } = PDFLib;
+  const pdfDoc = await PDFDocument.load(fileBytes);
+  
+  // Hii ndio siri ya kukamua: tunaokoa upya bila data zisizohitajika
+  const compressedBytes = await pdfDoc.save({ useObjectStreams: true, addDefaultPage: false });
+  
+  let blob = new Blob([compressedBytes], {type: 'application/pdf'});
+  let url = URL.createObjectURL(blob);
+  
+  document.getElementById('result').innerHTML = 
+    "Imemaliza! <br> Ukubwa mpya: " + (blob.size / 1024 / 1024).toFixed(2) + " MB" +
+    "<br>Umeokoa: " + (100 - (blob.size / fileBytes.byteLength * 100)).toFixed(0) + "%";
+  
+  let link = document.getElementById('downloadLink');
+  link.href = url;
+  link.download = "kitabu-kilichokamuliwa.pdf";
+  link.style.display = "block";
+}
+</script>
+
+</body>
+</html>
