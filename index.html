@@ -86,6 +86,7 @@ const SUPABASE_KEY = "sb_publishable_1WUBPtDEnSRV2GK6Nk7E8g_DjKWWEYd";
 const BUCKET = "vitabu";
 
 let books = [];
+let filtered = [];
 const $ = id => document.getElementById(id);
 const pageSize = 20;
 let page = 1;
@@ -93,6 +94,13 @@ let page = 1;
 function niceName(filename){
   let n = filename.replace(/\.pdf$/i,"").replace(/[-_]+/g," ").trim();
   return n.split(" ").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+}
+
+function copyNumber(){
+  const num = $("mpesa").textContent.trim();
+  navigator.clipboard.writeText(num).then(()=>{
+    $("copyMsg").textContent = "Namba imekopiwa!";
+  }).catch(()=>{ $("copyMsg").textContent = num; });
 }
 
 async function loadBooks(){
@@ -107,14 +115,68 @@ async function loadBooks(){
       body: JSON.stringify({ prefix: "", limit: 100, offset: 0, sortBy: { column: "created_at", order: "desc" } })
     });
     const data = await res.json();
-    books = (data || []).filter(f => f.name && f.name.toLowerCase().endsWith(".pdf")).map(f => ({
+    if(!Array.isArray(data)){
+      $("count").textContent = "Imeshindwa kupakia vitabu. Angalia Policy kwenye Supabase.";
+      return;
+    }
+    books = data.filter(f => f.name && f.name.toLowerCase().endsWith(".pdf")).map(f => ({
       title: niceName(f.name),
       author: "Maarifa Bure",
       category: "Maisha ya Mkristo",
       description: "Pakua kitabu hiki moja kwa moja kutoka ghala letu.",
       file: f.name,
-      size: f.metadata ? (f.metadata.size/1024/1024).toFixed(1)+" MB" : ""
+      size: f.metadata && f.metadata.size ? (f.metadata.size/1024/1024).toFixed(1)+" MB" : ""
     }));
-    render();
+    applyFilter();
   } catch(e){
-    $("count").textContent = "Imeshindwa kupakia.
+    $("count").textContent = "Imeshindwa kupakia. Angalia mtandao na ujaribu tena.";
+  }
+}
+
+function applyFilter(){
+  const q = $("search").value.toLowerCase().trim();
+  const cat = $("category").value;
+  filtered = books.filter(b => {
+    const okQ = !q || b.title.toLowerCase().includes(q);
+    const okC = !cat || b.category === cat;
+    return okQ && okC;
+  });
+  page = 1;
+  render();
+}
+
+function render(){
+  const total = filtered.length;
+  $("count").textContent = total === 0 ? "Hakuna kitabu kilichopatikana." : `Vitabu ${total} vimepatikana`;
+  $("empty").style.display = total === 0 ? "block" : "none";
+  const start = (page - 1) * pageSize;
+  const items = filtered.slice(start, start + pageSize);
+  $("books").innerHTML = items.map(b => `
+    <div class="book">
+      <div class="cover">📖</div>
+      <div class="tag">${b.category}</div>
+      <h3>${b.title}</h3>
+      <div class="author">Na ${b.author}</div>
+      <p>${b.description}</p>
+      <div class="small">${b.size ? "Ukubwa: " + b.size : ""}</div>
+      <a class="btn" href="${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${encodeURIComponent(b.file)}" target="_blank" rel="noopener">Pakua Kitabu</a>
+    </div>
+  `).join("");
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  $("pages").innerHTML = totalPages > 1 ? `<button onclick="changePage(-1)">← Nyuma</button><span>Ukurasa ${page} / ${totalPages}</span><button onclick="changePage(1)">Mbele →</button>` : "";
+}
+
+function changePage(d){
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  page = Math.min(Math.max(1, page + d), totalPages);
+  render();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+$("search").addEventListener("input", applyFilter);
+$("category").addEventListener("change", applyFilter);
+$("year").textContent = new Date().getFullYear();
+loadBooks();
+</script>
+</body>
+</html>
