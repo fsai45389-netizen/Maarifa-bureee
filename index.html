@@ -3,105 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123b32">
 <title>Maarifa Bure | Maktaba ya Kikristo</title>
 <style>
 :root{--green:#123b32;--gold:#d6a84f;--bg:#f4f7f5}
-*{box-sizing:border-box}
-body{margin:0;font:16px Arial,sans-serif;background:var(--bg);color:#26372f}
-header{background:linear-gradient(135deg,#102f29,#23634d);color:white;text-align:center;padding:42px 16px}
-header h1{margin:8px;font-size:38px}
-header p{line-height:1.6;max-width:650px;margin:auto}
-main{width:min(1100px,92%);margin:28px auto}
-.intro{text-align:center}
-.donation{background:var(--green);color:white;text-align:center;padding:24px;border-radius:14px;margin:26px 0}
-.donation h2{color:var(--gold)}
-.number{font-size:28px;font-weight:bold;margin:12px}
-button,.btn{border:0;border-radius:7px;padding:11px 15px;background:var(--green);color:white;cursor:pointer;text-decoration:none;display:inline-block;text-align:center;width:100%}
-.btn-gold{background:var(--gold);color:var(--green);font-weight:bold}
-.btn-outline{background:white;color:var(--green);border:2px solid var(--green)}
+*{box-sizing:border-box}body{margin:0;font:16px Arial,sans-serif;background:var(--bg);color:#26372f}
+header{background:linear-gradient(135deg,#102f29,#23634d);color:#fff;text-align:center;padding:42px 16px}
+header h1{margin:8px;font-size:38px}header p{line-height:1.6;max-width:650px;margin:auto}
+main{width:min(1100px,92%);margin:28px auto}.intro{text-align:center}
+.donation{background:var(--green);color:#fff;text-align:center;padding:24px;border-radius:14px;margin:26px 0}
+.donation h2{color:var(--gold)}.number{font-size:28px;font-weight:bold;margin:12px}
+button,.btn{border:0;border-radius:7px;padding:11px 15px;background:var(--green);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;text-align:center;width:100%}
+.btn-gold{background:var(--gold);color:var(--green);font-weight:bold}.btn-outline{background:#fff;color:var(--green);border:2px solid var(--green)}
 .donation button{background:var(--gold);color:var(--green);font-weight:bold}
 .controls{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:22px 0}
-input,select{padding:14px;border:1px solid #d5ded8;border-radius:8px;font-size:15px;background:white;width:100%}
+input,select{padding:14px;border:1px solid #d5ded8;border-radius:8px;font-size:15px;background:#fff;width:100%}
 #count{color:#68776e;font-size:14px;margin:14px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.book{background:white;padding:17px;border-radius:11px;border:1px solid #e3eae5;display:flex;flex-direction:column;box-shadow:0 3px 12px #0000000a}
+.book{background:#fff;padding:17px;border-radius:11px;border:1px solid #e3eae5;display:flex;flex-direction:column}
 .cover{height:105px;border-radius:8px;background:linear-gradient(135deg,#123b32,#34775b);display:grid;place-items:center;color:var(--gold);font-size:30px;font-weight:bold;margin-bottom:13px}
 .tag{font-size:11px;text-transform:uppercase;color:#98702d;font-weight:bold}
-h3{color:var(--green);font-size:18px;margin:8px 0}
-.author{font-size:12px;color:#7b8981}
-.book p{font-size:14px;line-height:1.5;flex:1;color:#59675f}
-.small{font-size:11px;color:#8a958e;line-height:1.4;margin-top:10px}
-.book .btn{margin-top:8px}
-#empty{text-align:center;padding:25px;display:none}
-.pages{display:flex;justify-content:center;align-items:center;gap:14px;margin:26px;flex-wrap:wrap}
+h3{color:var(--green);font-size:18px;margin:8px 0}.author{font-size:12px;color:#7b8981}
+.book p{font-size:14px;line-height:1.5;flex:1;color:#59675f}.small{font-size:11px;color:#8a958e;margin-top:10px}.book .btn{margin-top:8px}
+#empty{text-align:center;padding:25px;display:none}.pages{display:flex;justify-content:center;gap:14px;margin:26px;flex-wrap:wrap}
 .notice{background:#e8f0ea;border-left:4px solid var(--gold);padding:14px;line-height:1.6;font-size:13px;margin:28px 0}
-footer{background:var(--green);color:white;text-align:center;padding:24px;font-size:13px;line-height:1.8}
-/* Soma Online Modal */
+footer{background:var(--green);color:#fff;text-align:center;padding:24px;font-size:13px;line-height:1.8}
 #readerModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;padding:12px}
-#readerBox{background:white;border-radius:12px;max-width:900px;margin:auto;height:95vh;display:flex;flex-direction:column;overflow:hidden}
-#readerHead{background:var(--green);color:white;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-#readerHead b{font-size:15px}
+#readerBox{background:#fff;border-radius:12px;max-width:900px;margin:auto;height:95vh;display:flex;flex-direction:column;overflow:hidden}
+#readerHead{background:var(--green);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 #readerHead button{width:auto;background:var(--gold);color:var(--green);padding:8px 12px}
-#readerFrame{flex:1;width:100%;border:0;background:#eee}
-#readerNote{padding:12px;text-align:center;font-size:14px;line-height:1.6}
+#readerFrame{flex:1;width:100%;border:0;background:#eee}#readerNote{padding:12px;text-align:center;font-size:14px;line-height:1.6}
 @media(max-width:600px){header h1{font-size:30px}.controls{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
-<div style="color:#e2bd69;font-size:12px;letter-spacing:2px">MAKTABA YA ELIMU YA KIKRISTO</div>
-<h1>Maarifa Bure</h1>
-<p>Jifunze Neno la Mungu, ongeza maarifa na jenga maisha yako ya kiroho kupitia vitabu.</p>
-</header>
+<header><div style="color:#e2bd69;font-size:12px;letter-spacing:2px">MAKTABA YA ELIMU YA KIKRISTO</div><h1>Maarifa Bure</h1><p>Jifunze Neno la Mungu, ongeza maarifa na jenga maisha yako ya kiroho kupitia vitabu.</p></header>
 <main>
-<section class="intro">
-<h2>Karibu kwenye Maktaba Yetu</h2>
-<p>Tafuta kitabu kwa jina. Unaweza kusoma online au kupakua.</p>
-</section>
-<section class="donation">
-<h2>❤️ Saidia Maarifa Bure</h2>
-<p>Mchango wako wa hiari unasaidia kuendeleza maktaba hii.</p>
-<h3 style="color:white">Vodacom M-Pesa</h3>
-<div class="number" id="mpesa">0755593669</div>
-<p>Jina la mpokeaji: <b>Frank John Sai</b></p>
-<button onclick="copyNumber()">Nakili namba ya M-Pesa</button>
-<p id="copyMsg" aria-live="polite"></p>
-</section>
-<div class="controls">
-<input id="search" type="search" placeholder="Tafuta kitabu...">
-<select id="category">
-<option value="">Makundi yote</option>
-<option>Maisha ya Mkristo</option>
-<option>Maombi na kufunga</option>
-<option>Roho Mtakatifu</option>
-<option>Imani na wokovu</option>
-<option>Vita vya kiroho</option>
-<option>Uongozi wa kanisa</option>
-<option>Ndoa na mahusiano</option>
-<option>Historia ya Kanisa</option>
-<option>Masomo ya Biblia</option>
-</select>
-</div>
-<div id="count">Inapakia vitabu kutoka ghala...</div>
-<section class="grid" id="books"></section>
-<div id="empty">Hakuna kitabu kilichopatikana. Pakia kitabu kwenye ghala kwanza.</div>
-<div class="pages" id="pages"></div>
-<div class="notice"><b>TAARIFA:</b> Vitabu vyote hapa vinapakuliwa moja kwa moja kutoka kwenye ghala letu. Ukipakia kitabu kipya, kinajitokeza hapa chenyewe. Unaweza kusoma PDF online, EPUB pakua na usome na app ya kusoma vitabu.</div>
-</main>
-<footer><b>Maarifa Bure</b><br>Maktaba ya Vitabu vya Kikristo<br>© <span id="year"></span> Maarifa Bure</footer>
-
-<!-- MODAL YA KUSOMA ONLINE -->
-<div id="readerModal">
-  <div id="readerBox">
-    <div id="readerHead">
-      <b id="readerTitle">Kusoma Kitabu</b>
-      <button onclick="closeReader()">✕ Funga</button>
-    </div>
-    <iframe id="readerFrame"></iframe>
-    <div id="readerNote"></div>
-  </div>
-</div>
-
-<script>
-const SUPABASE_URL = "https://vhrzbtdjskazddvzixqo.sup
+<section class="intro"><h2>Karibu kwenye Maktaba Yetu</h2><p>Tafuta kitabu kwa jina. Unaweza kusoma online au kupakua.</p></section>
+<section class="donation"><h2>❤️ Saidia Maarifa Bure</h2><p>Mchango wako wa hiari unasaidia kuendeleza maktaba hii.</p><h3 style="color:white">Vodacom M-Pesa</h3><div class="number"
