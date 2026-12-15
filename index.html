@@ -3,40 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maarifa Bure | Maktaba ya Kikristo</title>
+<title>Maarifa Bure</title>
 <style>
-:root{--green:#123b32;--gold:#d6a84f;--bg:#f4f7f5}
-*{box-sizing:border-box}body{margin:0;font:16px Arial,sans-serif;background:var(--bg);color:#26372f}
-header{background:linear-gradient(135deg,#102f29,#23634d);color:#fff;text-align:center;padding:42px 16px}
-header h1{margin:8px;font-size:38px}header p{line-height:1.6;max-width:650px;margin:auto}
-main{width:min(1100px,92%);margin:28px auto}.intro{text-align:center}
-.donation{background:var(--green);color:#fff;text-align:center;padding:24px;border-radius:14px;margin:26px 0}
-.donation h2{color:var(--gold)}.number{font-size:28px;font-weight:bold;margin:12px}
-button,.btn{border:0;border-radius:7px;padding:11px 15px;background:var(--green);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;text-align:center;width:100%}
-.btn-gold{background:var(--gold);color:var(--green);font-weight:bold}.btn-outline{background:#fff;color:var(--green);border:2px solid var(--green)}
-.donation button{background:var(--gold);color:var(--green);font-weight:bold}
-.controls{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:22px 0}
-input,select{padding:14px;border:1px solid #d5ded8;border-radius:8px;font-size:15px;background:#fff;width:100%}
-#count{color:#68776e;font-size:14px;margin:14px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.book{background:#fff;padding:17px;border-radius:11px;border:1px solid #e3eae5;display:flex;flex-direction:column}
-.cover{height:105px;border-radius:8px;background:linear-gradient(135deg,#123b32,#34775b);display:grid;place-items:center;color:var(--gold);font-size:30px;font-weight:bold;margin-bottom:13px}
-.tag{font-size:11px;text-transform:uppercase;color:#98702d;font-weight:bold}
-h3{color:var(--green);font-size:18px;margin:8px 0}.author{font-size:12px;color:#7b8981}
-.book p{font-size:14px;line-height:1.5;flex:1;color:#59675f}.small{font-size:11px;color:#8a958e;margin-top:10px}.book .btn{margin-top:8px}
-#empty{text-align:center;padding:25px;display:none}.pages{display:flex;justify-content:center;gap:14px;margin:26px;flex-wrap:wrap}
-.notice{background:#e8f0ea;border-left:4px solid var(--gold);padding:14px;line-height:1.6;font-size:13px;margin:28px 0}
-footer{background:var(--green);color:#fff;text-align:center;padding:24px;font-size:13px;line-height:1.8}
-#readerModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;padding:12px}
-#readerBox{background:#fff;border-radius:12px;max-width:900px;margin:auto;height:95vh;display:flex;flex-direction:column;overflow:hidden}
-#readerHead{background:var(--green);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-#readerHead button{width:auto;background:var(--gold);color:var(--green);padding:8px 12px}
-#readerFrame{flex:1;width:100%;border:0;background:#eee}#readerNote{padding:12px;text-align:center;font-size:14px;line-height:1.6}
-@media(max-width:600px){header h1{font-size:30px}.controls{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+body{margin:0;font:16px Arial;background:#f4f7f5;color:#26372f}
+header{background:#123b32;color:#fff;text-align:center;padding:40px 16px}
+header h1{font-size:36px}main{width:min(900px,92%);margin:20px auto}
+.donation{background:#123b32;color:#fff;text-align:center;padding:20px;border-radius:12px}
+.donation h2{color:#d6a84f}.number{font-size:26px;font-weight:bold}
+button,.btn{border:0;border-radius:7px;padding:12px;background:#123b32;color:#fff;width:100%;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn-gold{background:#d6a84f;color:#123b32;font-weight:bold}
+.btn-out{background:#fff;color:#123b32;border:2px solid #123b32}
+input{padding:14px;width:100%;border:1px solid #ddd;border-radius:8px;margin:15px 0}
+#count{color:#666;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.book{background:#fff;padding:16px;border-radius:10px;border:1px solid #e3eae5}
+.cover{height:90px;background:#123b32;color:#d6a84f;display:grid;place-items:center;font-size:28px;border-radius:8px}
+.book .btn{margin-top:8px}
+#reader{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);padding:10px;z-index:99}
+#rbox{background:#fff;height:95vh;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+#rhead{background:#123b32;color:#fff;padding:12px;display:flex;justify-content:space-between}
+#rhead button{width:auto;background:#d6a84f;color:#123b32}
+iframe{flex:1;border:0}
 </style>
 </head>
 <body>
-<header><div style="color:#e2bd69;font-size:12px;letter-spacing:2px">MAKTABA YA ELIMU YA KIKRISTO</div><h1>Maarifa Bure</h1><p>Jifunze Neno la Mungu, ongeza maarifa na jenga maisha yako ya kiroho kupitia vitabu.</p></header>
+<header><div style="color:#e2bd69;letter-spacing:2px;font-size:12px">MAKTABA YA ELIMU YA KIKRISTO</div><h1>Maarifa Bure</h1><p>Jifunze Neno la Mungu, ongeza maarifa na jenga maisha yako ya kiroho kupitia vitabu.</p></header>
 <main>
-<section class="intro"><h2>Karibu kwenye Maktaba Yetu</h2><p>Tafuta kitabu kwa jina. Unaweza kusoma online au kupakua.</p></section>
-<section class="donation"><h2>❤️ Saidia Maarifa Bure</h2><p>Mchango wako wa hiari unasaidia kuendeleza maktaba hii.</p><h3 style="color:white">Vodacom M-Pesa</h3><div class="number"
+<h2 style="text-align:center">Karibu kwenye Maktaba Yetu</h2>
+<p style="text-align:center">Tafuta kitabu kwa jina. Unaweza kusoma online au kupakua.</p>
+<section class="donation"><h2>❤️ Saidia Maarifa Bure</h2><p>Mchango wako wa hiari unasaidia kuendeleza maktaba hii.</p><h3>Vodacom M-Pesa</h3><div class="number" id="mpesa">0755593669</div><p>Jina: <b>Frank John Sai</b></p><button style="background:#d6a84f;color:#123b32;font-weight:bold" onclick="copyNumber()">Nakili namba ya M-Pesa</button><p id="copyMsg"></p></section>
+<input id="search" placeholder="Tafuta kitabu..." oninput="render()">
+<div id="count"></div>
+<section class="grid" id="books"></section>
+<div style="background:#e8f0ea;border-left:4px solid #d6a84f;padding:14px;margin:20px 0;font-size:13px"><b>TAARIFA:</b> Unaweza kusoma PDF online, EPUB pakua na usome na app ya kusoma vitabu.</div>
+</main>
+<footer style="background:#123b32;color:#fff;text-align:center;padding:20px"><b>Maarifa Bure</b><br>Maktaba ya Vitabu vya Kikristo<br>© 2026 Maarifa Bure</footer>
+<div id="reader"><div id="rbox"><div id="rhead"><b id="rtitle"></b><button onclick="closeR()">✕ Funga</button></div><iframe id="rframe"></iframe><div id="rnote" style="padding:12px;text-align:center"></div></div></div>
+<script>
+const BASE="https://vhrzbtdjskazddvzixqo.supabase.co/storage/v1/object/public/vitabu/";
+let books=[
+{title:"Biblia Muhtasari",file:"biblia-muhtasari.pdf",type:"PDF"},
+{title:"Kusoma Ulimwengu",file:"kusoma-ulimwengu.pdf",type:"PDF"}
+];
+function copyNumber(){let n=document.getElementById("mpesa").innerText;navigator.clipboard.writeText(n).then(()=>{document.getElementById("copyMsg").innerText="Namba imekopiwa!";});}
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=books.filter(b=>b.title.toLowerCase().includes(q));
+document.getElementById("count").innerText="Vitabu "+list.length+" vimepatikana";
+document.getElementById("books").innerHTML=list.map((b,i)=>`<div class="book"><div class="cover">📖</div><p style="color:#98702d;font-size:11px;font-weight:bold">${b.type}</p><h3>${b.title}</h3><p>Na Maarifa Bure</p><p style="font-size:14px;color:#666">Soma online au pakua kitabu hiki.</p><button class="btn btn-gold" onclick="openR(${books.indexOf(b)})">📖 Soma Online</button><a class="btn btn-out" href="${BASE+encodeURIComponent(b.file)}" target="_blank">⬇️ Pakua Kitabu</a></div>`).join("");
+}
+function openR(i){let b=books[i];document.getElementById("rtitle").innerText=b.title;document.getElementById("reader").style.display="block";
+if(b.type==="PDF"){document.getElementById("rframe").style.display="block";document.getElementById("rframe").src=BASE+encodeURIComponent(b.file);document.getElementById("rnote").innerHTML="Unasoma <b>"+b.title+"</b> online.";}
+else{document.getElementById("rframe").style.display="none";document.getElementById("rnote").innerHTML="EPUB - Pakua kwanza halafu fungua na Google Play Books.";}}
+function closeR(){document.getElementById("reader").style.display="none";document.getElementById("rframe").src="";}
+render();
+</script>
+</body>
+</html>
