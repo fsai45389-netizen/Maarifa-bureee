@@ -217,8 +217,12 @@ function openReader(idx){
   document.body.style.overflow = "hidden";
   if(b.type === "PDF"){
     $("readerFrame").style.display = "block";
-    $("readerFrame").src = publicUrl(b.file);
-    $("readerNote").innerHTML = `Unasoma <b>${b.title}</b> online. Kama haifunguki, <a href="${publicUrl(b.file)}" target="_blank">bonyeza hapa kufungua kwenye tab mpya</a> au pakua.`;
+    const pdfLink = publicUrl(b.file);
+    // FIX: Tumia Google Viewer badala ya Supabase moja kwa moja
+    // Supabase inatuma PDF kama attachment -> simu inalazimisha download
+    // Google Viewer inaiweka kama ukurasa wa kusoma
+    $("readerFrame").src = "https://docs.google.com/viewer?url=" + encodeURIComponent(pdfLink) + "&embedded=true";
+    $("readerNote").innerHTML = `Unasoma <b>${b.title}</b> online. Inapakia... Kama haifunguki baada ya sekunde 5, <a href="${pdfLink}" target="_blank">bonyeza hapa kufungua kwenye tab mpya</a> au pakua.`;
   } else {
     $("readerFrame").style.display = "none";
     $("readerNote").innerHTML = `Kitabu hiki ni <b>EPUB</b>. Simu nyingi hazisomi EPUB kwenye browser. <br><br><b>Fanya hivi:</b><br>1. Pakua kitabu kwanza<br>2. Fungua na app ya <b>Google Play Books / ReadEra / Lithium</b><br><br><a class="btn" href="${publicUrl(b.file)}" target="_blank" style="display:inline-block;width:auto;padding:12px 20px">⬇️ Pakua EPUB Sasa</a>`;
@@ -235,7 +239,7 @@ $("search").addEventListener("input", applyFilter);
 $("category").addEventListener("change", applyFilter);
 $("year").textContent = new Date().getFullYear();
 loadBooks();
-</script><a href="chat.html" style="position:fixed;bottom:20px;right:20px;background:#123b32;color:#fff;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,0.3);z-index:9999">💬 Ingia Chat</a>
-</body>
+</script>
+<a href="chat.html" style="position:fixed;bottom:20px;right:20px;background:#123b32;color:#fff;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,0.3);z-index:9999">💬 Ingia Chat</a>
 </body>
 </html>
