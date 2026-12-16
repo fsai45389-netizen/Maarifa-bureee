@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maarifa Bure Chat</title><style>
+*{box-sizing:border-box}body{margin:0;font:15px Arial;background:#f0f2f5;height:100vh;display:flex;flex-direction:column}
+header{background:#123b32;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+#login{padding:20px;background:#fff;margin:20px;border-radius:12px;text-align:center}
+#login input{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
+#login button{width:100%;padding:13px;background:#123b32;color:#fff;border:0;border-radius:8px;font-weight:bold;margin-top:8px}
+#login .ghost{background:#fff;color:#123b32;border:2px solid #123b32}
+#chat{display:none;flex:1;flex-direction:column}
+#msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{background:#fff;padding:9px 12px;border-radius:12px;max-width:85%;align-self:flex-start}
+.msg.me{background:#d6a84f;align-self:flex-end}
+.msg b{font-size:12px;color:#123b32}.msg p{margin:4px 0}.msg small{font-size:10px;color:#666}
+#box{display:flex;gap:8px;padding:10px;background:#fff}
+#box input{flex:1;padding:13px;border:1px solid #ddd;border-radius:20px}
+#box button{background:#123b32;color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:20px}
+</style></head><body>
+<header><div><b>💬 Maarifa Bure Chat</b><br><span style="font-size:12px;color:#a7d8c5">Group ya Wote - Online</span></div><span onclick="logout()" style="cursor:pointer">Toka</span></header>
+<div id="login"><h2>Karibu Maarifa Bure Chat</h2><p style="color:#666">Toa maoni yako kuhusu Maarifa Bure.</p>
+<input id="myName" placeholder="Jina lako..."><input id="myPhone" placeholder="Namba ya simu (hiari)"><input id="myPass" type="password" placeholder="Password (hiari)">
+<button onclick="join(false)">Ingia Kama Mgeni - Jina Tu</button>
+<button class="ghost" onclick="join(true)">Jisajili - Namba + Password</button><p id="err" style="color:red"></p></div>
+<div id="chat"><div id="msgs"></div><div id="box"><input id="txt" placeholder="Andika ujumbe..."><button onclick="send()">➤</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const URL="https://vhrzbtdjskazddvzixqo.supabase.co",KEY="sb_publishable_1WUBPtDEnSRV2GK6Nk7E8g_DjKWWEYd";
+const sb=supabase.createClient(URL,KEY);
+let me=localStorage.getItem("mb_name")||"";
+if(me){showChat();}
+function join(isReg){
+let n=document.getElementById("myName").value.trim();
+let p=document.getElementById("myPhone").value.trim();
+let pw=document.getElementById("myPass").value.trim();
+if(!n){document.getElementById("err").innerText="Weka jina kwanza";return;}
+if(isReg && (!p||!pw)){document.getElementById("err").innerText="Kwa kujisajili weka namba na password";return;}
+if(isReg){localStorage.setItem("mb_phone",p);localStorage.setItem("mb_pass",pw);}
+localStorage.setItem("mb_name",n);me=n;showChat();}
+function showChat(){document.getElementById("login").style.display="none";document.getElementById("chat").style.display="flex";load();}
+function logout(){localStorage.removeItem("mb_name");location.reload();}
+async function load(){
+let {data}=await sb.from("messages").select("*").order("created_at",{ascending:true}).limit(100);
+render(data||[]);
+sb.channel("chat").on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},p=>{addMsg(p.new)}).subscribe();}
+function render(list){document.getElementById("msgs").innerHTML="";list.forEach(addMsg);scroll();}
+function addMsg(m){let d=document.createElement("div");d.className="msg"+(m.name===me?" me":"");d.innerHTML=`<b>${m.name}</b><p>${escapeHtml(m.message)}</p><small>${new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</small>`;document.getElementById("msgs").appendChild(d);scroll();}
+function scroll(){let e=document.getElementById("msgs");e.scrollTop=e.scrollHeight;}
+function escapeHtml(s){return s.replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+async function send(){
+let i=document.getElementById("txt");let t=i.value.trim();if(!t)return;i.value="";
+await sb.from("messages").insert({name:me,message:t});}
+document.getElementById("txt").addEventListener("keydown",e=>{if(e.key==="Enter")send();});
+</script></body></html>
