@@ -1,26 +1,27 @@
 <!DOCTYPE html>
 <html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maarifa Bure Chat</title><style>
-*{box-sizing:border-box}body{margin:0;font:15px Arial;background:#f0f2f5;height:100vh;display:flex;flex-direction:column}
-header{background:#123b32;color:#fff;padding:12px 14px;display:flex;justify-content:space-between}
-#login{padding:20px;background:#fff;margin:20px;border-radius:12px;text-align:center}
+*{box-sizing:border-box}body{margin:0;font:15px Arial;background:#f0f2f5}
+header{background:#123b32;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;position:fixed;top:0;left:0;right:0;z-index:10;height:55px}
+#login{padding:20px;background:#fff;margin:75px 20px 20px;border-radius:12px;text-align:center}
 #login input{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
 #login button{width:100%;padding:13px;background:#123b32;color:#fff;border:0;border-radius:8px;font-weight:bold;margin-top:8px}
 #login .ghost{background:#fff;color:#123b32;border:2px solid #123b32}
-#chat{display:none;flex:1;flex-direction:column}
-#msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.msg{background:#fff;padding:9px 12px;border-radius:12px;max-width:85%;align-self:flex-start}
+#chat{display:none;padding-top:55px;padding-bottom:75px}
+#msgs{padding:12px;display:flex;flex-direction:column;gap:8px;min-height:300px}
+.msg{background:#fff;padding:9px 12px;border-radius:12px;max-width:85%;align-self:flex-start;box-shadow:0 1px 2px #0001}
 .msg.me{background:#d6a84f;align-self:flex-end}
 .msg b{font-size:12px;color:#123b32}.msg p{margin:4px 0}.msg small{font-size:10px;color:#666}
-#box{display:flex;gap:8px;padding:10px;background:#fff}
+#box{display:flex;gap:8px;padding:10px;background:#fff;position:fixed;bottom:0;left:0;right:0;border-top:1px solid #ddd;z-index:10}
 #box input{flex:1;padding:13px;border:1px solid #ddd;border-radius:20px}
-#box button{background:#123b32;color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:20px}
+#box button{background:#123b32;color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:20px;flex-shrink:0}
 </style></head><body>
-<header><div><b>💬 Maarifa Bure Chat</b><br><span style="font-size:12px;color:#a7d8c5">Group ya Wote</span></div><span onclick="logout()" style="cursor:pointer">Toka</span></header>
+<header><div><b>💬 Maarifa Bure Chat</b><br><span style="font-size:12px;color:#a7d8c5">Group ya Wote</span></div><span onclick="logout()" style="cursor:pointer;padding:8px">Toka</span></header>
 <div id="login"><h2>Karibu Maarifa Bure Chat</h2><p style="color:#666">Toa maoni yako kuhusu Maarifa Bure.</p>
 <input id="myName" placeholder="Jina lako..."><input id="myPhone" placeholder="Namba ya simu (hiari)"><input id="myPass" type="password" placeholder="Password (hiari)">
 <button onclick="join(false)">Ingia Kama Mgeni - Jina Tu</button>
-<button class="ghost" onclick="join(true)">Jisajili - Namba + Password</button><p id="err" style="color:red"></p><p id="status" style="color:green"></p></div>
-<div id="chat"><div id="msgs"></div><div id="box"><input id="txt" placeholder="Andika ujumbe..."><button onclick="send()">➤</button></div></div>
+<button class="ghost" onclick="join(true)">Jisajili - Namba + Password</button><p id="err" style="color:red"></p></div>
+<div id="chat"><div id="msgs"><p style="text-align:center;color:#888">Hakuna ujumbe bado - Kuwa wa kwanza kuandika 👇</p></div></div>
+<div id="box" style="display:none"><input id="txt" placeholder="Andika ujumbe..."><button onclick="send()">➤</button></div>
 <script>
 const URL="https://vhrzbtdjskazddvzixqo.supabase.co/rest/v1/messages";
 const KEY="sb_publishable_1WUBPtDEnSRV2GK6Nk7E8g_DjKWWEYd";
@@ -32,18 +33,18 @@ let p=document.getElementById("myPhone").value.trim();
 let pw=document.getElementById("myPass").value.trim();
 if(!n){document.getElementById("err").innerText="Weka jina kwanza";return;}
 if(isReg && (!p||!pw)){document.getElementById("err").innerText="Kwa kujisajili weka namba na password";return;}
-if(isReg){localStorage.setItem("mb_phone",p);localStorage.setItem("mb_pass",pw);}
 localStorage.setItem("mb_name",n);me=n;showChat();}
-function showChat(){document.getElementById("login").style.display="none";document.getElementById("chat").style.display="flex";load();setInterval(load,2000);}
+function showChat(){document.getElementById("login").style.display="none";document.getElementById("chat").style.display="block";document.getElementById("box").style.display="flex";load();setInterval(load,2000);}
 function logout(){localStorage.removeItem("mb_name");location.reload();}
 async function load(){
 try{
 let r=await fetch(URL+"?order=created_at.asc&limit=100",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
 let data=await r.json();
+if(data.length===0)return;
 document.getElementById("msgs").innerHTML="";
 data.forEach(addMsg);
-let e=document.getElementById("msgs");e.scrollTop=e.scrollHeight;
-}catch(e){console.log(e);}}
+window.scrollTo(0,document.body.scrollHeight);
+}catch(e){}}
 function addMsg(m){let d=document.createElement("div");d.className="msg"+(m.name===me?" me":"");d.innerHTML=`<b>${m.name}</b><p>${escapeHtml(m.message||"")}</p><small>${m.created_at?new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):""}</small>`;document.getElementById("msgs").appendChild(d);}
 function escapeHtml(s){return String(s).replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 async function send(){
