@@ -133,7 +133,14 @@ footer{background:var(--green);color:white;text-align:center;padding:24px;font-s
 const SUPABASE_URL = "https://vhrzbtdjskazddvzixqo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_1WUBPtDEnSRV2GK6Nk7E8g_DjKWWEYd";
 const BUCKET = "vitabu";
-const GEMINI_API_KEY = "WEKA_KEY_YAKO_HAPA";
+const GEMINI_API_KEY = curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H 'Content-Type: application/json' \
+  -H 'x-goog-api-key: AQ.Ab8RN6KiXroO2TbbIQ2sbzvBogxDiR6zoc1V0hcSw7J2c1ObSw' \
+  -X POST \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": "Explain how AI works in a few words"
+  }'
 
 let books = [];
 let filtered = [];
