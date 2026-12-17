@@ -44,7 +44,18 @@ footer{background:var(--green);color:white;text-align:center;padding:24px;font-s
 #readerHead button{width:auto;background:var(--gold);color:var(--green);padding:8px 12px}
 #readerFrame{flex:1;width:100%;border:0;background:#eee}
 #readerNote{padding:12px;text-align:center;font-size:14px;line-height:1.6}
-@media(max-width:600px){header h1{font-size:30px}.controls{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+.ai-box{background:#123b32;color:white;padding:20px;border-radius:14px;margin:26px 0}
+.ai-box h2{color:#d6a84f;margin:0}
+.ai-box p{font-size:14px;line-height:1.6}
+.ai-row{display:flex;gap:8px}
+.ai-row input{flex:1}
+.ai-row button{width:auto;background:#d6a84f;color:#123b32;font-weight:bold;white-space:nowrap}
+.ai-result{margin-top:16px;text-align:left}
+.ai-card{background:white;color:#26372f;padding:18px;border-radius:10px;line-height:1.7}
+.ai-card h3{margin:0}
+.ai-card h4{color:#123b32;margin:18px 0 6px}
+.ai-card p{margin:8px 0}
+@media(max-width:600px){header h1{font-size:30px}.controls{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.ai-row{flex-direction:column}.ai-row button{width:100%}}
 </style>
 </head>
 <body>
@@ -56,7 +67,7 @@ footer{background:var(--green);color:white;text-align:center;padding:24px;font-s
 <main>
 <section class="intro">
 <h2>Karibu kwenye Maktaba Yetu</h2>
-<p>Tafuta kitabu kwa jina. Unaweza kusoma online au kupakua.</p>
+<p>Tafuta kitabu kwa jina. Unaweza kusoma online, kupakua, au kusoma muhtasari wa AI.</p>
 </section>
 <section class="donation">
 <h2>❤️ Saidia Maarifa Bure</h2>
@@ -67,6 +78,24 @@ footer{background:var(--green);color:white;text-align:center;padding:24px;font-s
 <button onclick="copyNumber()">Nakili namba ya M-Pesa</button>
 <p id="copyMsg" aria-live="polite"></p>
 </section>
+
+<!-- ===== SOMA MUHTASARI - AI ===== -->
+<section class="ai-box">
+<h2>🤖 Soma Muhtasari - AI</h2>
+<p>Andika jina la kitabu chochote duniani, AI itakusomea muhtasari mzito wenye ushuhuda wa mwandishi, masomo 7 ya kina, Maandiko, na kitu cha kufanya leo - kwa Kiswahili.</p>
+<div class="ai-row">
+<input id="aiTitle" type="text" placeholder="Mfano: Prayer Brings Revival">
+<button onclick="askAI()" id="aiBtn">🔍 Niambie Muhtasari</button>
+</div>
+<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+<button onclick="quickAI('Prayer Brings Revival')" style="width:auto;background:white;color:#123b32;padding:8px 12px;font-size:13px">Prayer Brings Revival</button>
+<button onclick="quickAI('The Purpose Driven Life')" style="width:auto;background:white;color:#123b32;padding:8px 12px;font-size:13px">Purpose Driven Life</button>
+<button onclick="quickAI('The Power of Prayer')" style="width:auto;background:white;color:#123b32;padding:8px 12px;font-size:13px">Power of Prayer</button>
+</div>
+<div id="aiLoading" style="display:none;margin-top:14px">⏳ AI inasoma kitabu... subiri sekunde 10-20...</div>
+<div id="aiResult" class="ai-result"></div>
+</section>
+
 <div class="controls">
 <input id="search" type="search" placeholder="Tafuta kitabu... mfano: Maombi, Derek Prince">
 <select id="category">
@@ -112,67 +141,48 @@ let filtered = [];
 const $ = id => document.getElementById(id);
 const pageSize = 20;
 let page = 1;
-
-// Makundi halali - ili kundi likiandikwa vibaya kidogo bado lifanane
 const VALID_CATS = ["Maisha ya Mkristo","Maombi na kufunga","Roho Mtakatifu","Imani na wokovu","Vita vya kiroho","Uongozi wa kanisa","Ndoa na mahusiano","Historia ya Kanisa","Masomo ya Biblia"];
 
 function capWords(str){
   return str.split(" ").map(w => w ? w.charAt(0).toUpperCase() + w.slice(1) : w).join(" ");
 }
-
-// FIX Namba 2: Soma Title - Author - Category kutoka kwenye jina la faili
 function parseFile(filename){
   let clean = filename.replace(/\.(pdf|epub)$/i,"").trim();
   let parts = clean.split(" - ").map(s => s.trim()).filter(Boolean);
-
   let title = parts[0] || clean;
   let author = "Maarifa Bure";
   let category = "Maisha ya Mkristo";
-
   if(parts.length === 2){
-    // Mtindo: Title - Author
     author = capWords(parts[1]);
   } else if(parts.length >= 3){
-    // Mtindo: Title - Author - Category
     author = capWords(parts[1]);
     let rawCat = parts.slice(2).join(" - ");
-    // Tafuta kundi linalofanana kwenye orodha halali
     let found = VALID_CATS.find(c => c.toLowerCase() === rawCat.toLowerCase());
     category = found || capWords(rawCat);
   }
-
-  // Kama title ilikuwa na _ au - ndogo, irekebishe
   if(!filename.includes(" - ")){
     title = clean.replace(/[_]+/g," ").trim();
     title = capWords(title);
   } else {
     title = capWords(title);
   }
-
   return { title, author, category };
 }
-
 function getFileType(filename){
   if(filename.toLowerCase().endsWith(".epub")) return "EPUB";
   return "PDF";
 }
-
 function copyNumber(){
   const num = $("mpesa").textContent.trim();
   navigator.clipboard.writeText(num).then(()=>{
     $("copyMsg").textContent = "Namba imekopiwa!";
   }).catch(()=>{ $("copyMsg").textContent = num; });
 }
-
 async function loadBooks(){
   try{
     const res = await fetch(`${SUPABASE_URL}/storage/v1/object/list/${BUCKET}`, {
       method: "POST",
-      headers: {
-        "apikey": SUPABASE_KEY,
-        "Authorization": "Bearer " + SUPABASE_KEY,
-        "Content-Type": "application/json"
-      },
+      headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" },
       body: JSON.stringify({ prefix: "", limit: 100, offset: 0, sortBy: { column: "created_at", order: "desc" } })
     });
     const data = await res.json();
@@ -182,22 +192,13 @@ async function loadBooks(){
     }
     books = data.filter(f => f.name && (f.name.toLowerCase().endsWith(".pdf") || f.name.toLowerCase().endsWith(".epub"))).map(f => {
       const info = parseFile(f.name);
-      return {
-        title: info.title,
-        author: info.author,
-        category: info.category,
-        description: "Soma online au pakua kitabu hiki kutoka ghala letu.",
-        file: f.name,
-        type: getFileType(f.name),
-        size: f.metadata && f.metadata.size ? (f.metadata.size/1024/1024).toFixed(1)+" MB" : ""
-      };
+      return { title: info.title, author: info.author, category: info.category, description: "Soma online au pakua kitabu hiki kutoka ghala letu.", file: f.name, type: getFileType(f.name), size: f.metadata && f.metadata.size ? (f.metadata.size/1024/1024).toFixed(1)+" MB" : "" };
     });
     applyFilter();
   } catch(e){
     $("count").textContent = "Imeshindwa kupakia. Angalia mtandao na ujaribu tena.";
   }
 }
-
 function applyFilter(){
   const q = $("search").value.toLowerCase().trim();
   const cat = $("category").value;
@@ -209,11 +210,9 @@ function applyFilter(){
   page = 1;
   render();
 }
-
 function publicUrl(file){
   return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${encodeURIComponent(file)}`;
 }
-
 function render(){
   const total = filtered.length;
   $("count").textContent = total === 0 ? "Hakuna kitabu kilichopatikana." : `Vitabu ${total} vimepatikana (PDF na EPUB)`;
@@ -232,19 +231,17 @@ function render(){
       <div class="small">${b.size ? "Ukubwa: " + b.size + " • Aina: " + b.type : "Aina: " + b.type}</div>
       <button class="btn btn-gold" onclick="openReader(${globalIdx})">📖 Soma Online</button>
       <a class="btn btn-outline" href="${publicUrl(b.file)}" target="_blank" rel="noopener">⬇️ Pakua Kitabu</a>
-    </div>
-  `}).join("");
+    </div>`;
+  }).join("");
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
   $("pages").innerHTML = totalPages > 1 ? `<button onclick="changePage(-1)">← Nyuma</button><span>Ukurasa ${page} / ${totalPages}</span><button onclick="changePage(1)">Mbele →</button>` : "";
 }
-
 function changePage(d){
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   page = Math.min(Math.max(1, page + d), totalPages);
   render();
   window.scrollTo({top: 0, behavior: "smooth"});
 }
-
 function openReader(idx){
   const b = filtered[idx];
   if(!b) return;
@@ -261,11 +258,71 @@ function openReader(idx){
     $("readerNote").innerHTML = `Kitabu hiki ni <b>EPUB</b>. Simu nyingi hazisomi EPUB kwenye browser. <br><br><b>Fanya hivi:</b><br>1. Pakua kitabu kwanza<br>2. Fungua na app ya <b>Google Play Books / ReadEra / Lithium</b><br><br><a class="btn" href="${publicUrl(b.file)}" target="_blank" style="display:inline-block;width:auto;padding:12px 20px">⬇️ Pakua EPUB Sasa</a>`;
   }
 }
-
 function closeReader(){
   $("readerModal").style.display = "none";
   $("readerFrame").src = "";
   document.body.style.overflow = "";
+}
+
+// ===== AI MUHTASARI - SOMA MUHTASARI =====
+function quickAI(t){
+  $("aiTitle").value = t;
+  askAI();
+}
+async function askAI(){
+  const title = $("aiTitle").value.trim();
+  if(!title){ alert("Andika jina la kitabu kwanza"); return; }
+  const btn = $("aiBtn");
+  const result = $("aiResult");
+  const loading = $("aiLoading");
+  btn.disabled = true; btn.textContent = "Inasoma...";
+  loading.style.display = "block";
+  result.innerHTML = "";
+  try{
+    // 1. Kwanza angalia kama muhtasari upo kwenye ghala
+    let s = null;
+    try{
+      const check = await fetch(`${SUPABASE_URL}/rest/v1/summaries?select=*&title=ilike.%${encodeURIComponent(title)}%`, {
+        headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY }
+      });
+      const existing = await check.json();
+      if(Array.isArray(existing) && existing.length > 0){
+        const row = existing[0];
+        s = { title: row.title, titleSw: row.title_sw, author: row.author, category: row.category, intro: row.intro, testimony: row.testimony, lessons: row.lessons ? row.lessons.split(" | ") : [], verses: row.verses ? row.verses.split(" | ") : [], action: row.action };
+      }
+    } catch(e){}
+    // 2. Kama haupo, muulize AI kupitia Mlinzi
+    if(!s){
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/ai-muhtasari`, {
+        method: "POST",
+        headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ title })
+      });
+      s = await res.json();
+      if(s.error) throw new Error(s.error);
+      if(!s.title && s.summary) s = s.summary;
+      if(typeof s.lessons === "string") s.lessons = s.lessons.split(" | ");
+      if(typeof s.verses === "string") s.verses = s.verses.split(" | ");
+    }
+    result.innerHTML = `
+      <div class="ai-card">
+        <h3>${s.titleSw || s.title}</h3>
+        <div class="author">Kitabu: ${s.title || ''} - Na ${s.author || 'Mwandishi'} • ${s.category || ''}</div>
+        <p>${s.intro || ''}</p>
+        <h4>📖 Ushuhuda wa Mwandishi</h4>
+        <p>${s.testimony || 'Hakuna ushuhuda uliopatikana.'}</p>
+        <h4>📚 Masomo 7 ya Kina</h4>
+        <p>${(s.lessons || []).map((l,i)=> (i+1)+". "+l).join("<br><br>")}</p>
+        <h4>📖 Maandiko ya Kitabu Hiki</h4>
+        <p>${(s.verses || []).map(v=> "• " + v).join("<br><br>")}</p>
+        <div class="notice"><b>✅ Fanya Leo:</b> ${s.action || ''}</div>
+        <p style="font-size:11px;color:#8a958e">Muhtasari umeandaliwa na AI na umehifadhiwa kwenye ghala la Soma Muhtasari. Kama umependa kitabu hiki, nunua kitabu kizima ili kumsaidia mwandishi.</p>
+      </div>`;
+  } catch(e){
+    result.innerHTML = `<div style="background:white;color:red;padding:12px;border-radius:8px">Imeshindwa: ${e.message}. Jaribu tena baada ya sekunde chache.</div>`;
+  }
+  loading.style.display = "none";
+  btn.disabled = false; btn.textContent = "🔍 Niambie Muhtasari";
 }
 
 $("search").addEventListener("input", applyFilter);
