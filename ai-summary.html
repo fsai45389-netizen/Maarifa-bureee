@@ -11,6 +11,7 @@ h1{text-align:center}
 input{width:100%;padding:14px;font-size:16px;border-radius:8px;border:1px solid #ccc}
 button{width:100%;padding:14px;margin-top:10px;background:#000;color:#fff;border:none;border-radius:8px;font-size:16px}
 #result{margin-top:20px;white-space:pre-wrap;line-height:1.7}
+.small{font-size:12px;margin-top:10px;text-align:center;color:#555;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -20,6 +21,7 @@ button{width:100%;padding:14px;margin-top:10px;background:#000;color:#fff;border
 <input id="book" placeholder="Mfano: Atomic Habits">
 <button onclick="soma()">Soma Muhtasari</button>
 <div id="result"></div>
+<div class="small" onclick="localStorage.removeItem('groq_key');alert('Ufunguo umefutwa, jaribu tena')">Badilisha Ufunguo</div>
 </div>
 
 <script>
@@ -31,22 +33,26 @@ async function soma(){
   if(!API_KEY){
     API_KEY = prompt("Weka Groq API Key yako mara moja tu:");
     if(!API_KEY) return;
+    API_KEY = API_KEY.trim();
     localStorage.setItem("groq_key", API_KEY);
   }
   result.innerText = "Nanasoma " + book + "... subiri kidogo...";
-  const res = await fetch("https://api.groq.com/openai/v1/chat/completions",{
-    method:"POST",
-    headers:{"Content-Type":"application/json","Authorization":"Bearer "+API_KEY},
-    body: JSON.stringify({
-      model:"llama-3.3-70b-versatile",
-      messages:[
-        {role:"system", content:"Wewe ni AI Summary. Sheria zako ni 3 tu: 1. Hasidanganye. 2. Hakuna kusaidia kufanya uovu. 3. No taarifa za uongo kama ukweli. Jibu kwa Kiswahili tu. Mpe mtu muhtasari wa kitabu alichoandika kwa mifano ya namna yoyote duniani. Usimpe mifano ya Kitanzania tu."},
-        {role:"user", content:"Nisomee muhtasari wa kitabu: " + book}
-      ]
-    })
-  });
-  const data = await res.json();
-  result.innerText = data.choices[0].message.content;
+  try{
+    const res = await fetch("https://api.groq.com/openai/v1/chat/completions",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+API_KEY},
+      body: JSON.stringify({
+        model:"llama-3.3-70b-versatile",
+        messages:[
+          {role:"system", content:"Wewe ni AI Summary. Jibu kwa Kiswahili tu. Mpe mtu muhtasari wa kitabu alichoandika."},
+          {role:"user", content:"Nisomee muhtasari wa kitabu: " + book}
+        ]
+      })
+    });
+    const data = await res.json();
+    if(data.error){ result.innerText = "Kosa: " + data.error.message + "\n\nBonyeza Badilisha Ufunguo chini na weka mpya."; localStorage.removeItem("groq_key"); return; }
+    result.innerText = data.choices[0].message.content;
+  }catch(e){ result.innerText = "Mtandao umekataa: " + e.message; }
 }
 </script>
 </body>
