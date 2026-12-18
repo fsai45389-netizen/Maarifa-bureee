@@ -44,7 +44,7 @@ async function soma(){
       method:"POST",
       headers:{"Content-Type":"application/json","Authorization":"Bearer "+API_KEY},
       body: JSON.stringify({
-        model:"llama-3.1-8b-instant",
+        model:openai/gpt-oss-20b
         messages:[
           {role:"system", content:"Wewe ni AI Summary. Jibu kwa Kiswahili tu. Mpe mtu muhtasari wa kitabu alichoandika."},
           {role:"user", content:"Nisomee muhtasari wa kitabu: " + book}
