@@ -1,61 +1,335 @@
+
 <!DOCTYPE html>
 <html lang="sw">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Summary</title>
+<title>AI SUMMARY</title>
+
 <style>
-body{font-family:Arial;background:#f2f2f2;margin:0;padding:20px}
-.box{max-width:600px;margin:auto;background:white;padding:20px;border-radius:12px}
-h1{text-align:center}
-input{width:100%;padding:14px;font-size:16px;border-radius:8px;border:1px solid #ccc}
-button{width:100%;padding:14px;margin-top:10px;background:#000;color:#fff;border:none;border-radius:8px;font-size:16px}
-#result{margin-top:20px;white-space:pre-wrap;line-height:1.7}
-.small{font-size:12px;margin-top:10px;text-align:center;color:#555;text-decoration:underline;cursor:pointer}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  margin: 0;
+  padding: 20px;
+  color: #111;
+}
+
+.box {
+  max-width: 600px;
+  margin: 20px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+h1 {
+  text-align: center;
+  font-size: 34px;
+  margin: 35px 0;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  font-size: 17px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  outline: none;
+  margin-top: 15px;
+}
+
+input:focus {
+  border-color: black;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 15px;
+  background: black;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#result {
+  margin-top: 25px;
+  white-space: pre-wrap;
+  line-height: 1.8;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.small {
+  font-size: 14px;
+  margin-top: 22px;
+  text-align: center;
+  color: #555;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.footer {
+  text-align: center;
+  font-size: 12px;
+  color: #777;
+  margin-top: 25px;
+}
+
 </style>
 </head>
+
 <body>
+
 <div class="box">
+
 <h1>AI SUMMARY</h1>
-<p>Andika jina la kitabu chochote duniani</p>
-<input id="book" placeholder="Mfano: Atomic Habits">
-<button onclick="soma()">Soma Muhtasari</button>
-<div id="result"></div>
-<div class="small" onclick="localStorage.removeItem('groq_key');alert('Ufunguo umefutwa, jaribu tena')">Badilisha Ufunguo</div>
+
+<p>
+Andika jina la kitabu chochote unachotaka
+kukielewa.
+</p>
+
+<input
+  id="book"
+  type="text"
+  placeholder="Mfano: Atomic Habits"
+  autocomplete="off"
+>
+
+<button id="readBtn" onclick="soma()">
+Soma Muhtasari
+</button>
+
+<div id="result" aria-live="polite"></div>
+
+<div class="small" onclick="badilishaUfunguo()">
+Badilisha API Key
+</div>
+
+<div class="footer">
+Powered by Groq AI
+</div>
+
 </div>
 
 <script>
-async function soma(){
-  const book = document.getElementById('book').value;
-  const result = document.getElementById('result');
-  if(!book){ result.innerText = "Andika jina la kitabu kwanza"; return; }
-  let API_KEY = localStorage.getItem("groq_key");
-  if(!API_KEY){
-    API_KEY = prompt("Weka Groq API Key yako mara moja tu:");
-    if(!API_KEY) return;
-    API_KEY = API_KEY.replace(/\s/g, "");
-    localStorage.setItem("groq_key", API_KEY);
-  } else {
-    API_KEY = API_KEY.replace(/\s/g, "");
-  }
-  result.innerText = "Nanasoma " + book + "... subiri kidogo...";
-  try{
-    const res = await fetch("https://api.groq.com/openai/v1/chat/completions",{
-      method:"POST",
-      headers:{"Content-Type":"application/json","Authorization":"Bearer "+API_KEY},
-      body: JSON.stringify({
-        model:"openai/gpt-oss-20b",
-        messages:[
-          {role:"system", content:"Wewe ni AI Summary. Jibu kwa Kiswahili tu. Mpe mtu muhtasari wa kitabu alichoandika."},
-          {role:"user", content:"Nisomee muhtasari wa kitabu: " + book}
-        ]
-      })
-    });
-    const data = await res.json();
-    if(data.error){ result.innerText = "Kosa: " + data.error.message; return; }
-    result.innerText = data.choices[0].message.content;
-  }catch(e){ result.innerText = "Mtandao umekataa: " + e.message; }
+
+const MODEL = "openai/gpt-oss-20b";
+
+function badilishaUfunguo() {
+
+  localStorage.removeItem("groq_key");
+
+  alert("API Key imefutwa. Weka ufunguo mpya utakapojaribu tena.");
+
 }
+
+async function soma() {
+
+  const book = document.getElementById("book").value.trim();
+
+  const result = document.getElementById("result");
+
+  const button = document.getElementById("readBtn");
+
+  if (!book) {
+
+    result.innerText = "Tafadhali andika jina la kitabu kwanza.";
+
+    return;
+
+  }
+
+  let API_KEY = localStorage.getItem("groq_key");
+
+  if (!API_KEY) {
+
+    API_KEY = prompt("Weka Groq API Key yako:");
+
+    if (!API_KEY) return;
+
+    API_KEY = API_KEY.trim();
+
+    localStorage.setItem("groq_key", API_KEY);
+
+  }
+
+  if (!API_KEY.startsWith("gsk_")) {
+
+    result.innerText = "API Key inaonekana si sahihi. Weka Groq API Key sahihi.";
+
+    localStorage.removeItem("groq_key");
+
+    return;
+
+  }
+
+  button.disabled = true;
+
+  button.innerText = "AI INASOMA...";
+
+  result.innerText = "Inachambua kitabu: " + book +
+  "\n\nTafadhali subiri...";
+
+  const controller = new AbortController();
+
+  const timeout = setTimeout(() => {
+    controller.abort();
+  }, 60000);
+
+  try {
+
+    const response = await fetch(
+      "https://api.groq.com/openai/v1/chat/completions",
+      {
+        method: "POST",
+
+        signal: controller.signal,
+
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + API_KEY
+        },
+
+        body: JSON.stringify({
+
+          model: MODEL,
+
+          messages: [
+
+            {
+              role: "system",
+
+              content: `
+Wewe ni AI SUMMARY, mtaalamu wa kuchambua vitabu.
+
+Jibu kwa Kiswahili fasaha.
+
+Mtumiaji atakupa jina la kitabu.
+
+Msaidie kuelewa kitabu hicho kwa kutoa:
+
+1. Jina la kitabu na mwandishi ikiwa unamfahamu.
+2. Utangulizi wa kitabu.
+3. Muhtasari wa mawazo makuu.
+4. Muhtasari wa sura zinazojulikana.
+5. Mafunzo muhimu kutoka kwenye kitabu.
+6. Mifano ya matumizi ya maarifa hayo katika maisha.
+7. Hitimisho.
+
+Tumia vichwa vya habari na maelezo yenye mpangilio mzuri.
+
+Usibuni sura, nukuu au taarifa ambazo huzifahamu.
+Ikiwa huna taarifa za kutosha kuhusu kitabu, sema wazi.
+Toa muhtasari wako mwenyewe badala ya kunakili kitabu kizima.
+`
+            },
+
+            {
+              role: "user",
+
+              content: "Nipe muhtasari wa kitabu: " + book
+
+            }
+
+          ],
+
+          temperature: 0.6,
+
+          max_completion_tokens: 3000
+
+        })
+
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+
+      if (response.status === 401) {
+
+        localStorage.removeItem("groq_key");
+
+        throw new Error("API Key si sahihi. Jaribu kuweka API Key mpya.");
+
+      }
+
+      throw new Error(
+        data.error?.message || "Hitilafu ya API: " + response.status
+      );
+
+    }
+
+    const answer = data.choices?.[0]?.message?.content;
+
+    if (!answer) {
+
+      throw new Error("AI haijarudisha majibu. Jaribu tena.");
+
+    }
+
+    result.innerText = answer;
+
+  } catch (error) {
+
+    if (error.name === "AbortError") {
+
+      result.innerText =
+      "Muda umeisha. Angalia internet yako kisha jaribu tena.";
+
+    } else {
+
+      result.innerText =
+      "KUMETOKEA TATIZO:\n\n" + error.message;
+
+    }
+
+  } finally {
+
+    clearTimeout(timeout);
+
+    button.disabled = false;
+
+    button.innerText = "Soma Muhtasari";
+
+  }
+
+}
+
+// Ruhusu kubonyeza Enter kusoma kitabu
+
+document.getElementById("book").addEventListener("keydown", function(event) {
+
+  if (event.key === "Enter") {
+
+    soma();
+
+  }
+
+});
+
 </script>
+
 </body>
 </html>
