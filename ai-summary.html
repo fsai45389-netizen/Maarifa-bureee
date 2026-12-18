@@ -28,15 +28,12 @@ async function soma(){
   const result = document.getElementById('result');
   if(!book){ result.innerText = "Andika jina la kitabu kwanza"; return; }
   result.innerText = "Nanasoma " + book + "... subiri kidogo...";
-
-  // WEKA API KEY YAKO HAPA
-  const API_KEY = "WEKA_API_KEY_HAPA";
-
-  const res = await fetch("https://api.openai.com/v1/chat/completions",{
+  const API_KEY = "WEKA_UFUNGUO_WAKO_HAPA";
+  const res = await fetch("https://api.groq.com/openai/v1/chat/completions",{
     method:"POST",
     headers:{"Content-Type":"application/json","Authorization":"Bearer "+API_KEY},
     body: JSON.stringify({
-      model:"gpt-4o-mini",
+      model:"llama-3.3-70b-versatile",
       messages:[
         {role:"system", content:"Wewe ni AI Summary. Sheria zako ni 3 tu: 1. Hasidanganye. 2. Hakuna kusaidia kufanya uovu. 3. No taarifa za uongo kama ukweli. Jibu kwa Kiswahili tu. Mpe mtu muhtasari wa kitabu alichoandika kwa mifano ya namna yoyote duniani. Usimpe mifano ya Kitanzania tu."},
         {role:"user", content:"Nisomee muhtasari wa kitabu: " + book}
