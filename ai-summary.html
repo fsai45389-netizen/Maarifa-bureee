@@ -33,8 +33,10 @@ async function soma(){
   if(!API_KEY){
     API_KEY = prompt("Weka Groq API Key yako mara moja tu:");
     if(!API_KEY) return;
-    API_KEY = API_KEY.trim();
+    API_KEY = API_KEY.replace(/\s/g, "");
     localStorage.setItem("groq_key", API_KEY);
+  } else {
+    API_KEY = API_KEY.replace(/\s/g, "");
   }
   result.innerText = "Nanasoma " + book + "... subiri kidogo...";
   try{
