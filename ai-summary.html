@@ -44,7 +44,7 @@ async function soma(){
       method:"POST",
       headers:{"Content-Type":"application/json","Authorization":"Bearer "+API_KEY},
       body: JSON.stringify({
-        model:"llama-3.3-70b-versatile",
+        model:"llama-3.1-8b-instant",
         messages:[
           {role:"system", content:"Wewe ni AI Summary. Jibu kwa Kiswahili tu. Mpe mtu muhtasari wa kitabu alichoandika."},
           {role:"user", content:"Nisomee muhtasari wa kitabu: " + book}
@@ -52,7 +52,7 @@ async function soma(){
       })
     });
     const data = await res.json();
-    if(data.error){ result.innerText = "Kosa: " + data.error.message + "\n\nBonyeza Badilisha Ufunguo chini na weka mpya."; localStorage.removeItem("groq_key"); return; }
+    if(data.error){ result.innerText = "Kosa: " + data.error.message; return; }
     result.innerText = data.choices[0].message.content;
   }catch(e){ result.innerText = "Mtandao umekataa: " + e.message; }
 }
