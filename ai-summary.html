@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Summary</title>
+<style>
+body{font-family:Arial;background:#f2f2f2;margin:0;padding:20px}
+.box{max-width:600px;margin:auto;background:white;padding:20px;border-radius:12px}
+h1{text-align:center}
+input{width:100%;padding:14px;font-size:16px;border-radius:8px;border:1px solid #ccc}
+button{width:100%;padding:14px;margin-top:10px;background:#000;color:#fff;border:none;border-radius:8px;font-size:16px}
+#result{margin-top:20px;white-space:pre-wrap;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>AI SUMMARY</h1>
+<p>Andika jina la kitabu chochote duniani</p>
+<input id="book" placeholder="Mfano: Atomic Habits">
+<button onclick="soma()">Soma Muhtasari</button>
+<div id="result"></div>
+</div>
+
+<script>
+async function soma(){
+  const book = document.getElementById('book').value;
+  const result = document.getElementById('result');
+  if(!book){ result.innerText = "Andika jina la kitabu kwanza"; return; }
+  result.innerText = "Nanasoma " + book + "... subiri kidogo...";
+
+  // WEKA API KEY YAKO HAPA
+  const API_KEY = "WEKA_API_KEY_HAPA";
+
+  const res = await fetch("https://api.openai.com/v1/chat/completions",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+API_KEY},
+    body: JSON.stringify({
+      model:"gpt-4o-mini",
+      messages:[
+        {role:"system", content:"Wewe ni AI Summary. Sheria zako ni 3 tu: 1. Hasidanganye. 2. Hakuna kusaidia kufanya uovu. 3. No taarifa za uongo kama ukweli. Jibu kwa Kiswahili tu. Mpe mtu muhtasari wa kitabu alichoandika kwa mifano ya namna yoyote duniani. Usimpe mifano ya Kitanzania tu."},
+        {role:"user", content:"Nisomee muhtasari wa kitabu: " + book}
+      ]
+    })
+  });
+  const data = await res.json();
+  result.innerText = data.choices[0].message.content;
+}
+</script>
+</body>
+</html>
