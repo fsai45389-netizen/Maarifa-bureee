@@ -121,8 +121,11 @@ Powered by Groq AI
 
 <script>
 
-// WEKA ANWANI YA CLOUDFLARE WORKER HAPA
-const WORKER_URL = "WEKA_WORKER_URL_HAPA";
+// CLOUDFLARE WORKER URL
+const WORKER_URL = "https://ai-summary-api.fsai45389.workers.dev";
+
+
+// KUSAFISHA MAJIBU YA AI
 
 function safishaMajibu(text) {
 
@@ -140,6 +143,9 @@ function safishaMajibu(text) {
 
 }
 
+
+// KAZI KUU YA AI SUMMARY
+
 async function soma() {
 
   const book = document.getElementById("book").value.trim();
@@ -149,16 +155,15 @@ async function soma() {
   const button = document.getElementById("readBtn");
 
   if (!book) {
-    result.innerText = "Tafadhali andika jina la kitabu kwanza.";
-    return;
-  }
 
-  if (WORKER_URL === "WEKA_WORKER_URL_HAPA") {
-    result.innerText = "Cloudflare Worker bado haijaunganishwa.";
+    result.innerText =
+      "Tafadhali andika jina la kitabu kwanza.";
+
     return;
   }
 
   button.disabled = true;
+
   button.innerText = "AI INASOMA...";
 
   result.innerText =
@@ -192,15 +197,21 @@ async function soma() {
     const data = await response.json();
 
     if (!response.ok) {
+
       throw new Error(
         data.error || "Hitilafu ya Worker: " + response.status
       );
+
     }
 
     const answer = data.answer;
 
     if (!answer || typeof answer !== "string") {
-      throw new Error("AI haijarudisha majibu. Jaribu tena.");
+
+      throw new Error(
+        "AI haijarudisha majibu. Jaribu tena."
+      );
+
     }
 
     result.innerText = safishaMajibu(answer);
@@ -231,13 +242,19 @@ async function soma() {
 
 }
 
-document.getElementById("book").addEventListener("keydown", function(event) {
 
-  if (event.key === "Enter") {
-    soma();
+// KUBONYEZA ENTER KUSOMA KITABU
+
+document.getElementById("book").addEventListener(
+  "keydown",
+  function(event) {
+
+    if (event.key === "Enter") {
+      soma();
+    }
+
   }
-
-});
+);
 
 </script>
 
