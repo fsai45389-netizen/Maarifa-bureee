@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>AI SUMMARY</title>
 
 <style>
@@ -85,7 +86,6 @@ button:disabled {
   color: #777;
   margin-top: 25px;
 }
-
 </style>
 </head>
 
@@ -121,39 +121,24 @@ Powered by Groq AI
 
 <script>
 
-const MODEL = "openai/gpt-oss-20b";
-
-// KUSAFISHA MAJIBU YA AI
+// WEKA ANWANI YA CLOUDFLARE WORKER HAPA
+const WORKER_URL = "WEKA_WORKER_URL_HAPA";
 
 function safishaMajibu(text) {
 
   return text
-
-    // Ondoa alama za Markdown
     .replace(/\*\*(.*?)\*\*/gs, "$1")
     .replace(/__(.*?)__/gs, "$1")
     .replace(/\*(.*?)\*/gs, "$1")
     .replace(/_(.*?)_/gs, "$1")
-
-    // Ondoa vichwa vya Markdown
     .replace(/^#{1,6}\s*/gm, "")
-
-    // Ondoa mistari ya Markdown
     .replace(/^\s*[-*_]{3,}\s*$/gm, "")
-
-    // Ondoa alama za code
     .replace(/```[\w-]*\n?/g, "")
     .replace(/`([^`]+)`/g, "$1")
-
-    // Punguza mistari mingi tupu
     .replace(/\n{3,}/g, "\n\n")
-
     .trim();
 
 }
-
-
-// KAZI KUU YA AI SUMMARY
 
 async function soma() {
 
@@ -164,182 +149,73 @@ async function soma() {
   const button = document.getElementById("readBtn");
 
   if (!book) {
-
     result.innerText = "Tafadhali andika jina la kitabu kwanza.";
-
     return;
-
   }
 
-  let API_KEY = localStorage.getItem("groq_key");
-
-  if (!API_KEY) {
-
-    API_KEY = prompt("Weka Groq API Key yako:");
-
-    if (!API_KEY) return;
-
-    API_KEY = API_KEY.trim();
-
-    localStorage.setItem("groq_key", API_KEY);
-
-  }
-
-  if (!API_KEY.startsWith("gsk_")) {
-
-    result.innerText = "API Key si sahihi. Tafadhali angalia ufunguo wako.";
-
-    localStorage.removeItem("groq_key");
-
+  if (WORKER_URL === "WEKA_WORKER_URL_HAPA") {
+    result.innerText = "Cloudflare Worker bado haijaunganishwa.";
     return;
-
   }
 
   button.disabled = true;
-
   button.innerText = "AI INASOMA...";
 
-  result.innerText = "Inachambua kitabu: " + book +
-  "\n\nTafadhali subiri...";
+  result.innerText =
+    "Inachambua kitabu: " + book +
+    "\n\nTafadhali subiri...";
 
   const controller = new AbortController();
 
   const timeout = setTimeout(() => {
-
     controller.abort();
-
   }, 60000);
-
 
   try {
 
-    const response = await fetch(
+    const response = await fetch(WORKER_URL, {
 
-      "https://api.groq.com/openai/v1/chat/completions",
+      method: "POST",
 
-      {
+      signal: controller.signal,
 
-        method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
 
-        signal: controller.signal,
+      body: JSON.stringify({
+        book: book
+      })
 
-        headers: {
-
-          "Content-Type": "application/json",
-
-          "Authorization": "Bearer " + API_KEY
-
-        },
-
-        body: JSON.stringify({
-
-          model: MODEL,
-
-          messages: [
-
-            {
-
-              role: "system",
-
-              content: `
-
-Wewe ni AI SUMMARY, mtaalamu wa kuchambua vitabu.
-
-Jibu kwa Kiswahili fasaha na rahisi kueleweka.
-
-Msaidie mtumiaji kuelewa kitabu kwa kutoa:
-
-1. Jina la kitabu na mwandishi.
-2. Utangulizi wa kitabu.
-3. Mawazo makuu ya mwandishi.
-4. Muhtasari wa sura zinazojulikana.
-5. Mafunzo muhimu kutoka kwenye kitabu.
-6. Mifano ya kutumia maarifa hayo maishani.
-7. Hitimisho.
-
-Tumia vichwa vya habari vilivyo wazi.
-
-Usitumie alama za Markdown kama **, *, ### au ---.
-
-Usibuni taarifa za kitabu ambazo huzifahamu.
-
-Ikiwa huna taarifa za kutosha, sema wazi.
-
-Toa muhtasari wako mwenyewe badala ya kunakili kitabu kizima.
-
-`
-
-            },
-
-            {
-
-              role: "user",
-
-              content: "Nipe muhtasari wa kitabu: " + book
-
-            }
-
-          ],
-
-          temperature: 0.6,
-
-          max_completion_tokens: 3000
-
-        })
-
-      }
-
-    );
-
+    });
 
     const data = await response.json();
 
-
     if (!response.ok) {
-
-      if (response.status === 401) {
-
-        localStorage.removeItem("groq_key");
-
-        throw new Error("API Key si sahihi. Jaribu tena.");
-
-      }
-
       throw new Error(
-
-        data.error?.message || "Hitilafu ya API: " + response.status
-
+        data.error || "Hitilafu ya Worker: " + response.status
       );
-
     }
 
+    const answer = data.answer;
 
-    const answer = data.choices?.[0]?.message?.content;
-
-
-    if (!answer) {
-
+    if (!answer || typeof answer !== "string") {
       throw new Error("AI haijarudisha majibu. Jaribu tena.");
-
     }
-
-
-    // ONYESHA MAJIBU YALIYOSAFISHWA
 
     result.innerText = safishaMajibu(answer);
-
 
   } catch (error) {
 
     if (error.name === "AbortError") {
 
       result.innerText =
-      "Muda umeisha. Angalia internet yako kisha jaribu tena.";
+        "Muda umeisha. Angalia internet yako kisha jaribu tena.";
 
     } else {
 
       result.innerText =
-      "KUMETOKEA TATIZO:\n\n" + error.message;
+        "KUMETOKEA TATIZO:\n\n" + error.message;
 
     }
 
@@ -355,15 +231,10 @@ Toa muhtasari wako mwenyewe badala ya kunakili kitabu kizima.
 
 }
 
-
-// KUBONYEZA ENTER KUSOMA KITABU
-
 document.getElementById("book").addEventListener("keydown", function(event) {
 
   if (event.key === "Enter") {
-
     soma();
-
   }
 
 });
